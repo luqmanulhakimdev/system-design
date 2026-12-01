@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #f7f4ec;
+  --bg-surface: #fdfcf8;
+  --bg-panel: #f4f0e6;
+  --bg-canvas: #faf7ef;
+  --bg-hover: #efeade;
+
+  --ink-primary: #1f1e1a;
+  --ink-secondary: #5c584f;
+  --ink-muted: #8a8478;
+
+  --border-ink: #2a2823;
+  --border-soft: #dfd9cb;
+
+  --accent-green: #d2ecc0;
+  --accent-green-strong: #a8df84;
+  --accent-green-ink: #1e3315;
+
+  --accent-lavender: #ebe5f7;
+  --accent-lavender-border: #c5b6e8;
+
+  --accent-peach: #f6c89f;
+  --accent-yellow: #f9efc7;
+  --accent-blue: #d6e7f7;
+  --accent-red: #f8d4d1;
+}
+
+.dark {
+  --bg-page: #161614;
+  --bg-surface: #1e1d1a;
+  --bg-panel: #252420;
+  --bg-canvas: #1a1916;
+  --bg-hover: #2d2b26;
+
+  --ink-primary: #f2efe7;
+  --ink-secondary: #b9b3a6;
+  --ink-muted: #7f7a6f;
+
+  --border-ink: #47443c;
+  --border-soft: #33312b;
+
+  --accent-green: #2c4421;
+  --accent-green-strong: #4e7d38;
+  --accent-green-ink: #e2f5d6;
+
+  --accent-lavender: #2d263d;
+  --accent-lavender-border: #554777;
+
+  --accent-peach: #573d29;
+  --accent-yellow: #473d1e;
+  --accent-blue: #223548;
+  --accent-red: #4a2625;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Tactile paper-ink card & button utilities */
+.ink-card {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-ink);
+  border-radius: 10px;
+}
+
+.ink-card-soft {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+}
+
+.ink-btn {
+  border: 1.5px solid var(--border-ink);
+  border-radius: 8px;
+  box-shadow: 0 2px 0 var(--border-ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.ink-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 var(--border-ink);
+}
+
+.ink-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--border-ink);
+}
+
+.ink-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Isometric SVG subtle background grid */
+.iso-grid-bg {
+  background-color: var(--bg-canvas);
+  background-image:
+    linear-gradient(30deg, var(--border-soft) 1px, transparent 1px),
+    linear-gradient(150deg, var(--border-soft) 1px, transparent 1px);
+  background-size: 40px 23px;
+  background-position: 0 0, 0 0;
+}
+
+.dark .iso-grid-bg {
+  background-image:
+    linear-gradient(30deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-soft);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}

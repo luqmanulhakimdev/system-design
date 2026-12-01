@@ -1,0 +1,259 @@
+import React, { useMemo, useState } from 'react';
+import { Activity, Database, Layers, Server, ShieldCheck, Zap } from 'lucide-react';
+import type { Language } from '../i18n/ui';
+import { UI_TEXT } from '../i18n/ui';
+
+interface DesignLabViewProps {
+  lang: Language;
+}
+
+interface LabToggle {
+  id: string;
+  label: string;
+  description: string;
+  icon: React.ReactNode;
+}
+
+const BUILDING_BLOCKS: LabToggle[] = [
+  {
+    id: 'lb',
+    label: 'L7 Load Balancer + 3x App',
+    description: 'Distributes traffic horizontally & removes crashed nodes.',
+    icon: <Server size={15} />,
+  },
+  {
+    id: 'cache',
+    label: 'Redis Cache-Aside',
+    description: 'Absorbs 90% of hot reads in < 1 ms.',
+    icon: <Zap size={15} />,
+  },
+  {
+    id: 'replicas',
+    label: '2x DB Read Replicas',
+    description: 'Offloads SELECT queries from the primary database.',
+    icon: <Database size={15} />,
+  },
+  {
+    id: 'queue',
+    label: 'Kafka Async Queue',
+    description: 'Buffers background jobs & smooths 10x traffic bursts.',
+    icon: <Layers size={15} />,
+  },
+  {
+    id: 'cb',
+    label: 'Rate Limiter + Circuit Breaker',
+    description: 'Blocks abuse (429) and isolates slow dependencies.',
+    icon: <ShieldCheck size={15} />,
+  },
+];
+
+export const DesignLabView: React.FC<DesignLabViewProps> = ({ lang }) => {
+  const [rps, setRps] = useState(12000);
+  const [enabled, setEnabled] = useState<Set<string>>(() => new Set(['lb', 'cache']));
+  const t = UI_TEXT[lang].lab;
+
+  const toggleBlock = (id: string) => {
+    setEnabled((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const sim = useMemo(() => {
+    const hasLb = enabled.has('lb');
+    const hasCache = enabled.has('cache');
+    const hasReplicas = enabled.has('replicas');
+    const hasQueue = enabled.has('queue');
+    const hasCb = enabled.has('cb');
+
+    const maxCapacity =
+      (hasLb ? 15000 : 4000) *
+      (hasCache ? 2.8 : 1) *
+      (hasReplicas ? 1.5 : 1) *
+      (hasQueue ? 1.3 : 1);
+
+    const loadRatio = rps / maxCapacity;
+    const p99LatencyMs = Math.round(
+      (hasCache ? 12 : 85) * (loadRatio > 0.9 ? 1 + (loadRatio - 0.9) * 8 : 1)
+    );
+    const dbCpu = Math.min(
+      100,
+      Math.round((rps / (hasCache ? 1800 : 350)) * (hasReplicas ? 0.45 : 1))
+    );
+    const availability =
+      loadRatio > 1.15
+        ? hasCb
+          ? '99.2% (shedding excess)'
+          : '84.0% (cascading crash!)'
+        : hasLb
+          ? '99.99%'
+          : '99.5% (SPOF)';
+
+    return {
+      maxCapacity: Math.round(maxCapacity),
+      p99LatencyMs,
+      dbCpu,
+      availability,
+      isOverloaded: loadRatio > 1.0,
+    };
+  }, [rps, enabled]);
+
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-6 space-y-5">
+      <div className="ink-card p-5">
+        <div className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+          {t.kicker}
+        </div>
+        <h1 className="mt-1 font-display text-2xl font-bold text-[var(--ink-primary)]">
+          {t.title}
+        </h1>
+        <p className="mt-1 text-sm text-[var(--ink-secondary)]">
+          {t.subtitle}
+        </p>
+      </div>
+
+      <div className="grid gap-5 lg:grid-cols-12">
+        {/* Controls */}
+        <div className="ink-card p-5 lg:col-span-5 space-y-4">
+          <div>
+            <div className="flex items-center justify-between">
+              <label
+                htmlFor="rps-slider"
+                className="font-mono-tech text-xs font-bold uppercase text-[var(--ink-primary)]"
+              >
+                {t.traffic}
+              </label>
+              <span className="rounded border border-[var(--border-ink)] bg-[var(--accent-yellow)] px-2 py-0.5 font-mono-tech text-xs font-bold text-[var(--ink-primary)]">
+                {rps.toLocaleString()} req/s
+              </span>
+            </div>
+            <input
+              id="rps-slider"
+              type="range"
+              min={1000}
+              max={65000}
+              step={1000}
+              value={rps}
+              onChange={(e) => setRps(Number(e.target.value))}
+              className="mt-2.5 w-full accent-[#2A2823] cursor-pointer"
+            />
+            <div className="flex justify-between font-mono-tech text-[10px] text-[var(--ink-muted)]">
+              <span>1k RPS</span>
+              <span>30k RPS</span>
+              <span>65k RPS</span>
+            </div>
+          </div>
+
+          <div className="space-y-2 pt-2">
+            <div className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+              {t.components}
+            </div>
+            {BUILDING_BLOCKS.map((b) => {
+              const active = enabled.has(b.id);
+              return (
+                <button
+                  key={b.id}
+                  type="button"
+                  onClick={() => toggleBlock(b.id)}
+                  className={`flex w-full items-start gap-3 rounded-lg border-[1.5px] p-3 text-left transition-all cursor-pointer ${
+                    active
+                      ? 'border-[var(--border-ink)] bg-[var(--accent-green)] text-[var(--accent-green-ink)] shadow-[0_1.5px_0_var(--border-ink)]'
+                      : 'border-[var(--border-soft)] bg-[var(--bg-page)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)]'
+                  }`}
+                >
+                  <div className="mt-0.5 shrink-0">{b.icon}</div>
+                  <div>
+                    <div className="text-xs font-bold">{b.label}</div>
+                    <div className="mt-0.5 text-[11px] opacity-85">{b.description}</div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Live Telemetry */}
+        <div className="ink-card iso-grid-bg p-5 lg:col-span-7 flex flex-col justify-between gap-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2 font-mono-tech text-xs font-bold uppercase text-[var(--ink-primary)]">
+              <Activity size={15} />
+              <span>{t.telemetry}</span>
+            </div>
+            <span
+              className={`rounded-full border border-[var(--border-ink)] px-2.5 py-0.5 font-mono-tech text-[11px] font-bold ${
+                sim.isOverloaded
+                  ? 'bg-[var(--accent-red)] text-rose-900 dark:text-rose-200'
+                  : 'bg-[var(--accent-green)] text-[var(--accent-green-ink)]'
+              }`}
+            >
+              {sim.isOverloaded ? t.bottleneck : t.healthy}
+            </span>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="ink-card p-3.5">
+              <div className="font-mono-tech text-[10.5px] uppercase text-[var(--ink-muted)]">
+                {t.maxCap}
+              </div>
+              <div className="mt-1 font-mono-tech text-xl font-bold text-[var(--ink-primary)]">
+                {sim.maxCapacity.toLocaleString()} req/s
+              </div>
+            </div>
+
+            <div className="ink-card p-3.5">
+              <div className="font-mono-tech text-[10.5px] uppercase text-[var(--ink-muted)]">
+                {t.p99}
+              </div>
+              <div
+                className={`mt-1 font-mono-tech text-xl font-bold ${
+                  sim.p99LatencyMs > 120 ? 'text-rose-600' : 'text-emerald-700 dark:text-emerald-400'
+                }`}
+              >
+                {sim.p99LatencyMs} ms
+              </div>
+            </div>
+
+            <div className="ink-card p-3.5">
+              <div className="font-mono-tech text-[10.5px] uppercase text-[var(--ink-muted)]">
+                {t.dbCpu}
+              </div>
+              <div className="mt-1 flex items-center gap-3">
+                <span className="font-mono-tech text-xl font-bold text-[var(--ink-primary)]">
+                  {sim.dbCpu}%
+                </span>
+                <div className="h-2.5 flex-1 overflow-hidden rounded-full border border-[var(--border-ink)] bg-[var(--bg-page)]">
+                  <div
+                    className={`h-full transition-all ${
+                      sim.dbCpu > 80 ? 'bg-rose-500' : 'bg-emerald-500'
+                    }`}
+                    style={{ width: `${sim.dbCpu}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="ink-card p-3.5">
+              <div className="font-mono-tech text-[10.5px] uppercase text-[var(--ink-muted)]">
+                {t.sla}
+              </div>
+              <div className="mt-1 font-mono-tech text-base font-bold text-[var(--ink-primary)]">
+                {sim.availability}
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-lg border border-[var(--border-ink)] bg-[var(--bg-surface)]/95 p-3.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+            <strong className="text-[var(--ink-primary)]">{t.noteLabel}</strong>{' '}
+            {!enabled.has('cache') && rps > 8000
+              ? t.noteNoCache
+              : sim.isOverloaded
+                ? t.noteOverload
+                : t.noteHealthy}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
