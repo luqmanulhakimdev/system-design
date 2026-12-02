@@ -5,6 +5,7 @@ import {
   FileText,
   FlaskConical,
   Globe,
+  Home,
   Moon,
   Network,
   Search,
@@ -35,6 +36,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const t = UI_TEXT[lang];
   const navItems: { id: NavTab; label: string; icon: React.ReactNode }[] = [
+    { id: 'home', label: t.nav.home, icon: <Home size={15} /> },
     { id: 'learn', label: t.nav.learn, icon: <BookOpen size={15} /> },
     { id: 'practice', label: t.nav.practice, icon: <Cpu size={15} /> },
     { id: 'lab', label: t.nav.lab, icon: <FlaskConical size={15} /> },
@@ -47,7 +49,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="flex items-center gap-5">
         <button
           type="button"
-          onClick={() => onSelectTab('learn')}
+          onClick={() => onSelectTab('home')}
           className="flex items-center gap-2 cursor-pointer"
         >
           <div className="flex h-8 w-8 items-center justify-center rounded-lg border-[1.5px] border-[var(--border-ink)] bg-[var(--accent-green)] text-[var(--accent-green-ink)] shadow-[0_1.5px_0_var(--border-ink)]">

@@ -120,4 +120,4 @@ export interface CourseModule {
   lessons: Lesson[];
 }
 
-export type NavTab = 'learn' | 'practice' | 'lab' | 'cheatsheets';
+export type NavTab = 'home' | 'learn' | 'practice' | 'lab' | 'cheatsheets';

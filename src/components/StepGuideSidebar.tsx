@@ -36,9 +36,9 @@ export const StepGuideSidebar: React.FC<StepGuideSidebarProps> = ({
   );
 
   return (
-    <aside className="flex w-full xl:w-80 shrink-0 flex-col gap-3.5 border-l-[1.5px] border-[var(--border-soft)] bg-[var(--bg-page)] p-3.5">
-      {/* Main Step Card */}
-      <div className="ink-card p-4 flex flex-col gap-3">
+    <section className="grid w-full gap-4 md:grid-cols-12">
+      {/* Step Guide Card */}
+      <div className="ink-card p-4 sm:p-5 flex flex-col justify-between gap-3 md:col-span-7">
         <div className="flex items-center justify-between">
           <span className="font-mono-tech text-[11px] font-semibold tracking-wider text-[var(--ink-muted)]">
             {t.step} {currentStepIndex + 1} / {lesson.steps.length}
@@ -114,7 +114,7 @@ export const StepGuideSidebar: React.FC<StepGuideSidebarProps> = ({
       </div>
 
       {/* YOU'LL LEARN Checklist Card */}
-      <div className="ink-card-soft p-4">
+      <div className="ink-card-soft p-4 sm:p-5 md:col-span-5">
         <div className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
           {t.youllLearn}
         </div>
@@ -142,6 +142,6 @@ export const StepGuideSidebar: React.FC<StepGuideSidebarProps> = ({
           })}
         </ul>
       </div>
-    </aside>
+    </section>
   );
 };

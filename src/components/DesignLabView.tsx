@@ -9,40 +9,70 @@ interface DesignLabViewProps {
 
 interface LabToggle {
   id: string;
-  label: string;
-  description: string;
+  label: Record<Language, string>;
+  description: Record<Language, string>;
   icon: React.ReactNode;
 }
 
 const BUILDING_BLOCKS: LabToggle[] = [
   {
     id: 'lb',
-    label: 'L7 Load Balancer + 3x App',
-    description: 'Distributes traffic horizontally & removes crashed nodes.',
+    label: {
+      en: 'L7 Load Balancer + 3x App',
+      id: 'L7 Load Balancer + 3x Server App',
+    },
+    description: {
+      en: 'Distributes traffic horizontally & removes crashed nodes.',
+      id: 'Membagi trafik secara horizontal & menyingkirkan server yang mati.',
+    },
     icon: <Server size={15} />,
   },
   {
     id: 'cache',
-    label: 'Redis Cache-Aside',
-    description: 'Absorbs 90% of hot reads in < 1 ms.',
+    label: {
+      en: 'Redis Cache-Aside',
+      id: 'Redis Cache-Aside',
+    },
+    description: {
+      en: 'Absorbs 90% of hot reads in < 1 ms.',
+      id: 'Menyerap 90% pembacaan data populer dalam < 1 ms.',
+    },
     icon: <Zap size={15} />,
   },
   {
     id: 'replicas',
-    label: '2x DB Read Replicas',
-    description: 'Offloads SELECT queries from the primary database.',
+    label: {
+      en: '2x DB Read Replicas',
+      id: '2x DB Read Replicas',
+    },
+    description: {
+      en: 'Offloads SELECT queries from the primary database.',
+      id: 'Mengalihkan query SELECT dari database utama.',
+    },
     icon: <Database size={15} />,
   },
   {
     id: 'queue',
-    label: 'Kafka Async Queue',
-    description: 'Buffers background jobs & smooths 10x traffic bursts.',
+    label: {
+      en: 'Kafka Async Queue',
+      id: 'Kafka Async Queue',
+    },
+    description: {
+      en: 'Buffers background jobs & smooths 10x traffic bursts.',
+      id: 'Menampung antrean tugas latar belakang & meredam lonjakan 10x.',
+    },
     icon: <Layers size={15} />,
   },
   {
     id: 'cb',
-    label: 'Rate Limiter + Circuit Breaker',
-    description: 'Blocks abuse (429) and isolates slow dependencies.',
+    label: {
+      en: 'Rate Limiter + Circuit Breaker',
+      id: 'Rate Limiter + Circuit Breaker',
+    },
+    description: {
+      en: 'Blocks abuse (429) and isolates slow dependencies.',
+      id: 'Memblokir spam (429) dan mengisolasi layanan yang melambat.',
+    },
     icon: <ShieldCheck size={15} />,
   },
 ];
@@ -82,11 +112,16 @@ export const DesignLabView: React.FC<DesignLabViewProps> = ({ lang }) => {
       100,
       Math.round((rps / (hasCache ? 1800 : 350)) * (hasReplicas ? 0.45 : 1))
     );
+
     const availability =
       loadRatio > 1.15
         ? hasCb
-          ? '99.2% (shedding excess)'
-          : '84.0% (cascading crash!)'
+          ? lang === 'id'
+            ? '99.2% (membuang beban berlebih)'
+            : '99.2% (shedding excess)'
+          : lang === 'id'
+            ? '84.0% (crash berantai!)'
+            : '84.0% (cascading crash!)'
         : hasLb
           ? '99.99%'
           : '99.5% (SPOF)';
@@ -98,7 +133,7 @@ export const DesignLabView: React.FC<DesignLabViewProps> = ({ lang }) => {
       availability,
       isOverloaded: loadRatio > 1.0,
     };
-  }, [rps, enabled]);
+  }, [rps, enabled, lang]);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-6 space-y-5">
@@ -165,8 +200,8 @@ export const DesignLabView: React.FC<DesignLabViewProps> = ({ lang }) => {
                 >
                   <div className="mt-0.5 shrink-0">{b.icon}</div>
                   <div>
-                    <div className="text-xs font-bold">{b.label}</div>
-                    <div className="mt-0.5 text-[11px] opacity-85">{b.description}</div>
+                    <div className="text-xs font-bold">{b.label[lang]}</div>
+                    <div className="mt-0.5 text-[11px] opacity-85">{b.description[lang]}</div>
                   </div>
                 </button>
               );

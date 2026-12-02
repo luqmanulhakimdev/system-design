@@ -95,9 +95,11 @@ export const DocumentationPanel: React.FC<DocumentationPanelProps> = ({
               <h3 className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
                 {t.overview}
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-primary)]">
-                {documentation.explanation}
-              </p>
+              <div className="mt-1.5 space-y-2.5 text-sm leading-relaxed text-[var(--ink-primary)]">
+                {documentation.explanation.split('\n\n').map((para, i) => (
+                  <p key={i}>{para}</p>
+                ))}
+              </div>
             </div>
 
             <div className="rounded-lg border border-[var(--border-soft)] bg-[var(--bg-page)] p-3.5">

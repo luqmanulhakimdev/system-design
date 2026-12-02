@@ -4,6 +4,7 @@ export const UI_TEXT = {
   en: {
     brand: 'System Design',
     nav: {
+      home: 'Home',
       learn: 'Learn',
       practice: 'Practice',
       lab: 'Design Lab',
@@ -126,6 +127,7 @@ export const UI_TEXT = {
   id: {
     brand: 'System Design',
     nav: {
+      home: 'Beranda',
       learn: 'Belajar',
       practice: 'Latihan',
       lab: 'Lab Desain',

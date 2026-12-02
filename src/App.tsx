@@ -3,6 +3,7 @@ import { BarChart2, Clock, ListChecks } from 'lucide-react';
 import { CheatsheetsView } from './components/CheatsheetsView';
 import { DesignLabView } from './components/DesignLabView';
 import { DocumentationPanel } from './components/DocumentationPanel';
+import { HomePage } from './components/HomePage';
 import { IsometricCanvas } from './components/IsometricCanvas';
 import { LessonStepper } from './components/LessonStepper';
 import { Navbar } from './components/Navbar';
@@ -21,8 +22,8 @@ const STORAGE_THEME_KEY = 'sysdesign-theme-v1';
 const STORAGE_LANG_KEY = 'sysdesign-lang-v1';
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<NavTab>('learn');
-  const [activeLessonId, setActiveLessonId] = useState<string>('monolith-vs-microservices');
+  const [activeTab, setActiveTab] = useState<NavTab>('home');
+  const [activeLessonId, setActiveLessonId] = useState<string>('latency-throughput');
   const [stepIndex, setStepIndex] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [replayKey, setReplayKey] = useState<number>(0);
@@ -156,6 +157,16 @@ export function App() {
         onToggleLang={() => setLang((l) => (l === 'en' ? 'id' : 'en'))}
       />
 
+      {activeTab === 'home' && (
+        <HomePage
+          lang={lang}
+          modules={COURSE_MODULES}
+          completedLessons={completedLessons}
+          onStartLearning={(lessonId) => handleSelectLesson(lessonId ?? 'latency-throughput')}
+          onNavigateTab={setActiveTab}
+        />
+      )}
+
       {activeTab === 'learn' && (
         <div className="flex flex-1 flex-col lg:flex-row">
           {/* Left Course Tree */}
@@ -168,8 +179,8 @@ export function App() {
           />
 
           {/* Center Interactive Stage + Documentation */}
-          <main className="flex-1 min-w-0 overflow-y-auto px-4 py-4 sm:px-6">
-            <div className="mx-auto max-w-4xl space-y-3.5">
+          <main className="flex-1 min-w-0 overflow-y-auto px-4 py-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-6xl space-y-4">
               {/* Lesson Header */}
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
@@ -225,21 +236,21 @@ export function App() {
 
               {/* Explanation, Usage & Real-World Case Documentation */}
               <DocumentationPanel documentation={activeLesson.documentation} lang={lang} />
+
+              {/* Step Guide & Learning Checklist (placed below documentation) */}
+              <StepGuideSidebar
+                lesson={activeLesson}
+                currentStepIndex={stepIndex}
+                onPrevStep={() => setStepIndex((i) => Math.max(0, i - 1))}
+                onNextStep={() =>
+                  setStepIndex((i) => Math.min(activeLesson.steps.length - 1, i + 1))
+                }
+                isLessonCompleted={completedLessons.has(activeLesson.id)}
+                onToggleComplete={handleToggleComplete}
+                lang={lang}
+              />
             </div>
           </main>
-
-          {/* Right Step Guide & Checklist */}
-          <StepGuideSidebar
-            lesson={activeLesson}
-            currentStepIndex={stepIndex}
-            onPrevStep={() => setStepIndex((i) => Math.max(0, i - 1))}
-            onNextStep={() =>
-              setStepIndex((i) => Math.min(activeLesson.steps.length - 1, i + 1))
-            }
-            isLessonCompleted={completedLessons.has(activeLesson.id)}
-            onToggleComplete={handleToggleComplete}
-            lang={lang}
-          />
         </div>
       )}
 
