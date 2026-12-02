@@ -34,7 +34,13 @@ export const HomePage: React.FC<HomePageProps> = ({
   onNavigateTab,
 }) => {
   const isId = lang === 'id';
-  const totalLessons = modules.reduce((acc, m) => acc + m.lessons.length, 0);
+  const totalLessons = modules.reduce(
+    (acc, m) =>
+      acc +
+      m.lessons.length +
+      (m.subGroups?.reduce((sAcc, sg) => sAcc + sg.lessons.length, 0) ?? 0),
+    0
+  );
 
   return (
     <div className="flex-1 overflow-y-auto">
@@ -253,8 +259,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
               <h2 className="mt-1 font-display text-2xl font-bold text-[var(--ink-primary)]">
                 {isId
-                  ? 'Apa Saja yang Akan Anda Pelajari (10 Modul)'
-                  : 'Everything Covered in This Documentation (10 Modules)'}
+                  ? `Apa Saja yang Akan Anda Pelajari (${modules.length} Modul)`
+                  : `Everything Covered in This Documentation (${modules.length} Modules)`}
               </h2>
             </div>
             <span className="font-mono-tech text-xs text-[var(--ink-muted)]">
@@ -265,45 +271,89 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            {modules.map((mod) => (
-              <div key={mod.id} className="ink-card p-4 space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <Folder
-                      size={17}
-                      style={{ color: mod.folderColor, fill: mod.folderColor }}
-                    />
-                    <span className="font-display text-base font-bold text-[var(--ink-primary)]">
-                      {mod.number}. {localizeModuleTitle(mod, lang)}
+            {modules.map((mod) => {
+              const modLessonCount =
+                mod.lessons.length +
+                (mod.subGroups?.reduce((acc, sg) => acc + sg.lessons.length, 0) ?? 0);
+
+              return (
+                <div key={mod.id} className="ink-card p-4 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <Folder
+                        size={17}
+                        style={{ color: mod.folderColor, fill: mod.folderColor }}
+                      />
+                      <span className="font-display text-base font-bold text-[var(--ink-primary)]">
+                        {mod.number}. {localizeModuleTitle(mod, lang)}
+                      </span>
+                    </div>
+                    <span className="rounded border border-[var(--border-soft)] bg-[var(--bg-panel)] px-2 py-0.5 font-mono-tech text-[10.5px] text-[var(--ink-muted)]">
+                      {modLessonCount} {isId ? 'materi' : 'lessons'}
                     </span>
                   </div>
-                  <span className="rounded border border-[var(--border-soft)] bg-[var(--bg-panel)] px-2 py-0.5 font-mono-tech text-[10.5px] text-[var(--ink-muted)]">
-                    {mod.lessons.length} {isId ? 'materi' : 'lessons'}
-                  </span>
-                </div>
 
-                <div className="flex flex-wrap gap-1.5">
-                  {mod.lessons.map((rawLesson) => {
-                    const lesson = localizeLesson(rawLesson, lang);
-                    const isDone = completedLessons.has(lesson.id);
-                    return (
-                      <button
-                        key={lesson.id}
-                        type="button"
-                        onClick={() => onStartLearning(lesson.id)}
-                        className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-all cursor-pointer ${
-                          isDone
-                            ? 'border-[var(--border-ink)] bg-[var(--accent-green)] text-[var(--accent-green-ink)]'
-                            : 'border-[var(--border-soft)] bg-[var(--bg-page)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)]'
-                        }`}
-                      >
-                        {lesson.title}
-                      </button>
-                    );
-                  })}
+                  <div className="flex flex-wrap gap-1.5">
+                    {mod.lessons.map((rawLesson) => {
+                      const lesson = localizeLesson(rawLesson, lang);
+                      const isDone = completedLessons.has(lesson.id);
+                      return (
+                        <button
+                          key={lesson.id}
+                          type="button"
+                          onClick={() => onStartLearning(lesson.id)}
+                          className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-all cursor-pointer ${
+                            isDone
+                              ? 'border-[var(--border-ink)] bg-[var(--accent-green)] text-[var(--accent-green-ink)]'
+                              : 'border-[var(--border-soft)] bg-[var(--bg-page)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)]'
+                          }`}
+                        >
+                          {lesson.title}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {mod.subGroups?.map((sg) => (
+                    <div
+                      key={sg.id}
+                      className="rounded-lg border border-[var(--border-soft)] bg-[var(--bg-page)] p-2.5 space-y-2"
+                    >
+                      <div className="flex items-center gap-1.5 font-mono-tech text-[11px] font-bold text-[var(--ink-primary)]">
+                        <Folder
+                          size={13}
+                          style={{
+                            color: sg.folderColor ?? mod.folderColor,
+                            fill: sg.folderColor ?? mod.folderColor,
+                          }}
+                        />
+                        <span>{sg.title}</span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {sg.lessons.map((rawLesson) => {
+                          const lesson = localizeLesson(rawLesson, lang);
+                          const isDone = completedLessons.has(lesson.id);
+                          return (
+                            <button
+                              key={lesson.id}
+                              type="button"
+                              onClick={() => onStartLearning(lesson.id)}
+                              className={`rounded-md border px-2 py-0.5 text-[11px] font-medium transition-all cursor-pointer ${
+                                isDone
+                                  ? 'border-[var(--border-ink)] bg-[var(--accent-green)] text-[var(--accent-green-ink)]'
+                                  : 'border-[var(--border-soft)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)]'
+                              }`}
+                            >
+                              {lesson.title}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 

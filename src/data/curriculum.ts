@@ -31,7 +31,6 @@ import {
 } from './lessons/storageExtra';
 import {
   consistentHashingLesson,
-  monitoringObservabilityLesson,
   serviceDiscoveryLesson,
   websocketLesson,
 } from './lessons/architectureAndOpsExtra';
@@ -51,6 +50,50 @@ import {
   encryptionSecretsLesson,
   testingLesson,
 } from './lessons/securityShippingExtras';
+import {
+  alertingLesson,
+  correlationIdLesson,
+  distributedTracesLesson,
+  loggingLesson,
+  metricsLesson,
+  monitoringLesson,
+  observabilityLesson,
+} from './lessons/observabilitySuite';
+import {
+  callbacksLesson,
+  containersLesson,
+  idempotencyKeyLesson,
+  lockingLesson,
+  ssoLesson,
+  webhooksLesson,
+} from './lessons/reliabilityAndCommsSuite';
+import {
+  cleanArchitectureLesson,
+  dddLesson,
+  dlqLesson,
+  eventDrivenLesson,
+  p2pLesson,
+  sdkLesson,
+  serverlessLesson,
+} from './lessons/modernArchAndSdkSuite';
+import {
+  paymentPlatformLesson,
+  retryMechanismLesson,
+  secretManagementLesson,
+} from './lessons/retrySecretsPaymentSuite';
+import {
+  kycLesson,
+  mdrSettlementLesson,
+  negativeConfirmationLesson,
+  openCloseAmountLesson,
+  paymentActorsLesson,
+  refundChargebackLesson,
+} from './lessons/paymentPlatformSuite';
+import {
+  formVerificationLesson,
+  notificationSystemLesson,
+  paginationLesson,
+} from './lessons/webPatternsSuite';
 
 function withOrder(moduleId: string, lessons: Lesson[]): Lesson[] {
   return lessons.map((l, idx) => ({
@@ -80,6 +123,7 @@ export const COURSE_MODULES: CourseModule[] = [
     lessons: withOrder('scaling', [
       scalabilityLesson,
       statelessServicesLesson,
+      serverlessLesson,
       loadBalancingLesson,
       cachingCdnLesson,
       cdnLesson,
@@ -94,9 +138,11 @@ export const COURSE_MODULES: CourseModule[] = [
       sqlVsNosqlLesson,
       readReplicasLesson,
       databaseIndexingLesson,
+      paginationLesson,
       dataPartitioningLesson,
       shardingLesson,
       transactionsIsolationLesson,
+      lockingLesson,
       eventualConsistencyLesson,
     ]),
   },
@@ -110,6 +156,10 @@ export const COURSE_MODULES: CourseModule[] = [
       messageQueuesLesson,
       pubsubEventsLesson,
       websocketLesson,
+      callbacksLesson,
+      webhooksLesson,
+      sdkLesson,
+      p2pLesson,
     ]),
   },
   {
@@ -120,6 +170,9 @@ export const COURSE_MODULES: CourseModule[] = [
     lessons: withOrder('reliability', [
       { ...faultToleranceLesson, title: 'Redundancy & Failover' },
       timeoutsRetriesLesson,
+      retryMechanismLesson,
+      idempotencyKeyLesson,
+      dlqLesson,
       rateLimitingLesson,
       circuitBreakerLesson,
     ]),
@@ -134,6 +187,9 @@ export const COURSE_MODULES: CourseModule[] = [
       { ...serviceDiscoveryLesson, title: 'Service Discovery & Gateways' },
       consistentHashingLesson,
       sagasLesson,
+      eventDrivenLesson,
+      dddLesson,
+      cleanArchitectureLesson,
     ]),
   },
   {
@@ -144,7 +200,10 @@ export const COURSE_MODULES: CourseModule[] = [
     lessons: withOrder('security', [
       { ...apiGatewayAuthLesson, title: 'Authentication (JWT & OAuth)' },
       authorizationLesson,
+      ssoLesson,
       encryptionSecretsLesson,
+      secretManagementLesson,
+      formVerificationLesson,
     ]),
   },
   {
@@ -152,7 +211,15 @@ export const COURSE_MODULES: CourseModule[] = [
     number: '08',
     title: 'Observability',
     folderColor: '#3B9B96',
-    lessons: withOrder('observability', [monitoringObservabilityLesson]),
+    lessons: withOrder('observability', [
+      monitoringLesson,
+      observabilityLesson,
+      loggingLesson,
+      metricsLesson,
+      distributedTracesLesson,
+      alertingLesson,
+      correlationIdLesson,
+    ]),
   },
   {
     id: 'shipping',
@@ -160,6 +227,7 @@ export const COURSE_MODULES: CourseModule[] = [
     title: 'Shipping',
     folderColor: '#74B84A',
     lessons: withOrder('shipping', [
+      containersLesson,
       testingLesson,
       { ...blueGreenCanaryLesson, title: 'CI/CD & Deployments' },
     ]),
@@ -169,8 +237,30 @@ export const COURSE_MODULES: CourseModule[] = [
     number: '10',
     title: 'Whole Systems',
     folderColor: '#48A999',
-    lessons: withOrder('whole-systems', [urlShortenerLesson]),
+    lessons: withOrder('whole-systems', [
+      urlShortenerLesson,
+      notificationSystemLesson,
+    ]),
+    subGroups: [
+      {
+        id: 'payment-platform',
+        title: 'Payment Platform',
+        folderColor: '#E58E3C',
+        lessons: withOrder('whole-systems', [
+          { ...paymentPlatformLesson, title: 'Payment Architecture Overview' },
+          paymentActorsLesson,
+          openCloseAmountLesson,
+          negativeConfirmationLesson,
+          mdrSettlementLesson,
+          refundChargebackLesson,
+          kycLesson,
+        ]).map((l, idx) => ({ ...l, orderInModule: idx + 3 })),
+      },
+    ],
   },
 ];
 
-export const ALL_LESSONS = COURSE_MODULES.flatMap((m) => m.lessons);
+export const ALL_LESSONS = COURSE_MODULES.flatMap((m) => [
+  ...m.lessons,
+  ...(m.subGroups?.flatMap((sg) => sg.lessons) ?? []),
+]);

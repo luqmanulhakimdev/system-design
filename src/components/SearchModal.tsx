@@ -36,7 +36,20 @@ export const SearchModal: React.FC<SearchModalProps> = ({
     const items: { moduleTitle: string; lesson: Lesson }[] = [];
 
     for (const mod of modules) {
-      for (const rawLesson of mod.lessons) {
+      const entries: { label: string; lesson: Lesson }[] = [
+        ...mod.lessons.map((l) => ({
+          label: `${mod.number}. ${localizeModuleTitle(mod, lang)}`,
+          lesson: l,
+        })),
+        ...(mod.subGroups?.flatMap((sg) =>
+          sg.lessons.map((l) => ({
+            label: `${mod.number}. ${localizeModuleTitle(mod, lang)} > ${sg.title}`,
+            lesson: l,
+          }))
+        ) ?? []),
+      ];
+
+      for (const { label, lesson: rawLesson } of entries) {
         const lesson = localizeLesson(rawLesson, lang);
         const haystack = [
           lesson.title,
@@ -48,7 +61,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
           .toLowerCase();
 
         if (!q || haystack.includes(q)) {
-          items.push({ moduleTitle: `${mod.number}. ${localizeModuleTitle(mod, lang)}`, lesson });
+          items.push({ moduleTitle: label, lesson });
         }
       }
     }

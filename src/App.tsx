@@ -94,6 +94,13 @@ export function App() {
     [activeLesson.moduleId]
   );
 
+  const activeModuleTotalLessons = useMemo(
+    () =>
+      activeModule.lessons.length +
+      (activeModule.subGroups?.reduce((acc, sg) => acc + sg.lessons.length, 0) ?? 0),
+    [activeModule]
+  );
+
   const headerText = UI_TEXT[lang].lessonHeader;
 
   const currentStep = activeLesson.steps[stepIndex] ?? activeLesson.steps[0];
@@ -186,7 +193,7 @@ export function App() {
                 <div>
                   <div className="font-mono-tech text-xs text-[var(--ink-muted)]">
                     {activeModule.number}. {localizeModuleTitle(activeModule, lang)} / {headerText.lesson}{' '}
-                    {activeLesson.orderInModule} {headerText.of} {activeModule.lessons.length}
+                    {activeLesson.orderInModule} {headerText.of} {activeModuleTotalLessons}
                   </div>
                   <h1 className="mt-0.5 font-display text-2xl sm:text-[26px] font-bold tracking-tight text-[var(--ink-primary)]">
                     {activeLesson.title}

@@ -7,6 +7,7 @@ describe('Curriculum & Localization Integrity', () => {
     expect(COURSE_MODULES).toHaveLength(10);
     expect(COURSE_MODULES[0].id).toBe('foundations');
     expect(COURSE_MODULES[0].lessons[0].id).toBe('latency-throughput');
+    expect(COURSE_MODULES[9].id).toBe('whole-systems');
   });
 
   it('has unique lesson IDs and valid steps + documentation for every lesson', () => {

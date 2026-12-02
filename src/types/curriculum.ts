@@ -112,12 +112,20 @@ export interface Lesson {
   documentation: LessonDocumentation;
 }
 
+export interface SubModuleGroup {
+  id: string;
+  title: string;
+  folderColor?: string;
+  lessons: Lesson[];
+}
+
 export interface CourseModule {
   id: string;
   number: string;
   title: string;
   folderColor: string;
   lessons: Lesson[];
+  subGroups?: SubModuleGroup[];
 }
 
 export type NavTab = 'home' | 'learn' | 'practice' | 'lab' | 'cheatsheets';

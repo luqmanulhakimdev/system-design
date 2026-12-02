@@ -3,6 +3,11 @@ import { LESSONS_ID_PART1 } from './lessonsIdPart1a';
 import { LESSONS_ID_PART2 } from './lessonsIdPart1';
 import { LESSONS_ID_PART2_MORE } from './lessonsIdPart2';
 import { LESSONS_ID_PART3 } from './lessonsIdPart3';
+import { LESSONS_ID_PART4 } from './lessonsIdPart4';
+import { LESSONS_ID_PART5 } from './lessonsIdPart5';
+import { LESSONS_ID_PART6 } from './lessonsIdPart6';
+import { LESSONS_ID_PART7 } from './lessonsIdPart7';
+import { LESSONS_ID_PART8 } from './lessonsIdPart8';
 import type { Language } from './ui';
 
 export const MODULE_TITLES_ID: Record<string, string> = {
@@ -23,6 +28,11 @@ const ALL_LESSON_TRANSLATIONS = {
   ...LESSONS_ID_PART2,
   ...LESSONS_ID_PART2_MORE,
   ...LESSONS_ID_PART3,
+  ...LESSONS_ID_PART4,
+  ...LESSONS_ID_PART5,
+  ...LESSONS_ID_PART6,
+  ...LESSONS_ID_PART7,
+  ...LESSONS_ID_PART8,
 };
 
 export function localizeModuleTitle(mod: CourseModule, lang: Language): string {
