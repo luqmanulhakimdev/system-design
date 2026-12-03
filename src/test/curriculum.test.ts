@@ -24,8 +24,8 @@ describe('Curriculum & Localization Integrity', () => {
 
   it('localizes module titles and lessons to Indonesian when lang is id', () => {
     const firstMod = COURSE_MODULES[0];
-    expect(localizeModuleTitle(firstMod, 'en')).toBe('Foundations');
-    expect(localizeModuleTitle(firstMod, 'id')).toBe('Fondasi');
+    expect(localizeModuleTitle(firstMod, 'en')).toBe('Core Foundations & Networking');
+    expect(localizeModuleTitle(firstMod, 'id')).toBe('Fondasi Inti & Jaringan');
 
     const localized = localizeLesson(firstMod.lessons[0], 'id');
     expect(localized.title).toBe('Latency & Throughput');

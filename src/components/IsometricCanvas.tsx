@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Box,
   Database,
@@ -10,6 +10,8 @@ import {
   Shield,
   Users,
   X,
+  ZoomIn,
+  ZoomOut,
 } from 'lucide-react';
 import type { Language } from '../i18n/ui';
 import { UI_TEXT } from '../i18n/ui';
@@ -26,81 +28,67 @@ interface IsometricCanvasProps {
 
 const TONE_PALETTE: Record<
   NodeTone,
-  { top: string; left: string; right: string; badgeBg: string; stroke: string }
+  { top: string; left: string; right: string; stroke: string }
 > = {
   peach: {
-    top: '#F9CFA8',
-    left: '#E8B17E',
-    right: '#D99E67',
-    badgeBg: '#FCE6D2',
-    stroke: '#2A2823',
+    top: 'var(--color-paper)',
+    left: 'var(--color-paper-2)',
+    right: 'var(--color-paper-3)',
+    stroke: 'var(--color-ink)',
   },
   lavender: {
-    top: '#DFD5F7',
-    left: '#C4B3EB',
-    right: '#B09CE0',
-    badgeBg: '#EFEAFD',
-    stroke: '#2A2823',
+    top: 'var(--color-accent-wash)',
+    left: 'var(--color-glyph-1)',
+    right: 'var(--color-glyph-2)',
+    stroke: 'var(--color-ink)',
   },
   green: {
-    top: '#CBEAC0',
-    left: '#A4D495',
-    right: '#8BC479',
-    badgeBg: '#E6F5E0',
-    stroke: '#2A2823',
+    top: 'var(--color-accent-wash)',
+    left: 'var(--color-glyph-2)',
+    right: 'var(--color-glyph-3)',
+    stroke: 'var(--color-accent-deep)',
   },
   blue: {
-    top: '#C9E1F8',
-    left: '#9EC5EB',
-    right: '#83B2E0',
-    badgeBg: '#E4F0FC',
-    stroke: '#2A2823',
+    top: 'var(--color-glyph-1)',
+    left: 'var(--color-glyph-2)',
+    right: 'var(--color-glyph-3)',
+    stroke: 'var(--color-accent-edge)',
   },
   yellow: {
-    top: '#FAEBA8',
-    left: '#E8D378',
-    right: '#D9C05B',
-    badgeBg: '#FDF6D6',
-    stroke: '#2A2823',
+    top: 'var(--color-paper-2)',
+    left: 'var(--color-paper-3)',
+    right: 'var(--color-rule-2)',
+    stroke: 'var(--color-ink)',
   },
   red: {
-    top: '#F7C1BD',
-    left: '#E39791',
-    right: '#D47B74',
-    badgeBg: '#FCE2E0',
-    stroke: '#8B1E1A',
+    top: 'var(--color-paper-2)',
+    left: 'var(--color-paper-3)',
+    right: 'var(--color-rule-2)',
+    stroke: 'var(--color-error)',
   },
   neutral: {
-    top: '#EFECE3',
-    left: '#DDD7C8',
-    right: '#CCC5B4',
-    badgeBg: '#F7F4EC',
-    stroke: '#2A2823',
+    top: 'var(--color-paper)',
+    left: 'var(--color-paper-2)',
+    right: 'var(--color-paper-3)',
+    stroke: 'var(--color-ink)',
   },
 };
 
 const PACKET_COLORS = {
-  request: '#E58E3C',
-  response: '#4BA35C',
-  failed: '#D9534F',
-};
-
-const METRIC_DOT_COLORS = {
-  default: '#8A8478',
-  good: '#4BA35C',
-  warn: '#E58E3C',
-  bad: '#D9534F',
+  request: 'var(--color-accent)',
+  response: 'var(--color-success)',
+  failed: 'var(--color-error)',
 };
 
 const METRIC_TEXT_COLORS = {
   default: 'text-[var(--ink-primary)]',
-  good: 'text-emerald-700 dark:text-emerald-400',
-  warn: 'text-amber-700 dark:text-amber-400',
-  bad: 'text-rose-700 dark:text-rose-400',
+  good: 'text-[var(--status-ok)]',
+  warn: 'text-[var(--color-accent)]',
+  bad: 'text-[var(--status-err)]',
 };
 
 function renderNodeIcon(shape: DiagramNode['shape']) {
-  const iconProps = { size: 15, strokeWidth: 2, className: 'text-[#2A2823]' };
+  const iconProps = { size: 15, strokeWidth: 2, className: 'text-[var(--color-ink)]' };
   switch (shape) {
     case 'database':
       return <Database {...iconProps} />;
@@ -109,7 +97,6 @@ function renderNodeIcon(shape: DiagramNode['shape']) {
     case 'gateway':
       return <Shield {...iconProps} />;
     case 'queue':
-      return <Layers {...iconProps} />;
     case 'cache':
       return <Layers {...iconProps} />;
     case 'users':
@@ -128,7 +115,65 @@ export const IsometricCanvas: React.FC<IsometricCanvasProps> = ({
   lang,
 }) => {
   const [selectedNode, setSelectedNode] = useState<DiagramNode | null>(null);
+  const [zoom, setZoom] = useState<number>(1);
+  const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [isPanning, setIsPanning] = useState(false);
+
+  const viewportRef = useRef<HTMLDivElement | null>(null);
+  const dragStartRef = useRef<{ x: number; y: number; panX: number; panY: number } | null>(null);
+  const didDragRef = useRef(false);
+
   const t = UI_TEXT[lang].canvas;
+
+  const zoomOut = () => setZoom((z) => Math.max(0.6, Number((z - 0.15).toFixed(2))));
+  const zoomIn = () => setZoom((z) => Math.min(1.8, Number((z + 0.15).toFixed(2))));
+  const zoomReset = () => {
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+  };
+
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.1 : -0.1;
+      setZoom((z) => Math.min(1.8, Math.max(0.6, Number((z + delta).toFixed(2)))));
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, []);
+
+  useEffect(() => {
+    if (!isPanning) return;
+    const onMouseMove = (e: MouseEvent) => {
+      const start = dragStartRef.current;
+      if (!start) return;
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+        didDragRef.current = true;
+      }
+      setPan({ x: start.panX + dx, y: start.panY + dy });
+    };
+    const onMouseUp = () => {
+      setIsPanning(false);
+      dragStartRef.current = null;
+    };
+    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('mouseup', onMouseUp);
+    return () => {
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('mouseup', onMouseUp);
+    };
+  }, [isPanning]);
+
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    didDragRef.current = false;
+    dragStartRef.current = { x: e.clientX, y: e.clientY, panX: pan.x, panY: pan.y };
+    setIsPanning(true);
+  };
 
   const nodeMap = useMemo(() => {
     const map = new Map<string, DiagramNode>();
@@ -137,24 +182,17 @@ export const IsometricCanvas: React.FC<IsometricCanvasProps> = ({
   }, [step.nodes]);
 
   return (
-    <div className="ink-card iso-grid-bg relative flex flex-col justify-between overflow-hidden min-h-[370px] sm:min-h-[410px]">
+    <div className="ink-card cut-panel iso-grid-bg relative flex flex-col justify-between overflow-hidden min-h-[370px] sm:min-h-[410px]">
       {/* Top Bar: Live Metrics + Controls */}
       <div className="relative z-10 flex flex-wrap items-start justify-between gap-2 p-3 sm:p-4">
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap border border-[var(--border-ink)] bg-[var(--bg-surface)] divide-x divide-[var(--border-soft)] rounded-[var(--radius-input)]">
           {step.metrics.map((metric) => (
-            <div
-              key={metric.label}
-              className="rounded-lg border border-[var(--border-ink)] bg-[var(--bg-surface)]/95 px-2.5 py-1.5 shadow-[0_1.5px_0_var(--border-ink)] backdrop-blur-xs"
-            >
-              <div className="flex items-center gap-1.5 text-[10px] font-mono-tech uppercase tracking-wider text-[var(--ink-muted)]">
-                <span
-                  className="inline-block h-1.5 w-1.5 rounded-full"
-                  style={{ backgroundColor: METRIC_DOT_COLORS[metric.tone ?? 'default'] }}
-                />
-                {metric.label}
+            <div key={metric.label} className="px-3 py-1.5">
+              <div className="font-display text-[11px] font-medium text-[var(--ink-muted)]">
+                {metric.label.toLowerCase()}
               </div>
               <div
-                className={`mt-0.5 font-mono-tech text-xs sm:text-sm font-bold ${
+                className={`mt-0.5 font-mono-tech text-xs sm:text-sm font-medium num ${
                   METRIC_TEXT_COLORS[metric.tone ?? 'default']
                 }`}
               >
@@ -164,11 +202,42 @@ export const IsometricCanvas: React.FC<IsometricCanvasProps> = ({
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex items-center rounded-[var(--radius-input)] border border-[var(--border-ink)] bg-[var(--bg-surface)]">
+            <button
+              type="button"
+              onClick={zoomOut}
+              disabled={zoom <= 0.6}
+              className="px-2 py-1.5 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] disabled:opacity-40 cursor-pointer"
+              title="Zoom out"
+              aria-label="Zoom out"
+            >
+              <ZoomOut size={13} />
+            </button>
+            <button
+              type="button"
+              onClick={zoomReset}
+              className="border-x border-[var(--border-soft)] px-2 py-1 font-mono-tech text-[11px] font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-hover)] cursor-pointer num"
+              title="Reset zoom"
+            >
+              {Math.round(zoom * 100)}%
+            </button>
+            <button
+              type="button"
+              onClick={zoomIn}
+              disabled={zoom >= 1.8}
+              className="px-2 py-1.5 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] disabled:opacity-40 cursor-pointer"
+              title="Zoom in"
+              aria-label="Zoom in"
+            >
+              <ZoomIn size={13} />
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={onReplay}
-            className="ink-btn flex items-center gap-1.5 bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] cursor-pointer"
+            className="ink-btn flex items-center gap-1.5 px-2.5 py-1.5 font-display text-xs font-medium cursor-pointer"
             title="Replay animation (R)"
           >
             <RotateCcw size={13} />
@@ -177,7 +246,7 @@ export const IsometricCanvas: React.FC<IsometricCanvasProps> = ({
           <button
             type="button"
             onClick={onTogglePlay}
-            className="ink-btn flex items-center gap-1.5 bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] cursor-pointer"
+            className="ink-btn flex items-center gap-1.5 px-2.5 py-1.5 font-display text-xs font-medium cursor-pointer"
             title="Pause / Play animation (Space)"
           >
             {isPlaying ? <Pause size={13} /> : <Play size={13} />}
@@ -186,24 +255,45 @@ export const IsometricCanvas: React.FC<IsometricCanvasProps> = ({
         </div>
       </div>
 
-      {/* Optional Callout Pill */}
+      {/* Optional Callout Banner */}
       {step.calloutBanner && (
         <div className="pointer-events-none relative z-10 flex justify-center px-3">
-          <div className="rounded-full border border-[var(--border-ink)] bg-[var(--bg-surface)]/95 px-3.5 py-1 font-mono-tech text-[11px] font-medium text-[var(--ink-primary)] shadow-xs">
+          <div className="rounded-[var(--radius-input)] border border-[var(--border-ink)] bg-[var(--bg-surface)] px-3.5 py-1 font-mono-tech text-xs text-[var(--ink-primary)]">
             {step.calloutBanner}
           </div>
         </div>
       )}
 
-      {/* Center Interactive Isometric SVG */}
-      <div className="relative flex-1 flex items-center justify-center px-2 py-1">
-        <svg
-          key={`${step.id}-${replayKey}`}
-          viewBox="0 0 680 390"
-          className="h-full w-full max-h-[300px] sm:max-h-[330px] select-none"
-          role="img"
-          aria-label={`System architecture diagram for ${step.title}`}
+      {/* Center Interactive Isometric SVG (Zoomable & Pannable) */}
+      <div
+        ref={viewportRef}
+        onMouseDown={handleMouseDown}
+        onClickCapture={(e) => {
+          if (didDragRef.current) {
+            e.stopPropagation();
+            didDragRef.current = false;
+          }
+        }}
+        className={`relative flex-1 overflow-hidden px-2 py-1 select-none ${
+          isPanning ? 'cursor-grabbing' : 'cursor-grab'
+        }`}
+      >
+        <div
+          className={`flex h-full min-h-[290px] w-full items-center justify-center ${
+            isPanning ? '' : 'transition-transform duration-150'
+          }`}
+          style={{
+            transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+            transformOrigin: 'center center',
+          }}
         >
+          <svg
+            key={`${step.id}-${replayKey}`}
+            viewBox="0 0 680 390"
+            className="h-full w-full max-h-[300px] sm:max-h-[330px] select-none"
+            role="img"
+            aria-label={`System architecture diagram for ${step.title}`}
+          >
           <defs>
             <marker
               id="arrow-request"
@@ -214,7 +304,7 @@ export const IsometricCanvas: React.FC<IsometricCanvasProps> = ({
               markerHeight="6"
               orient="auto-start-reverse"
             >
-              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2A2823" />
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--color-ink)" />
             </marker>
             <marker
               id="arrow-failed"
@@ -225,11 +315,8 @@ export const IsometricCanvas: React.FC<IsometricCanvasProps> = ({
               markerHeight="6"
               orient="auto-start-reverse"
             >
-              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D9534F" />
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--color-error)" />
             </marker>
-            <filter id="node-shadow" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="4" stdDeviation="2.5" floodColor="#1f1e1a" floodOpacity="0.14" />
-            </filter>
           </defs>
 
           {/* Edges & Animated Packets */}
@@ -248,7 +335,6 @@ export const IsometricCanvas: React.FC<IsometricCanvasProps> = ({
             const ex = to.x - (dx / len) * Math.min(padEnd, len * 0.3);
             const ey = to.y - (dy / len) * Math.min(padEnd, len * 0.3);
 
-            // Slight curve for cleaner isometric routing
             const mx = (sx + ex) / 2;
             const my = (sy + ey) / 2 - (idx % 2 === 0 ? 10 : -10);
             const pathD = `M ${sx} ${sy} Q ${mx} ${my} ${ex} ${ey}`;
@@ -261,8 +347,8 @@ export const IsometricCanvas: React.FC<IsometricCanvasProps> = ({
                 <path
                   d={pathD}
                   fill="none"
-                  stroke={isFailed ? '#D9534F' : '#2A2823'}
-                  strokeWidth={1.8}
+                  stroke={isFailed ? 'var(--color-error)' : 'var(--color-ink)'}
+                  strokeWidth={1.6}
                   strokeDasharray={edge.dashed ? '5 4' : undefined}
                   markerEnd={isFailed ? 'url(#arrow-failed)' : 'url(#arrow-request)'}
                   opacity={0.85}
@@ -271,22 +357,22 @@ export const IsometricCanvas: React.FC<IsometricCanvasProps> = ({
                 {edge.label && (
                   <g transform={`translate(${mx}, ${my - 8})`}>
                     <rect
-                      x={-26}
+                      x={-28}
                       y={-9}
-                      width={52}
+                      width={56}
                       height={16}
                       rx={4}
-                      fill="#FDFCF8"
-                      stroke="#2A2823"
+                      fill="var(--color-paper)"
+                      stroke="var(--color-rule-2)"
                       strokeWidth={1}
                     />
                     <text
                       textAnchor="middle"
                       y={3}
                       fontSize={9}
-                      fontFamily="IBM Plex Mono, monospace"
-                      fontWeight={600}
-                      fill="#2A2823"
+                      fontFamily="var(--font-outlier)"
+                      fontWeight={500}
+                      fill="var(--color-ink)"
                     >
                       {edge.label}
                     </text>
@@ -294,7 +380,7 @@ export const IsometricCanvas: React.FC<IsometricCanvasProps> = ({
                 )}
 
                 {isPlaying && (
-                  <circle r={4.5} fill={packetColor} stroke="#1F1E1A" strokeWidth={1.2}>
+                  <circle r={4.5} fill={packetColor} stroke="var(--color-paper)" strokeWidth={1.2}>
                     <animateMotion
                       dur={`${1.9 + (idx % 3) * 0.35}s`}
                       repeatCount="indefinite"
@@ -319,9 +405,7 @@ export const IsometricCanvas: React.FC<IsometricCanvasProps> = ({
                 onClick={() => setSelectedNode(isSelected ? null : node)}
                 className="cursor-pointer transition-transform duration-150 hover:scale-[1.04]"
                 opacity={node.dimmed ? 0.68 : 1}
-                filter="url(#node-shadow)"
               >
-                {/* Highlight Halo */}
                 {(node.highlight || isSelected) && (
                   <ellipse
                     cx={0}
@@ -329,20 +413,19 @@ export const IsometricCanvas: React.FC<IsometricCanvasProps> = ({
                     rx={56}
                     ry={32}
                     fill="none"
-                    stroke={isSelected ? '#2A2823' : palette.stroke}
+                    stroke="var(--color-accent)"
                     strokeWidth={2}
                     strokeDasharray="4 3"
                   />
                 )}
 
                 {node.shape === 'database' ? (
-                  /* Isometric Cylinder Database */
                   <g>
                     <path
                       d="M -30 -12 L -30 18 A 30 14 0 0 0 30 18 L 30 -12 Z"
                       fill={palette.left}
                       stroke={palette.stroke}
-                      strokeWidth={1.8}
+                      strokeWidth={1.6}
                     />
                     <ellipse
                       cx={0}
@@ -351,7 +434,7 @@ export const IsometricCanvas: React.FC<IsometricCanvasProps> = ({
                       ry={14}
                       fill={palette.top}
                       stroke={palette.stroke}
-                      strokeWidth={1.8}
+                      strokeWidth={1.6}
                     />
                     <path
                       d="M -30 2 A 30 13 0 0 0 30 2"
@@ -362,34 +445,32 @@ export const IsometricCanvas: React.FC<IsometricCanvasProps> = ({
                     />
                   </g>
                 ) : node.shape === 'users' ? (
-                  /* Isometric Platform with People Dots */
                   <g>
                     <polygon
                       points="0,-24 52,2 0,28 -52,2"
                       fill={palette.top}
                       stroke={palette.stroke}
-                      strokeWidth={1.8}
+                      strokeWidth={1.6}
                     />
                     <polygon
                       points="-52,2 0,28 0,36 -52,10"
                       fill={palette.left}
                       stroke={palette.stroke}
-                      strokeWidth={1.8}
+                      strokeWidth={1.6}
                     />
                     <polygon
                       points="52,2 0,28 0,36 52,10"
                       fill={palette.right}
                       stroke={palette.stroke}
-                      strokeWidth={1.8}
+                      strokeWidth={1.6}
                     />
-                    {/* Colorful little user figures */}
                     {[
-                      { x: -20, y: -4, c: '#74B84A' },
-                      { x: -7, y: -9, c: '#4BA3E3' },
-                      { x: 7, y: -9, c: '#E58E3C' },
-                      { x: 20, y: -3, c: '#8E6CE6' },
-                      { x: -10, y: 4, c: '#E25E8D' },
-                      { x: 5, y: 5, c: '#E8A838' },
+                      { x: -20, y: -4 },
+                      { x: -7, y: -9 },
+                      { x: 7, y: -9 },
+                      { x: 20, y: -3 },
+                      { x: -10, y: 4 },
+                      { x: 5, y: 5 },
                     ].map((u, i) => (
                       <g key={i} transform={`translate(${u.x}, ${u.y})`}>
                         <rect
@@ -398,42 +479,44 @@ export const IsometricCanvas: React.FC<IsometricCanvasProps> = ({
                           width={7}
                           height={9}
                           rx={3}
-                          fill={u.c}
-                          stroke="#2A2823"
-                          strokeWidth={1}
+                          fill={i % 2 === 0 ? 'var(--color-accent)' : 'var(--color-ink-2)'}
+                          stroke="var(--color-paper)"
+                          strokeWidth={0.9}
                         />
-                        <circle cx={0} cy={-5} r={3} fill={u.c} stroke="#2A2823" strokeWidth={1} />
+                        <circle
+                          cx={0}
+                          cy={-5}
+                          r={3}
+                          fill={i % 2 === 0 ? 'var(--color-accent)' : 'var(--color-ink-2)'}
+                          stroke="var(--color-paper)"
+                          strokeWidth={0.9}
+                        />
                       </g>
                     ))}
                   </g>
                 ) : (
-                  /* Isometric 3D Block (Box, LB, Gateway, Queue, Cache) */
                   <g>
-                    {/* Top diamond */}
                     <polygon
                       points="0,-30 46,-6 0,18 -46,-6"
                       fill={palette.top}
                       stroke={palette.stroke}
-                      strokeWidth={1.8}
+                      strokeWidth={1.6}
                       strokeLinejoin="round"
                     />
-                    {/* Left extruded face */}
                     <polygon
                       points="-46,-6 0,18 0,34 -46,10"
                       fill={palette.left}
                       stroke={palette.stroke}
-                      strokeWidth={1.8}
+                      strokeWidth={1.6}
                       strokeLinejoin="round"
                     />
-                    {/* Right extruded face */}
                     <polygon
                       points="46,-6 0,18 0,34 46,10"
                       fill={palette.right}
                       stroke={palette.stroke}
-                      strokeWidth={1.8}
+                      strokeWidth={1.6}
                       strokeLinejoin="round"
                     />
-                    {/* Center Icon Badge on Top Face */}
                     <foreignObject x={-10} y={-22} width={20} height={20}>
                       <div className="flex h-full w-full items-center justify-center">
                         {renderNodeIcon(node.shape)}
@@ -442,25 +525,24 @@ export const IsometricCanvas: React.FC<IsometricCanvasProps> = ({
                   </g>
                 )}
 
-                {/* Label Pill Below Node */}
                 <g transform="translate(0, 44)">
                   <rect
                     x={-Math.max(42, node.label.length * 3.8 + 12)}
                     y={-10}
                     width={Math.max(84, node.label.length * 7.6 + 24)}
                     height={node.sublabel ? 28 : 19}
-                    rx={6}
-                    fill="#FDFCF8"
-                    stroke="#2A2823"
+                    rx={5}
+                    fill="var(--color-paper)"
+                    stroke="var(--color-rule-2)"
                     strokeWidth={1.2}
                   />
                   <text
                     textAnchor="middle"
                     y={3}
                     fontSize={10.5}
-                    fontFamily="Space Grotesk, sans-serif"
-                    fontWeight={700}
-                    fill="#1F1E1A"
+                    fontFamily="var(--font-display)"
+                    fontWeight={600}
+                    fill="var(--color-ink)"
                   >
                     {node.label}
                   </text>
@@ -469,8 +551,8 @@ export const IsometricCanvas: React.FC<IsometricCanvasProps> = ({
                       textAnchor="middle"
                       y={14}
                       fontSize={8.5}
-                      fontFamily="IBM Plex Mono, monospace"
-                      fill="#5C584F"
+                      fontFamily="var(--font-outlier)"
+                      fill="var(--color-muted)"
                     >
                       {node.sublabel}
                     </text>
@@ -479,24 +561,24 @@ export const IsometricCanvas: React.FC<IsometricCanvasProps> = ({
               </g>
             );
           })}
-        </svg>
+          </svg>
+        </div>
 
-        {/* Click-to-Inspect Node Popover */}
         {selectedNode && (
-          <div className="absolute bottom-3 right-3 z-20 w-64 rounded-lg border-[1.5px] border-[var(--border-ink)] bg-[var(--bg-surface)] p-3 shadow-md">
+          <div className="absolute bottom-3 right-3 z-20 w-64 rounded-[var(--radius-card)] border border-[var(--border-ink)] bg-[var(--bg-surface)] p-3 shadow-md">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                <div className="font-display text-xs font-medium text-[var(--ink-muted)]">
                   {t.inspector}
                 </div>
-                <div className="font-display text-sm font-bold text-[var(--ink-primary)]">
+                <div className="font-display text-sm font-semibold text-[var(--ink-primary)]">
                   {selectedNode.label}
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedNode(null)}
-                className="rounded p-0.5 text-[var(--ink-muted)] hover:bg-[var(--bg-hover)] cursor-pointer"
+                className="rounded p-0.5 text-[var(--ink-muted)] hover:bg-[var(--bg-hover)] transition-colors cursor-pointer"
               >
                 <X size={14} />
               </button>
@@ -509,22 +591,22 @@ export const IsometricCanvas: React.FC<IsometricCanvasProps> = ({
       </div>
 
       {/* Bottom Legend */}
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 px-3 pb-2.5 sm:px-4">
-        <div className="flex items-center gap-4 text-[11px] font-mono-tech text-[var(--ink-secondary)]">
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-soft)] bg-[var(--bg-surface)] px-3 py-2 sm:px-4">
+        <div className="flex items-center gap-4 font-display text-xs text-[var(--ink-secondary)]">
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#E58E3C] border border-[#2A2823]" />
+            <span className="inline-block h-2 w-3 rounded-xs bg-[var(--color-accent)]" />
             {t.request}
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#4BA35C] border border-[#2A2823]" />
+            <span className="inline-block h-2 w-3 rounded-xs bg-[var(--status-ok)]" />
             {t.response}
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#D9534F] border border-[#2A2823]" />
+            <span className="inline-block h-2 w-3 rounded-xs bg-[var(--status-err)]" />
             {t.failed}
           </span>
         </div>
-        <span className="text-[11px] font-mono-tech text-[var(--ink-muted)]">
+        <span className="font-display text-xs text-[var(--ink-muted)]">
           {t.clickInspect}
         </span>
       </div>

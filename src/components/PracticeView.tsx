@@ -20,7 +20,7 @@ interface PracticeQuestion {
 const QUESTIONS: PracticeQuestion[] = [
   {
     id: 'q1',
-    topic: { en: '06. Architecture', id: '06. Arsitektur' },
+    topic: { en: '06. Distributed Architecture', id: '06. Arsitektur Terdistribusi' },
     scenario: {
       en: 'Your 12-engineer startup is launching an e-commerce MVP in 6 weeks. Which architecture gives the fastest iteration speed with minimal operational tax?',
       id: 'Startup Anda dengan 12 engineer akan merilis MVP e-commerce dalam 6 minggu. Arsitektur mana yang memberi kecepatan rilis tertinggi dengan beban operasional paling ringan?',
@@ -49,7 +49,7 @@ const QUESTIONS: PracticeQuestion[] = [
   },
   {
     id: 'q2',
-    topic: { en: '02. Scaling & Caching', id: '02. Skalabilitas & Caching' },
+    topic: { en: '02. Scalability & Edge Caching', id: '02. Skalabilitas & Edge Caching' },
     scenario: {
       en: 'A viral celebrity profile key expires in Redis at noon, and 8,000 concurrent requests miss the cache simultaneously, slamming Postgres. What pattern prevents this?',
       id: 'Cache profil artis viral di Redis kedaluwarsa tepat jam 12 siang, dan 8.000 request serentak mengalami cache miss lalu menghantam Postgres bersamaan. Pola apa yang mencegah ini?',
@@ -78,7 +78,7 @@ const QUESTIONS: PracticeQuestion[] = [
   },
   {
     id: 'q3',
-    topic: { en: '05. Reliability', id: '05. Reliabilitas' },
+    topic: { en: '05. Resilience & Fault Tolerance', id: '05. Reliabilitas & Ketahanan' },
     scenario: {
       en: 'Your Checkout service calls a third-party Tax API that starts hanging for 10 seconds per request. Threads are piling up. What should you apply?',
       id: 'Layanan Checkout Anda memanggil API Pajak pihak ketiga yang mulai macet 10 detik per request. Thread server menumpuk. Apa yang harus diterapkan?',
@@ -107,7 +107,7 @@ const QUESTIONS: PracticeQuestion[] = [
   },
   {
     id: 'q4',
-    topic: { en: '10. Whole Systems', id: '10. Sistem Utuh' },
+    topic: { en: '10. End-to-End Case Studies', id: '10. Studi Kasus Sistem Utuh' },
     scenario: {
       en: 'In a URL Shortener, you want accurate real-time click analytics per short link. Which HTTP redirect status code should you return?',
       id: 'Pada sistem URL Shortener, Anda ingin mencatat analitik klik yang akurat untuk setiap link pendek. Kode status HTTP redirect mana yang sebaiknya digunakan?',
@@ -144,26 +144,21 @@ export const PracticeView: React.FC<PracticeViewProps> = ({ lang }) => {
   const correctCount = QUESTIONS.filter((q) => answers[q.id] === q.correctIndex).length;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-6 space-y-5">
-      <div className="ink-card flex flex-wrap items-center justify-between gap-4 p-5">
+    <div className="mx-auto max-w-4xl px-4 py-6 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-soft)] pb-4">
         <div>
-          <div className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-            {t.kicker}
-          </div>
-          <h1 className="mt-1 font-display text-2xl font-bold text-[var(--ink-primary)]">
+          <h1 className="font-display text-2xl font-semibold text-[var(--ink-primary)]">
             {t.title}
           </h1>
-          <p className="mt-1 text-sm text-[var(--ink-secondary)]">
-            {t.subtitle}
-          </p>
+          <p className="mt-1 text-sm text-[var(--ink-secondary)]">{t.subtitle}</p>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="rounded-lg border-[1.5px] border-[var(--border-ink)] bg-[var(--accent-green)] px-3.5 py-2 text-center">
-            <div className="font-mono-tech text-[10px] font-bold uppercase text-[var(--accent-green-ink)]">
-              {t.score}
+          <div className="rounded-[var(--radius-input)] border border-[var(--color-accent)] bg-[var(--color-accent-wash)] px-3.5 py-2 text-center">
+            <div className="font-display text-xs font-medium text-[var(--color-accent)]">
+              {t.score.toLowerCase()}
             </div>
-            <div className="font-mono-tech text-lg font-bold text-[var(--accent-green-ink)]">
+            <div className="font-mono-tech text-lg font-medium text-[var(--color-accent)] num">
               {correctCount} / {QUESTIONS.length}
             </div>
           </div>
@@ -172,7 +167,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({ lang }) => {
             <button
               type="button"
               onClick={() => setAnswers({})}
-              className="ink-btn flex items-center gap-1.5 bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold cursor-pointer"
+              className="ink-btn flex items-center gap-1.5 px-3 py-2 font-display text-xs font-semibold cursor-pointer"
             >
               <RotateCcw size={13} />
               <span>{t.reset}</span>
@@ -188,17 +183,17 @@ export const PracticeView: React.FC<PracticeViewProps> = ({ lang }) => {
           const isCorrect = picked === q.correctIndex;
 
           return (
-            <div key={q.id} className="ink-card p-5 space-y-3.5">
+            <div key={q.id} className="ink-card cut-panel p-5 space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="rounded border border-[var(--border-soft)] bg-[var(--bg-panel)] px-2 py-0.5 font-mono-tech text-[11px] font-semibold text-[var(--ink-secondary)]">
+                <span className="font-display text-xs font-medium text-[var(--color-accent)]">
                   {q.topic[lang]}
                 </span>
-                <span className="font-mono-tech text-xs text-[var(--ink-muted)]">
+                <span className="font-mono-tech text-xs text-[var(--ink-muted)] num">
                   {t.scenario} #{idx + 1}
                 </span>
               </div>
 
-              <h2 className="font-display text-base font-bold leading-snug text-[var(--ink-primary)]">
+              <h2 className="font-display text-base font-semibold leading-snug text-[var(--ink-primary)]">
                 {q.scenario[lang]}
               </h2>
 
@@ -208,15 +203,16 @@ export const PracticeView: React.FC<PracticeViewProps> = ({ lang }) => {
                   const isThisCorrect = oIdx === q.correctIndex;
 
                   let style =
-                    'border-[var(--border-soft)] bg-[var(--bg-page)] hover:border-[var(--border-ink)]';
+                    'border-[var(--border-soft)] bg-[var(--bg-panel)] hover:border-[var(--border-ink)]';
                   if (isAnswered) {
                     if (isThisCorrect) {
                       style =
-                        'border-[var(--border-ink)] bg-[var(--accent-green)] text-[var(--accent-green-ink)] font-semibold';
+                        'border-[var(--status-ok)] bg-[var(--color-accent-wash)] text-[var(--ink-primary)] font-semibold';
                     } else if (isThisPicked) {
-                      style = 'border-rose-600 bg-rose-500/15 text-rose-800 dark:text-rose-300';
+                      style =
+                        'border-[var(--status-err)] bg-[var(--bg-panel)] text-[var(--status-err)]';
                     } else {
-                      style = 'border-[var(--border-soft)] bg-[var(--bg-page)] opacity-60';
+                      style = 'border-[var(--border-soft)] bg-[var(--bg-panel)] opacity-60';
                     }
                   }
 
@@ -226,12 +222,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({ lang }) => {
                       type="button"
                       disabled={isAnswered}
                       onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: oIdx }))}
-                      className={`flex w-full items-center justify-between gap-3 rounded-lg border-[1.5px] px-3.5 py-2.5 text-left text-xs sm:text-sm transition-all cursor-pointer disabled:cursor-default ${style}`}
+                      className={`flex w-full items-center justify-between gap-3 rounded-[var(--radius-input)] border px-3.5 py-2.5 text-left text-xs sm:text-sm transition-colors cursor-pointer disabled:cursor-default ${style}`}
                     >
                       <span>{opt}</span>
-                      {isAnswered && isThisCorrect && <CheckCircle2 size={16} className="shrink-0" />}
+                      {isAnswered && isThisCorrect && (
+                        <CheckCircle2 size={16} className="shrink-0 text-[var(--status-ok)]" />
+                      )}
                       {isAnswered && isThisPicked && !isThisCorrect && (
-                        <XCircle size={16} className="shrink-0" />
+                        <XCircle size={16} className="shrink-0 text-[var(--status-err)]" />
                       )}
                     </button>
                   );
@@ -239,19 +237,17 @@ export const PracticeView: React.FC<PracticeViewProps> = ({ lang }) => {
               </div>
 
               {isAnswered && (
-                <div
-                  className={`rounded-lg border p-3.5 text-xs leading-relaxed ${
-                    isCorrect
-                      ? 'border-emerald-500/40 bg-emerald-500/10 text-[var(--ink-primary)]'
-                      : 'border-amber-500/40 bg-amber-500/10 text-[var(--ink-primary)]'
-                  }`}
-                >
-                  <div className="flex items-center gap-1.5 font-mono-tech text-[11px] font-bold uppercase">
+                <div className="border-t border-[var(--border-soft)] pt-3 text-xs leading-relaxed text-[var(--ink-primary)]">
+                  <div
+                    className={`flex items-center gap-1.5 font-display text-xs font-semibold ${
+                      isCorrect ? 'text-[var(--status-ok)]' : 'text-[var(--color-accent)]'
+                    }`}
+                  >
                     <HelpCircle size={13} />
                     <span>{isCorrect ? t.spotOn : t.whyMatters}</span>
                   </div>
-                  <p className="mt-1">{q.explanation[lang]}</p>
-                  <p className="mt-1.5 font-mono-tech text-[11px] text-[var(--ink-secondary)]">
+                  <p className="mt-1 text-[var(--ink-secondary)]">{q.explanation[lang]}</p>
+                  <p className="mt-1.5 font-mono-tech text-xs text-[var(--ink-muted)]">
                     {t.realWorld}: {q.realWorldRef[lang]}
                   </p>
                 </div>

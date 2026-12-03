@@ -74,12 +74,9 @@ export const CheatsheetsView: React.FC<CheatsheetsViewProps> = ({ lang }) => {
   const isId = lang === 'id';
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6 space-y-5">
-      <div className="ink-card p-5">
-        <div className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-          {t.kicker}
-        </div>
-        <h1 className="mt-1 font-display text-2xl font-bold text-[var(--ink-primary)]">
+    <div className="mx-auto max-w-5xl px-4 py-6 space-y-6">
+      <div className="border-b border-[var(--border-soft)] pb-4">
+        <h1 className="font-display text-2xl font-semibold text-[var(--ink-primary)]">
           {t.title}
         </h1>
         <p className="mt-1 text-sm text-[var(--ink-secondary)]">{t.subtitle}</p>
@@ -87,16 +84,16 @@ export const CheatsheetsView: React.FC<CheatsheetsViewProps> = ({ lang }) => {
 
       <div className="grid gap-5 md:grid-cols-2">
         {/* Latency Numbers */}
-        <div className="ink-card p-5">
-          <div className="flex items-center gap-2 font-mono-tech text-xs font-bold uppercase text-[var(--ink-primary)]">
-            <Clock size={15} />
+        <div className="ink-card cut-panel p-5">
+          <div className="flex items-center gap-2 font-display text-sm font-semibold text-[var(--ink-primary)]">
+            <Clock size={15} className="text-[var(--color-accent)]" />
             <span>{t.latencyTitle}</span>
           </div>
           <div className="mt-3 divide-y divide-[var(--border-soft)]">
             {LATENCY_NUMBERS.map((row) => (
               <div key={row.op.en} className="flex items-center justify-between py-2 text-xs">
                 <span className="text-[var(--ink-secondary)]">{row.op[lang]}</span>
-                <span className="rounded bg-[var(--bg-panel)] px-2 py-0.5 font-mono-tech font-bold text-[var(--ink-primary)]">
+                <span className="font-mono-tech font-medium text-[var(--ink-primary)] num">
                   {row.time}
                 </span>
               </div>
@@ -104,14 +101,14 @@ export const CheatsheetsView: React.FC<CheatsheetsViewProps> = ({ lang }) => {
           </div>
         </div>
 
-        {/* Back-of-the-envelope capacity */}
-        <div className="ink-card p-5 space-y-3.5">
-          <div className="flex items-center gap-2 font-mono-tech text-xs font-bold uppercase text-[var(--ink-primary)]">
-            <Cpu size={15} />
+        {/* Back-of-the-envelope capacity (ruled rows, no nested cards) */}
+        <div className="ink-card cut-panel p-5">
+          <div className="flex items-center gap-2 font-display text-sm font-semibold text-[var(--ink-primary)]">
+            <Cpu size={15} className="text-[var(--color-accent)]" />
             <span>{t.rulesTitle}</span>
           </div>
-          <div className="space-y-2.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
-            <div className="rounded-lg border border-[var(--border-soft)] bg-[var(--bg-page)] p-3">
+          <div className="mt-3 divide-y divide-[var(--border-soft)] text-xs leading-relaxed text-[var(--ink-secondary)]">
+            <div className="py-2.5">
               <strong className="text-[var(--ink-primary)]">
                 {isId ? '1 Hari = 86.400 detik (~10⁵ detik)' : '1 Day = 86,400 sec (~10⁵ sec)'}
               </strong>
@@ -121,17 +118,17 @@ export const CheatsheetsView: React.FC<CheatsheetsViewProps> = ({ lang }) => {
                   : '100M requests/day ≈ 1,150 req/sec average (3x–5x at peak).'}
               </p>
             </div>
-            <div className="rounded-lg border border-[var(--border-soft)] bg-[var(--bg-page)] p-3">
+            <div className="py-2.5">
               <strong className="text-[var(--ink-primary)]">
                 {isId ? 'Angka Ketersediaan (Nines)' : 'Availability Nines'}
               </strong>
               <p className="mt-0.5">
                 {isId
-                  ? '99,9% = 8,7 jam/tahun downtime · 99,99% = 52 menit/tahun.'
-                  : '99.9% = 8.7 hours/year downtime · 99.99% = 52 mins/year.'}
+                  ? '99,9% = 8,7 jam/tahun downtime; 99,99% = 52 menit/tahun.'
+                  : '99.9% = 8.7 hours/year downtime; 99.99% = 52 mins/year.'}
               </p>
             </div>
-            <div className="rounded-lg border border-[var(--border-soft)] bg-[var(--bg-page)] p-3">
+            <div className="py-2.5">
               <strong className="text-[var(--ink-primary)]">
                 {isId ? 'Aturan Cache 80/20' : '80/20 Cache Sizing'}
               </strong>
@@ -146,14 +143,14 @@ export const CheatsheetsView: React.FC<CheatsheetsViewProps> = ({ lang }) => {
       </div>
 
       {/* Database Selection Matrix */}
-      <div className="ink-card overflow-hidden">
-        <div className="flex items-center gap-2 border-b border-[var(--border-soft)] bg-[var(--bg-panel)] px-5 py-3 font-mono-tech text-xs font-bold uppercase text-[var(--ink-primary)]">
-          <Database size={15} />
+      <div className="ink-card cut-panel overflow-hidden">
+        <div className="flex items-center gap-2 border-b border-[var(--border-soft)] bg-[var(--bg-panel)] px-5 py-3 font-display text-sm font-semibold text-[var(--ink-primary)]">
+          <Database size={15} className="text-[var(--color-accent)]" />
           <span>{t.dbTitle}</span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[var(--border-soft)] bg-[var(--bg-page)] font-mono-tech text-[11px] uppercase text-[var(--ink-muted)]">
+            <thead className="border-b border-[var(--border-soft)] bg-[var(--bg-surface)] font-display text-xs font-medium text-[var(--ink-muted)]">
               <tr>
                 <th className="px-5 py-2.5">{t.storeType}</th>
                 <th className="px-5 py-2.5">{t.bestFor}</th>
@@ -176,25 +173,22 @@ export const CheatsheetsView: React.FC<CheatsheetsViewProps> = ({ lang }) => {
       {/* Production Readiness Checklist */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="ink-card-soft p-4">
-          <div className="flex items-center gap-2 font-mono-tech text-xs font-bold uppercase text-[var(--ink-primary)]">
-            <Shield size={14} />
+          <div className="flex items-center gap-2 font-display text-sm font-semibold text-[var(--ink-primary)]">
+            <Shield size={14} className="text-[var(--color-accent)]" />
             <span>{t.resilienceTitle}</span>
           </div>
-          <ul className="mt-2 space-y-1.5 text-xs text-[var(--ink-secondary)]">
-            <li>
-              •{' '}
+          <ul className="mt-2.5 divide-y divide-[var(--border-soft)] text-xs text-[var(--ink-secondary)]">
+            <li className="py-1.5">
               {isId
                 ? 'Timeout eksplisit di setiap panggilan HTTP/gRPC/DB keluar'
                 : 'Explicit timeouts on every outbound HTTP/gRPC/DB call'}
             </li>
-            <li>
-              •{' '}
+            <li className="py-1.5">
               {isId
                 ? 'Retry terbatas dengan exponential backoff + jitter'
                 : 'Bounded retries with exponential backoff + jitter'}
             </li>
-            <li>
-              •{' '}
+            <li className="py-1.5">
               {isId
                 ? 'Idempotency key pada seluruh endpoint pembayaran & tulis'
                 : 'Idempotency keys on all payment & write endpoints'}
@@ -202,25 +196,22 @@ export const CheatsheetsView: React.FC<CheatsheetsViewProps> = ({ lang }) => {
           </ul>
         </div>
         <div className="ink-card-soft p-4">
-          <div className="flex items-center gap-2 font-mono-tech text-xs font-bold uppercase text-[var(--ink-primary)]">
-            <HardDrive size={14} />
+          <div className="flex items-center gap-2 font-display text-sm font-semibold text-[var(--ink-primary)]">
+            <HardDrive size={14} className="text-[var(--color-accent)]" />
             <span>{t.obsTitle}</span>
           </div>
-          <ul className="mt-2 space-y-1.5 text-xs text-[var(--ink-secondary)]">
-            <li>
-              •{' '}
+          <ul className="mt-2.5 divide-y divide-[var(--border-soft)] text-xs text-[var(--ink-secondary)]">
+            <li className="py-1.5">
               {isId
                 ? 'Log JSON terstruktur dengan korelasi trace_id'
                 : 'Structured JSON logs with trace_id correlation'}
             </li>
-            <li>
-              •{' '}
+            <li className="py-1.5">
               {isId
                 ? 'Metrik RED: Rate, Errors, Duration (P50, P95, P99)'
                 : 'RED metrics: Rate, Errors, Duration (P50, P95, P99)'}
             </li>
-            <li>
-              •{' '}
+            <li className="py-1.5">
               {isId
                 ? 'Rollback canary otomatis saat error 5xx melewati SLO'
                 : 'Automated canary rollback on 5xx SLO burn'}

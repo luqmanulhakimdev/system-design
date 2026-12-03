@@ -44,23 +44,23 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   return (
-    <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b-[1.5px] border-[var(--border-ink)] bg-[var(--bg-surface)] px-4 py-2.5">
+    <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-ink)] bg-[var(--bg-surface)] px-4 py-2.5">
       {/* Left: Brand + Tabs */}
       <div className="flex items-center gap-5">
         <button
           type="button"
           onClick={() => onSelectTab('home')}
-          className="flex items-center gap-2 cursor-pointer"
+          className="flex items-center gap-2.5 cursor-pointer"
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg border-[1.5px] border-[var(--border-ink)] bg-[var(--accent-green)] text-[var(--accent-green-ink)] shadow-[0_1.5px_0_var(--border-ink)]">
-            <Network size={17} strokeWidth={2.2} />
+          <div className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-input)] border border-[var(--color-accent-edge)] bg-[var(--color-accent)] text-[var(--color-accent-ink)] shadow-[var(--shadow-key-accent)]">
+            <Network size={16} strokeWidth={2.2} />
           </div>
-          <span className="font-display text-base font-bold tracking-tight text-[var(--ink-primary)]">
+          <span className="font-display text-base font-semibold tracking-tight text-[var(--ink-primary)]">
             {t.brand}
           </span>
         </button>
 
-        <nav className="hidden md:flex items-center gap-1.5">
+        <nav className="hidden md:flex items-center gap-1">
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
             return (
@@ -68,10 +68,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectTab(item.id)}
-                className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 rounded-[var(--radius-input)] px-3 py-1.5 font-display text-sm font-medium transition-colors cursor-pointer ${
                   isActive
-                    ? 'border-[1.5px] border-[var(--border-ink)] bg-[var(--accent-green)] text-[var(--accent-green-ink)] shadow-[0_1.5px_0_var(--border-ink)]'
-                    : 'border-[1.5px] border-transparent text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]'
+                    ? 'border border-[var(--color-accent)] bg-[var(--color-accent-wash)] text-[var(--color-accent)]'
+                    : 'border border-transparent text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 {item.icon}
@@ -87,7 +87,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <button
           type="button"
           onClick={onOpenSearch}
-          className="flex items-center gap-2 rounded-lg border-[1.5px] border-[var(--border-soft)] bg-[var(--bg-page)] px-3 py-1.5 text-xs text-[var(--ink-muted)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
+          className="flex items-center gap-2 rounded-[var(--radius-input)] border border-[var(--border-soft)] bg-[var(--bg-panel)] px-3 py-1.5 text-xs text-[var(--ink-muted)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
         >
           <Search size={14} />
           <span className="hidden sm:inline">{t.nav.searchPlaceholder}</span>
@@ -100,7 +100,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <button
           type="button"
           onClick={onToggleLang}
-          className="flex h-8 items-center gap-1.5 rounded-lg border-[1.5px] border-[var(--border-soft)] bg-[var(--bg-page)] px-2.5 font-mono-tech text-xs font-bold text-[var(--ink-primary)] hover:border-[var(--border-ink)] cursor-pointer"
+          className="flex h-8 items-center gap-1.5 rounded-[var(--radius-input)] border border-[var(--border-soft)] bg-[var(--bg-panel)] px-2.5 font-display text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--border-ink)] transition-colors cursor-pointer"
           title={t.nav.toggleLang}
         >
           <Globe size={14} className="text-[var(--ink-secondary)]" />
@@ -110,7 +110,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <button
           type="button"
           onClick={onToggleTheme}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border-[1.5px] border-[var(--border-soft)] bg-[var(--bg-page)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)] cursor-pointer"
+          className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-input)] border border-[var(--border-soft)] bg-[var(--bg-panel)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
           title={isDark ? t.nav.toggleThemeLight : t.nav.toggleThemeDark}
         >
           {isDark ? <Sun size={15} /> : <Moon size={15} />}
@@ -126,9 +126,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               key={item.id}
               type="button"
               onClick={() => onSelectTab(item.id)}
-              className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium cursor-pointer ${
+              className={`flex shrink-0 items-center gap-1.5 rounded-[var(--radius-input)] px-2.5 py-1 font-display text-xs font-medium cursor-pointer ${
                 isActive
-                  ? 'border border-[var(--border-ink)] bg-[var(--accent-green)] text-[var(--accent-green-ink)]'
+                  ? 'border border-[var(--color-accent)] bg-[var(--color-accent-wash)] text-[var(--color-accent)]'
                   : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)]'
               }`}
             >

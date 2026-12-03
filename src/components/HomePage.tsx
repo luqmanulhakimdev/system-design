@@ -11,7 +11,6 @@ import {
   Folder,
   Layers,
   ShieldCheck,
-  Sparkles,
   Zap,
 } from 'lucide-react';
 import { localizeLesson, localizeModuleTitle } from '../i18n/lessonsId';
@@ -44,49 +43,31 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   return (
     <div className="flex-1 overflow-y-auto">
-      {/* Hero Section */}
-      <section className="iso-grid-bg border-b-[1.5px] border-[var(--border-ink)] px-4 py-10 sm:px-6 lg:py-14">
+      {/* Hero Section — Cobalt Field */}
+      <section className="iso-grid-bg border-b border-[var(--border-ink)] px-4 py-10 sm:px-6 lg:py-12">
         <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-12">
           {/* Left Hero Copy */}
-          <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[var(--border-ink)] bg-[var(--accent-yellow)] px-3 py-1 font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[var(--ink-primary)]">
-              <Sparkles size={13} />
-              <span>
-                {isId
-                  ? 'DOKUMENTASI & VISUALISASI INTERAKTIF'
-                  : 'INTERACTIVE ARCHITECTURE HANDBOOK'}
-              </span>
-            </div>
-
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold leading-[1.12] tracking-tight text-[var(--ink-primary)]">
+          <div className="lg:col-span-7 space-y-5 min-w-0">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold leading-[1.06] tracking-[var(--tracking-display)] text-[var(--ink-primary)]">
               {isId
-                ? 'Pahami System Design Secara Visual — Dari Fondasi Hingga Skala Produksi.'
-                : 'Master System Design Visually — From Fundamentals to Production Scale.'}
+                ? 'Pahami System Design Secara Visual Hingga Skala Produksi.'
+                : 'Master System Design Visually to Production Scale.'}
             </h1>
 
-            <div className="space-y-2.5 text-sm sm:text-[15px] leading-relaxed text-[var(--ink-secondary)]">
-              <p>
-                {isId
-                  ? 'System Design adalah seni dan rekayasa merancang bagaimana komponen perangkat lunak — server, database, cache, load balancer, dan message queue — saling terhubung agar sistem tetap cepat, aman, dan tidak tumbang saat jutaan pengguna mengaksesnya bersamaan.'
-                  : 'System Design is the engineering discipline of composing servers, databases, caches, load balancers, and message queues so an application stays fast, secure, and reliable as traffic scales to millions of users.'}
-              </p>
-              <p className="text-[var(--ink-primary)] font-medium">
-                {isId
-                  ? 'Bayangkan merancang kota modern: Anda tidak cuma membangun satu rumah, tapi mengatur jalan tol (Load Balancer), gudang terdekat (CDN & Cache), jalur pos (Queue), hingga listrik cadangan (Failover) agar kota tetap hidup tanpa macet.'
-                  : 'Think of it like designing a modern city: you are not just building one house — you are planning highways (Load Balancers), local warehouses (CDNs & Caches), postal routes (Queues), and backup power (Failover) so the city never gridlocks.'}
-              </p>
-            </div>
+            <p className="lead text-sm sm:text-base leading-relaxed text-[var(--ink-secondary)]">
+              {isId
+                ? 'Pelajari cara merancang server, database, cache, antrean, dan payment platform secara interaktif—lengkap dengan analogi sederhana, aturan penggunaan, dan kode produksi nyata.'
+                : 'Explore how servers, databases, caches, queues, and payment platforms fit together through animated isometric flows, clear analogies, trade-off matrices, and production code.'}
+            </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => onStartLearning('latency-throughput')}
-                className="ink-btn flex items-center gap-2 bg-[var(--accent-green)] px-5 py-2.5 text-sm font-bold text-[var(--accent-green-ink)] cursor-pointer"
+                className="ink-btn key-primary flex items-center gap-2 px-5 py-2.5 font-display text-sm font-semibold cursor-pointer"
               >
                 <span>
-                  {isId
-                    ? 'Mulai Belajar: 01. Fondasi'
-                    : 'Start Learning: 01. Foundations'}
+                  {isId ? 'Mulai Belajar: 01. Fondasi' : 'Start Learning: 01. Foundations'}
                 </span>
                 <ArrowRight size={16} />
               </button>
@@ -94,97 +75,88 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateTab('lab')}
-                className="ink-btn flex items-center gap-2 bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--ink-primary)] cursor-pointer"
+                className="ink-btn flex items-center gap-2 px-4 py-2.5 font-display text-sm font-medium cursor-pointer"
               >
                 <FlaskConical size={16} />
-                <span>{isId ? 'Coba Simulator Lab' : 'Try Design Lab'}</span>
+                <span>{isId ? 'Coba Lab Arsitektur' : 'Try Architecture Lab'}</span>
               </button>
             </div>
 
-            {/* Quick Stats */}
-            <div className="flex flex-wrap items-center gap-5 pt-2 font-mono-tech text-xs text-[var(--ink-muted)]">
+            {/* Quick Stats (no middle-dot joining) */}
+            <div className="flex flex-wrap items-center gap-6 pt-2 font-mono-tech text-xs text-[var(--ink-muted)] num">
               <span>
                 <strong className="text-[var(--ink-primary)]">{modules.length}</strong>{' '}
-                {isId ? 'Modul Terstruktur' : 'Structured Modules'}
+                {isId ? 'modul' : 'modules'}
               </span>
-              <span>·</span>
               <span>
                 <strong className="text-[var(--ink-primary)]">{totalLessons}</strong>{' '}
-                {isId ? 'Materi Interaktif' : 'Interactive Lessons'}
+                {isId ? 'materi interaktif' : 'interactive lessons'}
               </span>
-              <span>·</span>
               <span>
                 <strong className="text-[var(--ink-primary)]">{completedLessons.size}</strong>{' '}
-                {isId ? 'Selesai' : 'Completed'}
+                {isId ? 'selesai' : 'completed'}
               </span>
             </div>
           </div>
 
-          {/* Right: 4-Pillar Method Card */}
+          {/* Right: 4-Pillar Method Ledger (ruled rows, no nested cards!) */}
           <div className="lg:col-span-5">
-            <div className="ink-card bg-[var(--bg-surface)] p-5 space-y-3.5 shadow-[4px_4px_0_var(--border-ink)]">
-              <div className="flex items-center justify-between border-b border-[var(--border-soft)] pb-2.5">
-                <span className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-                  {isId ? 'YANG ADA DI SETIAP MATERI' : 'INSIDE EVERY LESSON'}
+            <div className="ink-card cut-panel overflow-hidden">
+              <div className="flex items-center justify-between border-b border-[var(--border-soft)] bg-[var(--bg-panel)] px-4 py-2.5">
+                <span className="font-display text-xs font-medium text-[var(--ink-secondary)]">
+                  {isId ? 'Format setiap materi' : 'Inside every lesson'}
                 </span>
-                <span className="rounded border border-[var(--border-ink)] bg-[var(--accent-lavender)] px-2 py-0.5 font-mono-tech text-[10px] font-bold">
-                  4-IN-1 FORMAT
+                <span className="font-mono-tech text-xs font-medium text-[var(--color-accent)]">
+                  4-in-1
                 </span>
               </div>
 
-              {[
-                {
-                  icon: <Layers size={16} />,
-                  bg: 'bg-[var(--accent-peach)]',
-                  title: isId ? '1. Diagram Isometrik Hidup' : '1. Animated Isometric Flow',
-                  desc: isId
-                    ? 'Lihat pergerakan request, response, dan kegagalan secara visual langkah demi langkah.'
-                    : 'Watch request, response, and failure packets move across nodes step-by-step.',
-                },
-                {
-                  icon: <BookOpen size={16} />,
-                  bg: 'bg-[var(--accent-blue)]',
-                  title: isId ? '2. Penjelasan Teknis + Analogi' : '2. Technical + Everyday Analogy',
-                  desc: isId
-                    ? 'Definisi teknis yang akurat di awal, diikuti analogi "Bayangkan..." yang mudah dicerna.'
-                    : 'Precise engineering mechanics first, followed by intuitive everyday analogies.',
-                },
-                {
-                  icon: <Compass size={16} />,
-                  bg: 'bg-[var(--accent-yellow)]',
-                  title: isId ? '3. Kapan Pakai & Trade-Off' : '3. Usage & Trade-off Matrix',
-                  desc: isId
-                    ? 'Aturan praktis kapan arsitektur ini wajib dipakai, kapan harus dihindari, dan biayanya.'
-                    : 'Clear criteria for when to adopt, when to avoid, and architectural costs.',
-                },
-                {
-                  icon: <Building2 size={16} />,
-                  bg: 'bg-[var(--accent-green)]',
-                  title: isId ? '4. Studi Kasus Nyata + Kode' : '4. Real-World Case & Code',
-                  desc: isId
-                    ? 'Bagaimana Shopify, Netflix, Discord, Stripe, dan Google menerapkannya beserta contoh TypeScript/SQL.'
-                    : 'How Shopify, Netflix, Discord, Stripe, and Google use it with TypeScript/SQL snippets.',
-                },
-              ].map((item) => (
-                <div
-                  key={item.title}
-                  className="flex items-start gap-3 rounded-lg border border-[var(--border-soft)] bg-[var(--bg-page)] p-3"
-                >
-                  <div
-                    className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-ink)] ${item.bg} text-[#1F1E1A]`}
-                  >
-                    {item.icon}
-                  </div>
-                  <div>
-                    <div className="font-display text-sm font-bold text-[var(--ink-primary)]">
-                      {item.title}
+              <div className="divide-y divide-[var(--border-soft)]">
+                {[
+                  {
+                    icon: <Layers size={15} />,
+                    title: isId ? '1. Diagram Isometrik Hidup' : '1. Animated Isometric Flow',
+                    desc: isId
+                      ? 'Lihat pergerakan request, response, dan kegagalan secara visual langkah demi langkah.'
+                      : 'Watch request, response, and failure packets move across nodes step-by-step.',
+                  },
+                  {
+                    icon: <BookOpen size={15} />,
+                    title: isId ? '2. Penjelasan Teknis + Analogi' : '2. Technical + Everyday Analogy',
+                    desc: isId
+                      ? 'Definisi teknis yang akurat di awal, diikuti analogi sehari-hari yang mudah dicerna.'
+                      : 'Precise engineering mechanics first, followed by intuitive everyday analogies.',
+                  },
+                  {
+                    icon: <Compass size={15} />,
+                    title: isId ? '3. Kapan Pakai & Trade-Off' : '3. Usage & Trade-off Matrix',
+                    desc: isId
+                      ? 'Aturan praktis kapan arsitektur ini wajib dipakai, kapan dihindari, dan biayanya.'
+                      : 'Clear criteria for when to adopt, when to avoid, and architectural costs.',
+                  },
+                  {
+                    icon: <Building2 size={15} />,
+                    title: isId ? '4. Studi Kasus Nyata + Kode' : '4. Real-World Case & Code',
+                    desc: isId
+                      ? 'Bagaimana Shopify, Netflix, Discord, Stripe, dan Google menerapkannya di produksi.'
+                      : 'How Shopify, Netflix, Discord, Stripe, and Google use it with production code.',
+                  },
+                ].map((item) => (
+                  <div key={item.title} className="flex items-start gap-3 px-4 py-3">
+                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-input)] border border-[var(--color-accent)]/30 bg-[var(--color-accent-wash)] text-[var(--color-accent)]">
+                      {item.icon}
                     </div>
-                    <p className="mt-0.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                      {item.desc}
-                    </p>
+                    <div>
+                      <div className="font-display text-sm font-semibold text-[var(--ink-primary)]">
+                        {item.title}
+                      </div>
+                      <p className="mt-0.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                        {item.desc}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -194,23 +166,18 @@ export const HomePage: React.FC<HomePageProps> = ({
       <div className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6">
         {/* 3 Core Goals of System Design */}
         <section className="space-y-4">
-          <div>
-            <div className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-              {isId ? 'MENGAPA INI PENTING?' : 'WHY LEARN SYSTEM DESIGN?'}
-            </div>
-            <h2 className="mt-1 font-display text-2xl font-bold text-[var(--ink-primary)]">
-              {isId
-                ? '3 Pilar Utama Sistem Produksi Modern'
-                : '3 Core Pillars of Production Systems'}
-            </h2>
-          </div>
+          <h2 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
+            {isId
+              ? '3 Pilar Utama Sistem Produksi Modern'
+              : '3 Core Pillars of Production Systems'}
+          </h2>
 
           <div className="grid gap-4 md:grid-cols-3">
-            <div className="ink-card p-5 space-y-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-ink)] bg-[var(--accent-yellow)] text-[#1F1E1A]">
-                <Zap size={18} />
+            <div className="ink-card cut-panel p-5 space-y-2">
+              <div className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-input)] bg-[var(--color-accent-wash)] text-[var(--color-accent)]">
+                <Zap size={17} />
               </div>
-              <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
+              <h3 className="font-display text-base font-semibold text-[var(--ink-primary)]">
                 {isId ? 'Kecepatan & Skalabilitas' : 'Speed & Scalability'}
               </h3>
               <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
@@ -220,11 +187,11 @@ export const HomePage: React.FC<HomePageProps> = ({
               </p>
             </div>
 
-            <div className="ink-card p-5 space-y-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-ink)] bg-[var(--accent-green)] text-[#1F1E1A]">
-                <ShieldCheck size={18} />
+            <div className="ink-card cut-panel p-5 space-y-2">
+              <div className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-input)] bg-[var(--color-accent-wash)] text-[var(--color-accent)]">
+                <ShieldCheck size={17} />
               </div>
-              <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
+              <h3 className="font-display text-base font-semibold text-[var(--ink-primary)]">
                 {isId ? 'Ketahanan & Keamanan' : 'Reliability & Security'}
               </h3>
               <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
@@ -234,11 +201,11 @@ export const HomePage: React.FC<HomePageProps> = ({
               </p>
             </div>
 
-            <div className="ink-card p-5 space-y-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-ink)] bg-[var(--accent-lavender)] text-[#1F1E1A]">
-                <Database size={18} />
+            <div className="ink-card cut-panel p-5 space-y-2">
+              <div className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-input)] bg-[var(--color-accent-wash)] text-[var(--color-accent)]">
+                <Database size={17} />
               </div>
-              <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
+              <h3 className="font-display text-base font-semibold text-[var(--ink-primary)]">
                 {isId ? 'Integritas Data & Arsitektur' : 'Data Integrity & Architecture'}
               </h3>
               <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
@@ -250,20 +217,15 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </section>
 
-        {/* Complete 10-Module Curriculum Summary */}
+        {/* Complete Curriculum Summary */}
         <section className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <div className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-                {isId ? 'RINGKASAN KURIKULUM LENGKAP' : 'COMPLETE CURRICULUM SUMMARY'}
-              </div>
-              <h2 className="mt-1 font-display text-2xl font-bold text-[var(--ink-primary)]">
-                {isId
-                  ? `Apa Saja yang Akan Anda Pelajari (${modules.length} Modul)`
-                  : `Everything Covered in This Documentation (${modules.length} Modules)`}
-              </h2>
-            </div>
-            <span className="font-mono-tech text-xs text-[var(--ink-muted)]">
+            <h2 className="font-display text-xl font-semibold text-[var(--ink-primary)]">
+              {isId
+                ? `Apa Saja yang Akan Anda Pelajari (${modules.length} Modul)`
+                : `Everything Covered in This Documentation (${modules.length} Modules)`}
+            </h2>
+            <span className="font-display text-xs text-[var(--ink-muted)]">
               {isId
                 ? 'Klik topik mana saja untuk langsung membuka materi'
                 : 'Click any topic below to jump straight in'}
@@ -277,18 +239,18 @@ export const HomePage: React.FC<HomePageProps> = ({
                 (mod.subGroups?.reduce((acc, sg) => acc + sg.lessons.length, 0) ?? 0);
 
               return (
-                <div key={mod.id} className="ink-card p-4 space-y-3">
-                  <div className="flex items-center justify-between">
+                <div key={mod.id} className="ink-card cut-panel p-4 space-y-3">
+                  <div className="flex items-center justify-between border-b border-[var(--border-soft)] pb-2.5">
                     <div className="flex items-center gap-2.5">
                       <Folder
-                        size={17}
+                        size={16}
                         style={{ color: mod.folderColor, fill: mod.folderColor }}
                       />
-                      <span className="font-display text-base font-bold text-[var(--ink-primary)]">
+                      <span className="font-display text-sm font-semibold text-[var(--ink-primary)]">
                         {mod.number}. {localizeModuleTitle(mod, lang)}
                       </span>
                     </div>
-                    <span className="rounded border border-[var(--border-soft)] bg-[var(--bg-panel)] px-2 py-0.5 font-mono-tech text-[10.5px] text-[var(--ink-muted)]">
+                    <span className="font-mono-tech text-xs text-[var(--ink-muted)] num">
                       {modLessonCount} {isId ? 'materi' : 'lessons'}
                     </span>
                   </div>
@@ -302,10 +264,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                           key={lesson.id}
                           type="button"
                           onClick={() => onStartLearning(lesson.id)}
-                          className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-all cursor-pointer ${
+                          className={`rounded-[var(--radius-input)] border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                             isDone
-                              ? 'border-[var(--border-ink)] bg-[var(--accent-green)] text-[var(--accent-green-ink)]'
-                              : 'border-[var(--border-soft)] bg-[var(--bg-page)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)]'
+                              ? 'border-[var(--color-accent)] bg-[var(--color-accent-wash)] text-[var(--color-accent)]'
+                              : 'border-[var(--border-soft)] bg-[var(--bg-panel)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)]'
                           }`}
                         >
                           {lesson.title}
@@ -315,11 +277,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </div>
 
                   {mod.subGroups?.map((sg) => (
-                    <div
-                      key={sg.id}
-                      className="rounded-lg border border-[var(--border-soft)] bg-[var(--bg-page)] p-2.5 space-y-2"
-                    >
-                      <div className="flex items-center gap-1.5 font-mono-tech text-[11px] font-bold text-[var(--ink-primary)]">
+                    <div key={sg.id} className="border-t border-[var(--border-soft)] pt-2.5 space-y-2">
+                      <div className="flex items-center gap-1.5 font-display text-xs font-semibold text-[var(--ink-primary)]">
                         <Folder
                           size={13}
                           style={{
@@ -338,10 +297,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                               key={lesson.id}
                               type="button"
                               onClick={() => onStartLearning(lesson.id)}
-                              className={`rounded-md border px-2 py-0.5 text-[11px] font-medium transition-all cursor-pointer ${
+                              className={`rounded-[var(--radius-input)] border px-2 py-0.5 text-xs font-medium transition-colors cursor-pointer ${
                                 isDone
-                                  ? 'border-[var(--border-ink)] bg-[var(--accent-green)] text-[var(--accent-green-ink)]'
-                                  : 'border-[var(--border-soft)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)]'
+                                  ? 'border-[var(--color-accent)] bg-[var(--color-accent-wash)] text-[var(--color-accent)]'
+                                  : 'border-[var(--border-soft)] bg-[var(--bg-panel)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)]'
                               }`}
                             >
                               {lesson.title}
@@ -362,13 +321,13 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => onNavigateTab('practice')}
-            className="ink-card p-5 text-left hover:shadow-[3px_3px_0_var(--border-ink)] transition-shadow cursor-pointer"
+            className="ink-card cut-panel p-5 text-left hover:border-[var(--color-accent)] transition-colors cursor-pointer"
           >
-            <div className="flex items-center gap-2 font-mono-tech text-xs font-bold uppercase text-[var(--ink-muted)]">
+            <div className="flex items-center gap-2 font-display text-xs font-medium text-[var(--color-accent)]">
               <Cpu size={15} />
-              <span>{isId ? 'MODE LATIHAN' : 'PRACTICE MODE'}</span>
+              <span>{isId ? 'Tantangan Kasus' : 'Case Challenges'}</span>
             </div>
-            <div className="mt-1.5 font-display text-base font-bold text-[var(--ink-primary)]">
+            <div className="mt-1.5 font-display text-base font-semibold text-[var(--ink-primary)]">
               {isId ? 'Uji Intuisi Arsitektur' : 'Architecture Decision Scenarios'}
             </div>
             <p className="mt-1 text-xs text-[var(--ink-secondary)]">
@@ -381,14 +340,14 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => onNavigateTab('lab')}
-            className="ink-card p-5 text-left hover:shadow-[3px_3px_0_var(--border-ink)] transition-shadow cursor-pointer"
+            className="ink-card cut-panel p-5 text-left hover:border-[var(--color-accent)] transition-colors cursor-pointer"
           >
-            <div className="flex items-center gap-2 font-mono-tech text-xs font-bold uppercase text-[var(--ink-muted)]">
+            <div className="flex items-center gap-2 font-display text-xs font-medium text-[var(--color-accent)]">
               <FlaskConical size={15} />
-              <span>{isId ? 'SIMULATOR INTERAKTIF' : 'INTERACTIVE SANDBOX'}</span>
+              <span>{isId ? 'Lab Arsitektur' : 'Architecture Lab'}</span>
             </div>
-            <div className="mt-1.5 font-display text-base font-bold text-[var(--ink-primary)]">
-              {isId ? 'Design Lab: Simulator RPS' : 'Design Lab: Capacity Simulator'}
+            <div className="mt-1.5 font-display text-base font-semibold text-[var(--ink-primary)]">
+              {isId ? 'Simulator Kapasitas RPS' : 'Interactive Capacity Simulator'}
             </div>
             <p className="mt-1 text-xs text-[var(--ink-secondary)]">
               {isId
@@ -400,18 +359,18 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => onNavigateTab('cheatsheets')}
-            className="ink-card p-5 text-left hover:shadow-[3px_3px_0_var(--border-ink)] transition-shadow cursor-pointer"
+            className="ink-card cut-panel p-5 text-left hover:border-[var(--color-accent)] transition-colors cursor-pointer"
           >
-            <div className="flex items-center gap-2 font-mono-tech text-xs font-bold uppercase text-[var(--ink-muted)]">
+            <div className="flex items-center gap-2 font-display text-xs font-medium text-[var(--color-accent)]">
               <FileText size={15} />
-              <span>{isId ? 'REFERENSI CEPAT' : 'QUICK REFERENCE'}</span>
+              <span>{isId ? 'Buku Saku' : 'Field Guide'}</span>
             </div>
-            <div className="mt-1.5 font-display text-base font-bold text-[var(--ink-primary)]">
-              {isId ? 'Cheatsheet & Angka Latensi' : 'Latency & DB Cheatsheets'}
+            <div className="mt-1.5 font-display text-base font-semibold text-[var(--ink-primary)]">
+              {isId ? 'Angka Latensi & Matriks DB' : 'Latency & DB Reference'}
             </div>
             <p className="mt-1 text-xs text-[var(--ink-secondary)]">
               {isId
-                ? 'Contekan angka latensi, aturan estimasi kapasitas, dan matriks pemilihan database.'
+                ? 'Referensi angka latensi, aturan estimasi kapasitas, dan matriks pemilihan database.'
                 : 'Keep latency numbers, capacity estimation rules, and DB matrices at your fingertips.'}
             </p>
           </button>

@@ -29,16 +29,27 @@ describe('App Integration & Navigation', () => {
     ).toBeInTheDocument();
 
     // Go to Practice tab in ID
-    fireEvent.click(screen.getAllByRole('button', { name: 'Latihan' })[0]);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Tantangan Kasus' })[0]);
     expect(screen.getByText('Latihan Keputusan Arsitektur')).toBeInTheDocument();
 
     // Go to Design Lab tab in ID
-    fireEvent.click(screen.getAllByRole('button', { name: 'Lab Desain' })[0]);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Lab Arsitektur' })[0]);
     expect(screen.getByText('Lab Desain: Simulator Kapasitas & Ketahanan')).toBeInTheDocument();
 
     // Go to Cheatsheets tab in ID
-    fireEvent.click(screen.getAllByRole('button', { name: 'Ringkasan' })[0]);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Buku Saku' })[0]);
     expect(screen.getByText('Ringkasan System Design')).toBeInTheDocument();
+  });
+
+  it('collapses and reopens the course sidebar', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /Start Learning: 01\. Foundations/i }));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
+    expect(screen.queryByText('PROGRESS')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Show Curriculum' }));
+    expect(screen.getByText('PROGRESS')).toBeInTheDocument();
   });
 
   it('steps through lesson diagrams and switches documentation tabs', () => {

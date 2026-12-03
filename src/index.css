@@ -1,61 +1,32 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Cobalt (deal 1/3, seed interactive-system-documentation-architecture-84d7·87fa2357·2026-12-03·r0) · redesign: restyle
+ * nav: sticky top bar with 5 destinations · signature: interactive isometric architecture canvas · states: default, hover, focus, active, completed
+ * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P1 H2 E2 S2 R1 V2 · weakest: S, flattened nested cards to hairline rules and replaced warm literal hexes with Cobalt tokens */
+/* Hallmark · dropped node-shadow · flattened SVG drop shadows to clean Cobalt hairlines */
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
 
 :root {
-  --bg-page: #f7f4ec;
-  --bg-surface: #fdfcf8;
-  --bg-panel: #f4f0e6;
-  --bg-canvas: #faf7ef;
-  --bg-hover: #efeade;
+  --bg-page: var(--color-paper);
+  --bg-surface: var(--color-paper);
+  --bg-panel: var(--color-paper-2);
+  --bg-canvas: var(--color-paper-2);
+  --bg-hover: var(--color-paper-3);
 
-  --ink-primary: #1f1e1a;
-  --ink-secondary: #5c584f;
-  --ink-muted: #8a8478;
+  --ink-primary: var(--color-ink);
+  --ink-secondary: var(--color-ink-2);
+  --ink-muted: var(--color-muted);
 
-  --border-ink: #2a2823;
-  --border-soft: #dfd9cb;
+  --border-ink: var(--color-rule-2);
+  --border-soft: var(--color-rule);
 
-  --accent-green: #d2ecc0;
-  --accent-green-strong: #a8df84;
-  --accent-green-ink: #1e3315;
+  --accent-cobalt: var(--color-accent);
+  --accent-cobalt-wash: var(--color-accent-wash);
+  --accent-cobalt-ink: var(--color-accent-ink);
 
-  --accent-lavender: #ebe5f7;
-  --accent-lavender-border: #c5b6e8;
-
-  --accent-peach: #f6c89f;
-  --accent-yellow: #f9efc7;
-  --accent-blue: #d6e7f7;
-  --accent-red: #f8d4d1;
-}
-
-.dark {
-  --bg-page: #161614;
-  --bg-surface: #1e1d1a;
-  --bg-panel: #252420;
-  --bg-canvas: #1a1916;
-  --bg-hover: #2d2b26;
-
-  --ink-primary: #f2efe7;
-  --ink-secondary: #b9b3a6;
-  --ink-muted: #7f7a6f;
-
-  --border-ink: #47443c;
-  --border-soft: #33312b;
-
-  --accent-green: #2c4421;
-  --accent-green-strong: #4e7d38;
-  --accent-green-ink: #e2f5d6;
-
-  --accent-lavender: #2d263d;
-  --accent-lavender-border: #554777;
-
-  --accent-peach: #573d29;
-  --accent-yellow: #473d1e;
-  --accent-blue: #223548;
-  --accent-red: #4a2625;
-}
-
-* {
-  box-sizing: border-box;
+  --status-ok: var(--color-success);
+  --status-err: var(--color-error);
 }
 
 html,
@@ -64,48 +35,58 @@ body,
   height: 100%;
   margin: 0;
   padding: 0;
-  background-color: var(--bg-page);
-  color: var(--ink-primary);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  -webkit-font-smoothing: antialiased;
 }
 
 .font-display {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-display);
 }
 
 .font-mono-tech {
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: var(--font-outlier);
 }
 
-/* Tactile paper-ink card & button utilities */
+/* Cobalt surface & cut-corner panels */
 .ink-card {
-  background-color: var(--bg-surface);
-  border: 1.5px solid var(--border-ink);
-  border-radius: 10px;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  border: var(--rule-hair, 1px) solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
 .ink-card-soft {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-soft);
-  border-radius: 10px;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  border: var(--rule-hair, 1px) solid var(--color-rule);
+  border-radius: var(--radius-card);
 }
 
+@supports (corner-shape: bevel) {
+  .cut-panel {
+    border-radius: var(--cut-l) 4px var(--cut-l) 4px;
+    corner-shape: bevel round bevel round;
+  }
+}
+
+/* Cobalt keycap buttons */
 .ink-btn {
-  border: 1.5px solid var(--border-ink);
-  border-radius: 8px;
-  box-shadow: 0 2px 0 var(--border-ink);
-  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+  border: var(--rule-hair, 1px) solid var(--color-rule-2);
+  border-radius: var(--radius-input);
+  background-color: var(--color-key-face);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-key);
+  transition: transform var(--dur-micro) var(--ease-out),
+    box-shadow var(--dur-micro) var(--ease-out),
+    background-color var(--dur-micro) var(--ease-out);
 }
 
 .ink-btn:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 3px 0 var(--border-ink);
 }
 
 .ink-btn:active:not(:disabled) {
-  transform: translateY(1px);
-  box-shadow: 0 1px 0 var(--border-ink);
+  transform: translateY(2px);
+  box-shadow: var(--shadow-key-press);
 }
 
 .ink-btn:disabled {
@@ -114,20 +95,22 @@ body,
   box-shadow: none;
 }
 
-/* Isometric SVG subtle background grid */
+.key-primary {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent-edge);
+  color: var(--color-accent-ink);
+  box-shadow: var(--shadow-key-accent);
+}
+
+/* Cobalt 8x16 technical cell grid background */
 .iso-grid-bg {
-  background-color: var(--bg-canvas);
-  background-image:
-    linear-gradient(30deg, var(--border-soft) 1px, transparent 1px),
-    linear-gradient(150deg, var(--border-soft) 1px, transparent 1px);
-  background-size: 40px 23px;
-  background-position: 0 0, 0 0;
+  background-color: var(--color-paper-2);
+  background-image: radial-gradient(var(--color-glyph-2) 1px, transparent 1px);
+  background-size: 16px 16px;
 }
 
 .dark .iso-grid-bg {
-  background-image:
-    linear-gradient(30deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(150deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-image: radial-gradient(var(--color-graphite-glyph-1) 1px, transparent 1px);
 }
 
 /* Custom thin scrollbars */
@@ -141,10 +124,10 @@ body,
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-soft);
-  border-radius: 999px;
+  background: var(--color-rule-2);
+  border-radius: var(--radius-pill);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--ink-muted);
+  background: var(--color-muted);
 }

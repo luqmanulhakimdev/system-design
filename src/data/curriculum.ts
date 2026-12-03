@@ -94,6 +94,11 @@ import {
   notificationSystemLesson,
   paginationLesson,
 } from './lessons/webPatternsSuite';
+import {
+  cookiesLesson,
+  localStorageLesson,
+  sessionLesson,
+} from './lessons/clientStateSuite';
 
 function withOrder(moduleId: string, lessons: Lesson[]): Lesson[] {
   return lessons.map((l, idx) => ({
@@ -107,7 +112,7 @@ export const COURSE_MODULES: CourseModule[] = [
   {
     id: 'foundations',
     number: '01',
-    title: 'Foundations',
+    title: 'Core Foundations & Networking',
     folderColor: '#E8A838',
     lessons: withOrder('foundations', [
       latencyThroughputLesson,
@@ -118,7 +123,7 @@ export const COURSE_MODULES: CourseModule[] = [
   {
     id: 'scaling',
     number: '02',
-    title: 'Scaling & Caching',
+    title: 'Scalability & Edge Caching',
     folderColor: '#4BA3E3',
     lessons: withOrder('scaling', [
       scalabilityLesson,
@@ -132,13 +137,13 @@ export const COURSE_MODULES: CourseModule[] = [
   {
     id: 'data-storage',
     number: '03',
-    title: 'Data & Storage',
+    title: 'Storage & Data Engines',
     folderColor: '#67B868',
     lessons: withOrder('data-storage', [
       sqlVsNosqlLesson,
-      readReplicasLesson,
       databaseIndexingLesson,
       paginationLesson,
+      readReplicasLesson,
       dataPartitioningLesson,
       shardingLesson,
       transactionsIsolationLesson,
@@ -149,7 +154,7 @@ export const COURSE_MODULES: CourseModule[] = [
   {
     id: 'communication',
     number: '04',
-    title: 'Communication',
+    title: 'Protocols & Messaging',
     folderColor: '#E89149',
     lessons: withOrder('communication', [
       restRpcGraphqlLesson,
@@ -165,10 +170,10 @@ export const COURSE_MODULES: CourseModule[] = [
   {
     id: 'reliability',
     number: '05',
-    title: 'Reliability',
+    title: 'Resilience & Fault Tolerance',
     folderColor: '#D95D5D',
     lessons: withOrder('reliability', [
-      { ...faultToleranceLesson, title: 'Redundancy & Failover' },
+      { ...faultToleranceLesson, title: 'Redundancy & Multi-AZ Failover' },
       timeoutsRetriesLesson,
       retryMechanismLesson,
       idempotencyKeyLesson,
@@ -180,11 +185,11 @@ export const COURSE_MODULES: CourseModule[] = [
   {
     id: 'architecture',
     number: '06',
-    title: 'Architecture',
+    title: 'Distributed Architecture',
     folderColor: '#8E6CE6',
     lessons: withOrder('architecture', [
       monolithVsMicroservicesLesson,
-      { ...serviceDiscoveryLesson, title: 'Service Discovery & Gateways' },
+      { ...serviceDiscoveryLesson, title: 'Service Discovery & API Gateways' },
       consistentHashingLesson,
       sagasLesson,
       eventDrivenLesson,
@@ -195,21 +200,24 @@ export const COURSE_MODULES: CourseModule[] = [
   {
     id: 'security',
     number: '07',
-    title: 'Security',
+    title: 'Identity, State & Security',
     folderColor: '#E25E8D',
     lessons: withOrder('security', [
-      { ...apiGatewayAuthLesson, title: 'Authentication (JWT & OAuth)' },
+      cookiesLesson,
+      localStorageLesson,
+      sessionLesson,
+      { ...apiGatewayAuthLesson, title: 'Authentication (JWT & OAuth2)' },
       authorizationLesson,
       ssoLesson,
+      formVerificationLesson,
       encryptionSecretsLesson,
       secretManagementLesson,
-      formVerificationLesson,
     ]),
   },
   {
     id: 'observability',
     number: '08',
-    title: 'Observability',
+    title: 'Observability & SRE',
     folderColor: '#3B9B96',
     lessons: withOrder('observability', [
       monitoringLesson,
@@ -217,25 +225,25 @@ export const COURSE_MODULES: CourseModule[] = [
       loggingLesson,
       metricsLesson,
       distributedTracesLesson,
-      alertingLesson,
       correlationIdLesson,
+      alertingLesson,
     ]),
   },
   {
     id: 'shipping',
     number: '09',
-    title: 'Shipping',
+    title: 'Delivery & Infrastructure',
     folderColor: '#74B84A',
     lessons: withOrder('shipping', [
       containersLesson,
       testingLesson,
-      { ...blueGreenCanaryLesson, title: 'CI/CD & Deployments' },
+      { ...blueGreenCanaryLesson, title: 'CI/CD & Progressive Delivery' },
     ]),
   },
   {
     id: 'whole-systems',
     number: '10',
-    title: 'Whole Systems',
+    title: 'End-to-End Case Studies',
     folderColor: '#48A999',
     lessons: withOrder('whole-systems', [
       urlShortenerLesson,

@@ -43,7 +43,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         })),
         ...(mod.subGroups?.flatMap((sg) =>
           sg.lessons.map((l) => ({
-            label: `${mod.number}. ${localizeModuleTitle(mod, lang)} > ${sg.title}`,
+            label: `${mod.number}. ${localizeModuleTitle(mod, lang)} / ${sg.title}`,
             lesson: l,
           }))
         ) ?? []),
@@ -72,11 +72,11 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/45 p-4 pt-20 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[var(--color-ink)]/55 p-4 pt-20"
       onClick={onClose}
     >
       <div
-        className="ink-card w-full max-w-xl overflow-hidden shadow-2xl"
+        className="ink-card cut-panel w-full max-w-xl overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-2.5 border-b border-[var(--border-soft)] px-4 py-3">
@@ -92,7 +92,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1 text-[var(--ink-muted)] hover:bg-[var(--bg-hover)] cursor-pointer"
+            className="rounded p-1 text-[var(--ink-muted)] hover:bg-[var(--bg-hover)] transition-colors cursor-pointer"
           >
             <X size={16} />
           </button>
@@ -112,16 +112,19 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                   onSelectLesson(lesson.id);
                   onClose();
                 }}
-                className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left hover:bg-[var(--bg-hover)] cursor-pointer"
+                className="flex w-full items-center justify-between gap-3 rounded-[var(--radius-input)] px-3 py-2.5 text-left hover:bg-[var(--bg-hover)] transition-colors cursor-pointer"
               >
                 <div className="flex items-start gap-2.5 min-w-0">
                   <FileText size={15} className="mt-0.5 shrink-0 text-[var(--ink-secondary)]" />
                   <div className="min-w-0">
-                    <div className="font-display text-sm font-bold text-[var(--ink-primary)] truncate">
+                    <div className="font-display text-sm font-semibold text-[var(--ink-primary)] truncate">
                       {lesson.title}
                     </div>
-                    <div className="font-mono-tech text-[11px] text-[var(--ink-muted)] truncate">
-                      {moduleTitle} · {t.casePrefix}: {lesson.documentation.realWorldCase.company}
+                    <div className="flex flex-wrap items-center gap-2 font-display text-xs text-[var(--ink-muted)]">
+                      <span>{moduleTitle}</span>
+                      <span>
+                        {t.casePrefix}: {lesson.documentation.realWorldCase.company}
+                      </span>
                     </div>
                   </div>
                 </div>

@@ -136,31 +136,26 @@ export const DesignLabView: React.FC<DesignLabViewProps> = ({ lang }) => {
   }, [rps, enabled, lang]);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6 space-y-5">
-      <div className="ink-card p-5">
-        <div className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-          {t.kicker}
-        </div>
-        <h1 className="mt-1 font-display text-2xl font-bold text-[var(--ink-primary)]">
+    <div className="mx-auto max-w-5xl px-4 py-6 space-y-6">
+      <div className="border-b border-[var(--border-soft)] pb-4">
+        <h1 className="font-display text-2xl font-semibold text-[var(--ink-primary)]">
           {t.title}
         </h1>
-        <p className="mt-1 text-sm text-[var(--ink-secondary)]">
-          {t.subtitle}
-        </p>
+        <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">{t.subtitle}</p>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-12">
+      <div className="grid gap-6 lg:grid-cols-12">
         {/* Controls */}
-        <div className="ink-card p-5 lg:col-span-5 space-y-4">
+        <div className="ink-card cut-panel p-5 lg:col-span-5 space-y-5">
           <div>
             <div className="flex items-center justify-between">
               <label
                 htmlFor="rps-slider"
-                className="font-mono-tech text-xs font-bold uppercase text-[var(--ink-primary)]"
+                className="font-display text-xs font-semibold text-[var(--ink-primary)]"
               >
                 {t.traffic}
               </label>
-              <span className="rounded border border-[var(--border-ink)] bg-[var(--accent-yellow)] px-2 py-0.5 font-mono-tech text-xs font-bold text-[var(--ink-primary)]">
+              <span className="rounded-[var(--radius-input)] border border-[var(--color-accent)] bg-[var(--color-accent-wash)] px-2 py-0.5 font-mono-tech text-xs font-medium text-[var(--color-accent)] num">
                 {rps.toLocaleString()} req/s
               </span>
             </div>
@@ -172,18 +167,18 @@ export const DesignLabView: React.FC<DesignLabViewProps> = ({ lang }) => {
               step={1000}
               value={rps}
               onChange={(e) => setRps(Number(e.target.value))}
-              className="mt-2.5 w-full accent-[#2A2823] cursor-pointer"
+              className="mt-2.5 w-full accent-[var(--color-accent)] cursor-pointer"
             />
-            <div className="flex justify-between font-mono-tech text-[10px] text-[var(--ink-muted)]">
-              <span>1k RPS</span>
-              <span>30k RPS</span>
-              <span>65k RPS</span>
+            <div className="flex justify-between font-mono-tech text-[11px] text-[var(--ink-muted)] num">
+              <span>1k rps</span>
+              <span>30k rps</span>
+              <span>65k rps</span>
             </div>
           </div>
 
-          <div className="space-y-2 pt-2">
-            <div className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-              {t.components}
+          <div className="space-y-2 border-t border-[var(--border-soft)] pt-4">
+            <div className="font-display text-xs font-medium text-[var(--ink-muted)]">
+              {t.components.toLowerCase()}
             </div>
             {BUILDING_BLOCKS.map((b) => {
               const active = enabled.has(b.id);
@@ -192,16 +187,18 @@ export const DesignLabView: React.FC<DesignLabViewProps> = ({ lang }) => {
                   key={b.id}
                   type="button"
                   onClick={() => toggleBlock(b.id)}
-                  className={`flex w-full items-start gap-3 rounded-lg border-[1.5px] p-3 text-left transition-all cursor-pointer ${
+                  className={`flex w-full items-start gap-3 rounded-[var(--radius-input)] border p-3 text-left transition-colors cursor-pointer ${
                     active
-                      ? 'border-[var(--border-ink)] bg-[var(--accent-green)] text-[var(--accent-green-ink)] shadow-[0_1.5px_0_var(--border-ink)]'
-                      : 'border-[var(--border-soft)] bg-[var(--bg-page)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)]'
+                      ? 'border-[var(--color-accent)] bg-[var(--color-accent-wash)] text-[var(--ink-primary)]'
+                      : 'border-[var(--border-soft)] bg-[var(--bg-panel)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)]'
                   }`}
                 >
-                  <div className="mt-0.5 shrink-0">{b.icon}</div>
+                  <div className={`mt-0.5 shrink-0 ${active ? 'text-[var(--color-accent)]' : ''}`}>
+                    {b.icon}
+                  </div>
                   <div>
-                    <div className="text-xs font-bold">{b.label[lang]}</div>
-                    <div className="mt-0.5 text-[11px] opacity-85">{b.description[lang]}</div>
+                    <div className="font-display text-xs font-semibold">{b.label[lang]}</div>
+                    <div className="mt-0.5 text-xs opacity-85">{b.description[lang]}</div>
                   </div>
                 </button>
               );
@@ -209,59 +206,57 @@ export const DesignLabView: React.FC<DesignLabViewProps> = ({ lang }) => {
           </div>
         </div>
 
-        {/* Live Telemetry */}
-        <div className="ink-card iso-grid-bg p-5 lg:col-span-7 flex flex-col justify-between gap-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 font-mono-tech text-xs font-bold uppercase text-[var(--ink-primary)]">
-              <Activity size={15} />
+        {/* Live Telemetry (Ruled grid — no nested cards!) */}
+        <div className="ink-card cut-panel iso-grid-bg p-5 lg:col-span-7 flex flex-col justify-between gap-5">
+          <div className="flex items-center justify-between border-b border-[var(--border-soft)] pb-3">
+            <div className="flex items-center gap-2 font-display text-sm font-semibold text-[var(--ink-primary)]">
+              <Activity size={15} className="text-[var(--color-accent)]" />
               <span>{t.telemetry}</span>
             </div>
             <span
-              className={`rounded-full border border-[var(--border-ink)] px-2.5 py-0.5 font-mono-tech text-[11px] font-bold ${
-                sim.isOverloaded
-                  ? 'bg-[var(--accent-red)] text-rose-900 dark:text-rose-200'
-                  : 'bg-[var(--accent-green)] text-[var(--accent-green-ink)]'
+              className={`font-display text-xs font-semibold ${
+                sim.isOverloaded ? 'text-[var(--status-err)]' : 'text-[var(--status-ok)]'
               }`}
             >
-              {sim.isOverloaded ? t.bottleneck : t.healthy}
+              {sim.isOverloaded ? t.bottleneck.toLowerCase() : t.healthy.toLowerCase()}
             </span>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="ink-card p-3.5">
-              <div className="font-mono-tech text-[10.5px] uppercase text-[var(--ink-muted)]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 border border-[var(--border-soft)] bg-[var(--bg-surface)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-soft)]">
+            <div className="p-4 border-b border-[var(--border-soft)]">
+              <div className="font-display text-xs text-[var(--ink-muted)]">
                 {t.maxCap}
               </div>
-              <div className="mt-1 font-mono-tech text-xl font-bold text-[var(--ink-primary)]">
+              <div className="mt-1 font-mono-tech text-xl font-medium text-[var(--ink-primary)] num">
                 {sim.maxCapacity.toLocaleString()} req/s
               </div>
             </div>
 
-            <div className="ink-card p-3.5">
-              <div className="font-mono-tech text-[10.5px] uppercase text-[var(--ink-muted)]">
-                {t.p99}
+            <div className="p-4 border-b border-[var(--border-soft)]">
+              <div className="font-display text-xs text-[var(--ink-muted)]">
+                {t.p99.toLowerCase()}
               </div>
               <div
-                className={`mt-1 font-mono-tech text-xl font-bold ${
-                  sim.p99LatencyMs > 120 ? 'text-rose-600' : 'text-emerald-700 dark:text-emerald-400'
+                className={`mt-1 font-mono-tech text-xl font-medium num ${
+                  sim.p99LatencyMs > 120 ? 'text-[var(--status-err)]' : 'text-[var(--status-ok)]'
                 }`}
               >
                 {sim.p99LatencyMs} ms
               </div>
             </div>
 
-            <div className="ink-card p-3.5">
-              <div className="font-mono-tech text-[10.5px] uppercase text-[var(--ink-muted)]">
-                {t.dbCpu}
+            <div className="p-4">
+              <div className="font-display text-xs text-[var(--ink-muted)]">
+                {t.dbCpu.toLowerCase()}
               </div>
-              <div className="mt-1 flex items-center gap-3">
-                <span className="font-mono-tech text-xl font-bold text-[var(--ink-primary)]">
+              <div className="mt-1.5 flex items-center gap-3">
+                <span className="font-mono-tech text-xl font-medium text-[var(--ink-primary)] num">
                   {sim.dbCpu}%
                 </span>
-                <div className="h-2.5 flex-1 overflow-hidden rounded-full border border-[var(--border-ink)] bg-[var(--bg-page)]">
+                <div className="h-2.5 flex-1 overflow-hidden rounded-full border border-[var(--border-ink)] bg-[var(--bg-panel)]">
                   <div
-                    className={`h-full transition-all ${
-                      sim.dbCpu > 80 ? 'bg-rose-500' : 'bg-emerald-500'
+                    className={`h-full ${
+                      sim.dbCpu > 80 ? 'bg-[var(--status-err)]' : 'bg-[var(--color-accent)]'
                     }`}
                     style={{ width: `${sim.dbCpu}%` }}
                   />
@@ -269,17 +264,17 @@ export const DesignLabView: React.FC<DesignLabViewProps> = ({ lang }) => {
               </div>
             </div>
 
-            <div className="ink-card p-3.5">
-              <div className="font-mono-tech text-[10.5px] uppercase text-[var(--ink-muted)]">
-                {t.sla}
+            <div className="p-4">
+              <div className="font-display text-xs text-[var(--ink-muted)]">
+                {t.sla.toLowerCase()}
               </div>
-              <div className="mt-1 font-mono-tech text-base font-bold text-[var(--ink-primary)]">
+              <div className="mt-1 font-mono-tech text-base font-medium text-[var(--ink-primary)] num">
                 {sim.availability}
               </div>
             </div>
           </div>
 
-          <div className="rounded-lg border border-[var(--border-ink)] bg-[var(--bg-surface)]/95 p-3.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+          <div className="border-t border-[var(--border-soft)] bg-[var(--bg-surface)]/95 p-3.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
             <strong className="text-[var(--ink-primary)]">{t.noteLabel}</strong>{' '}
             {!enabled.has('cache') && rps > 8000
               ? t.noteNoCache

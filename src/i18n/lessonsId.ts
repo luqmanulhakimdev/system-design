@@ -8,19 +8,20 @@ import { LESSONS_ID_PART5 } from './lessonsIdPart5';
 import { LESSONS_ID_PART6 } from './lessonsIdPart6';
 import { LESSONS_ID_PART7 } from './lessonsIdPart7';
 import { LESSONS_ID_PART8 } from './lessonsIdPart8';
+import { LESSONS_ID_PART9 } from './lessonsIdPart9';
 import type { Language } from './ui';
 
 export const MODULE_TITLES_ID: Record<string, string> = {
-  foundations: 'Fondasi',
-  scaling: 'Skalabilitas & Caching',
-  'data-storage': 'Data & Penyimpanan',
-  communication: 'Komunikasi',
-  reliability: 'Reliabilitas',
-  architecture: 'Arsitektur',
-  security: 'Keamanan',
-  observability: 'Observabilitas',
-  shipping: 'Deployment',
-  'whole-systems': 'Sistem Utuh',
+  foundations: 'Fondasi Inti & Jaringan',
+  scaling: 'Skalabilitas & Edge Caching',
+  'data-storage': 'Mesin Data & Penyimpanan',
+  communication: 'Protokol & Messaging',
+  reliability: 'Reliabilitas & Ketahanan',
+  architecture: 'Arsitektur Terdistribusi',
+  security: 'Identitas, State & Keamanan',
+  observability: 'Observabilitas & SRE',
+  shipping: 'Delivery & Infrastruktur',
+  'whole-systems': 'Studi Kasus Sistem Utuh',
 };
 
 const ALL_LESSON_TRANSLATIONS = {
@@ -33,6 +34,7 @@ const ALL_LESSON_TRANSLATIONS = {
   ...LESSONS_ID_PART6,
   ...LESSONS_ID_PART7,
   ...LESSONS_ID_PART8,
+  ...LESSONS_ID_PART9,
 };
 
 export function localizeModuleTitle(mod: CourseModule, lang: Language): string {

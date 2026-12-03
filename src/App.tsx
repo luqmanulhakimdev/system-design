@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { BarChart2, Clock, ListChecks } from 'lucide-react';
+import { BarChart2, Clock, ListChecks, PanelLeftOpen } from 'lucide-react';
 import { CheatsheetsView } from './components/CheatsheetsView';
 import { DesignLabView } from './components/DesignLabView';
 import { DocumentationPanel } from './components/DocumentationPanel';
@@ -20,6 +20,7 @@ import type { NavTab } from './types/curriculum';
 const STORAGE_PROGRESS_KEY = 'sysdesign-completed-lessons-v1';
 const STORAGE_THEME_KEY = 'sysdesign-theme-v1';
 const STORAGE_LANG_KEY = 'sysdesign-lang-v1';
+const STORAGE_SIDEBAR_OPEN_KEY = 'sysdesign-sidebar-open-v1';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('home');
@@ -28,6 +29,13 @@ export function App() {
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [replayKey, setReplayKey] = useState<number>(0);
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(STORAGE_SIDEBAR_OPEN_KEY) !== 'false';
+    } catch {
+      return true;
+    }
+  });
 
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
@@ -78,6 +86,14 @@ export function App() {
       // ignore
     }
   }, [lang]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_SIDEBAR_OPEN_KEY, String(isSidebarOpen));
+    } catch {
+      // ignore
+    }
+  }, [isSidebarOpen]);
 
   const rawActiveLesson = useMemo(
     () => ALL_LESSONS.find((l) => l.id === activeLessonId) ?? ALL_LESSONS[0],
@@ -176,48 +192,64 @@ export function App() {
 
       {activeTab === 'learn' && (
         <div className="flex flex-1 flex-col lg:flex-row">
-          {/* Left Course Tree */}
-          <SidebarCourse
-            modules={COURSE_MODULES}
-            activeLessonId={activeLesson.id}
-            completedLessons={completedLessons}
-            onSelectLesson={handleSelectLesson}
-            lang={lang}
-          />
+          {/* Left Course Tree (Collapsible & Resizable) */}
+          {isSidebarOpen && (
+            <SidebarCourse
+              modules={COURSE_MODULES}
+              activeLessonId={activeLesson.id}
+              completedLessons={completedLessons}
+              onSelectLesson={handleSelectLesson}
+              onCloseSidebar={() => setIsSidebarOpen(false)}
+              lang={lang}
+            />
+          )}
 
           {/* Center Interactive Stage + Documentation */}
           <main className="flex-1 min-w-0 overflow-y-auto px-4 py-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-6xl space-y-4">
               {/* Lesson Header */}
-              <div className="flex flex-wrap items-end justify-between gap-3">
-                <div>
-                  <div className="font-mono-tech text-xs text-[var(--ink-muted)]">
-                    {activeModule.number}. {localizeModuleTitle(activeModule, lang)} / {headerText.lesson}{' '}
-                    {activeLesson.orderInModule} {headerText.of} {activeModuleTotalLessons}
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2 font-mono-tech text-xs text-[var(--ink-muted)]">
+                    {!isSidebarOpen && (
+                      <button
+                        type="button"
+                        onClick={() => setIsSidebarOpen(true)}
+                        className="ink-btn inline-flex items-center gap-1.5 bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--ink-primary)] cursor-pointer"
+                      >
+                        <PanelLeftOpen size={13} />
+                        <span>{UI_TEXT[lang].sidebar.showSidebar}</span>
+                      </button>
+                    )}
+                    <span>
+                      {activeModule.number}. {localizeModuleTitle(activeModule, lang)} / {headerText.lesson}{' '}
+                      {activeLesson.orderInModule} {headerText.of} {activeModuleTotalLessons}
+                    </span>
                   </div>
-                  <h1 className="mt-0.5 font-display text-2xl sm:text-[26px] font-bold tracking-tight text-[var(--ink-primary)]">
-                    {activeLesson.title}
-                  </h1>
-                  <p className="mt-0.5 text-xs sm:text-[13px] text-[var(--ink-secondary)]">
-                    {activeLesson.subtitle}
-                  </p>
+
+                  {/* Metadata Badges */}
+                  <div className="flex flex-wrap items-center gap-2 font-mono-tech text-xs num">
+                    <span className="flex items-center gap-1 rounded-[var(--radius-input)] border border-[var(--border-soft)] bg-[var(--bg-panel)] px-2.5 py-1 text-[var(--ink-secondary)]">
+                      <Clock size={12} />
+                      {activeLesson.duration}
+                    </span>
+                    <span className="flex items-center gap-1 rounded-[var(--radius-input)] border border-[var(--color-accent)] bg-[var(--color-accent-wash)] px-2.5 py-1 text-[var(--color-accent)]">
+                      <BarChart2 size={12} />
+                      {activeLesson.difficulty}
+                    </span>
+                    <span className="flex items-center gap-1 rounded-[var(--radius-input)] border border-[var(--border-soft)] bg-[var(--bg-panel)] px-2.5 py-1 text-[var(--ink-secondary)]">
+                      <ListChecks size={12} />
+                      {activeLesson.steps.length} {headerText.steps}
+                    </span>
+                  </div>
                 </div>
 
-                {/* Metadata Badges */}
-                <div className="flex flex-wrap items-center gap-1.5 font-mono-tech text-[11px]">
-                  <span className="flex items-center gap-1 rounded-md border border-[var(--border-ink)] bg-[var(--accent-yellow)] px-2 py-1 font-medium text-[var(--ink-primary)]">
-                    <Clock size={12} />
-                    {activeLesson.duration}
-                  </span>
-                  <span className="flex items-center gap-1 rounded-md border border-[var(--border-ink)] bg-[var(--accent-green)] px-2 py-1 font-medium text-[var(--accent-green-ink)]">
-                    <BarChart2 size={12} />
-                    {activeLesson.difficulty}
-                  </span>
-                  <span className="flex items-center gap-1 rounded-md border border-[var(--border-ink)] bg-[var(--accent-lavender)] px-2 py-1 font-medium text-[var(--ink-primary)]">
-                    <ListChecks size={12} />
-                    {activeLesson.steps.length} {headerText.steps}
-                  </span>
-                </div>
+                <h1 className="max-w-none font-display text-2xl sm:text-[26px] font-semibold tracking-tight text-[var(--ink-primary)] lg:whitespace-nowrap lg:overflow-x-auto">
+                  {activeLesson.title}
+                </h1>
+                <p className="max-w-none text-xs sm:text-sm text-[var(--ink-secondary)]">
+                  {activeLesson.subtitle}
+                </p>
               </div>
 
               {/* Interactive Isometric Diagram Canvas */}
