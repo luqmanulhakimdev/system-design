@@ -9,13 +9,16 @@ import {
   Copy,
   Lightbulb,
   Scale,
+  Sparkles,
+  Target,
   XCircle,
 } from 'lucide-react';
 import type { Language } from '../i18n/ui';
 import { UI_TEXT } from '../i18n/ui';
-import type { LessonDocumentation } from '../types/curriculum';
+import type { Lesson, LessonDocumentation } from '../types/curriculum';
 
 interface DocumentationPanelProps {
+  lesson?: Lesson;
   documentation: LessonDocumentation;
   lang: Language;
 }
@@ -23,6 +26,7 @@ interface DocumentationPanelProps {
 type DocTab = 'explanation' | 'usage' | 'realworld';
 
 export const DocumentationPanel: React.FC<DocumentationPanelProps> = ({
+  lesson,
   documentation,
   lang,
 }) => {
@@ -97,6 +101,27 @@ export const DocumentationPanel: React.FC<DocumentationPanelProps> = ({
           const technicalPara = paragraphs[0] ?? '';
           const analogyPara = paragraphs.slice(1).join('\n\n');
 
+          const whyText =
+            documentation.whyImplement ??
+            (lesson?.subtitle
+              ? `${lesson.subtitle} ${realWorldCase.problem}`
+              : realWorldCase.problem);
+
+          const goalsList =
+            documentation.goals && documentation.goals.length > 0
+              ? documentation.goals
+              : lesson?.learningObjectives ?? [];
+
+          const benefitsList =
+            documentation.benefits && documentation.benefits.length > 0
+              ? documentation.benefits
+              : Array.from(
+                  new Set([
+                    realWorldCase.outcome,
+                    ...documentation.tradeoffs.map((tr) => tr.pros),
+                  ])
+                ).filter(Boolean);
+
           return (
             <div className="space-y-6">
               <div className="space-y-4">
@@ -125,6 +150,65 @@ export const DocumentationPanel: React.FC<DocumentationPanelProps> = ({
                 )}
               </div>
 
+              {/* Why Implement & Purpose */}
+              <div className="border-t border-[var(--border-soft)] pt-5">
+                <div className="flex items-center gap-1.5 font-display text-xs font-semibold text-[var(--ink-muted)]">
+                  <Target size={14} className="text-[var(--color-accent)]" />
+                  <h4>{t.whyImplement.toLowerCase()}</h4>
+                </div>
+                <p className="mt-2.5 max-w-none text-xs sm:text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
+                  {whyText}
+                </p>
+              </div>
+
+              {/* Goals & Objectives + Key Benefits */}
+              {(goalsList.length > 0 || benefitsList.length > 0) && (
+                <div className="grid gap-5 border-t border-[var(--border-soft)] pt-5 md:grid-cols-2">
+                  {goalsList.length > 0 && (
+                    <div>
+                      <div className="flex items-center gap-1.5 font-display text-xs font-semibold text-[var(--color-accent)]">
+                        <CheckCircle2 size={14} />
+                        <h4>{t.goalsObjectives.toLowerCase()}</h4>
+                      </div>
+                      <ul className="mt-3 space-y-2">
+                        {goalsList.map((goal, idx) => (
+                          <li
+                            key={goal}
+                            className="flex items-start gap-2.5 text-xs sm:text-[13px] leading-relaxed text-[var(--ink-secondary)]"
+                          >
+                            <span className="font-mono-tech text-[11px] font-semibold text-[var(--color-accent)] num">
+                              {String(idx + 1).padStart(2, '0')}
+                            </span>
+                            <span>{goal}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {benefitsList.length > 0 && (
+                    <div>
+                      <div className="flex items-center gap-1.5 font-display text-xs font-semibold text-[var(--status-ok)]">
+                        <Sparkles size={14} />
+                        <h4>{t.benefits.toLowerCase()}</h4>
+                      </div>
+                      <ul className="mt-3 space-y-2">
+                        {benefitsList.map((benefit) => (
+                          <li
+                            key={benefit}
+                            className="flex items-start gap-2 text-xs sm:text-[13px] leading-relaxed text-[var(--ink-secondary)]"
+                          >
+                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--status-ok)]" />
+                            <span>{benefit}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Core Mechanics */}
               <div className="border-t border-[var(--border-soft)] pt-5">
                 <h4 className="font-display text-xs font-semibold text-[var(--ink-muted)]">
                   {t.mechanics.toLowerCase()}
@@ -145,6 +229,52 @@ export const DocumentationPanel: React.FC<DocumentationPanelProps> = ({
                   ))}
                 </div>
               </div>
+
+              {/* Pros & Cons Summary */}
+              {documentation.tradeoffs.length > 0 && (
+                <div className="border-t border-[var(--border-soft)] pt-5">
+                  <div className="flex items-center gap-1.5 font-display text-xs font-semibold text-[var(--ink-muted)]">
+                    <Scale size={14} className="text-[var(--color-accent)]" />
+                    <h4>{t.prosAndCons.toLowerCase()}</h4>
+                  </div>
+                  <div className="mt-3 space-y-2.5">
+                    {documentation.tradeoffs.map((row) => (
+                      <div
+                        key={row.aspect}
+                        className="grid gap-3 rounded-[var(--radius-input)] border border-[var(--border-soft)] bg-[var(--bg-panel)] p-3 md:grid-cols-2"
+                      >
+                        <div className="md:col-span-2 border-b border-[var(--border-soft)] pb-1.5 font-display text-xs font-semibold text-[var(--ink-primary)]">
+                          {row.aspect}
+                        </div>
+                        <div className="flex items-start gap-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                          <CheckCircle2
+                            size={13}
+                            className="mt-0.5 shrink-0 text-[var(--status-ok)]"
+                          />
+                          <div>
+                            <span className="font-display font-semibold text-[var(--status-ok)]">
+                              {t.prosLabel}:{' '}
+                            </span>
+                            <span>{row.pros}</span>
+                          </div>
+                        </div>
+                        <div className="flex items-start gap-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                          <XCircle
+                            size={13}
+                            className="mt-0.5 shrink-0 text-[var(--status-err)]"
+                          />
+                          <div>
+                            <span className="font-display font-semibold text-[var(--status-err)]">
+                              {t.consLabel}:{' '}
+                            </span>
+                            <span>{row.cons}</span>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           );
         })()}

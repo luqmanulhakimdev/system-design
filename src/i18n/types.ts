@@ -10,6 +10,9 @@ export interface LessonTranslation {
   subtitle: string;
   learningObjectives?: string[];
   explanation?: string;
+  whyImplement?: string;
+  goals?: string[];
+  benefits?: string[];
   coreMechanics?: string[];
   whenToUse?: string[];
   whenToAvoid?: string[];

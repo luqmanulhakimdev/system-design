@@ -88,6 +88,9 @@ export interface RealWorldCase {
 
 export interface LessonDocumentation {
   explanation: string;
+  whyImplement?: string;
+  goals?: string[];
+  benefits?: string[];
   coreMechanics: string[];
   whenToUse: string[];
   whenToAvoid: string[];

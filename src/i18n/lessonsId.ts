@@ -66,6 +66,9 @@ export function localizeLesson(lesson: Lesson, lang: Language): Lesson {
     documentation: {
       ...lesson.documentation,
       explanation: tr.explanation ?? lesson.documentation.explanation,
+      whyImplement: tr.whyImplement ?? lesson.documentation.whyImplement,
+      goals: tr.goals ?? lesson.documentation.goals,
+      benefits: tr.benefits ?? lesson.documentation.benefits,
       coreMechanics: tr.coreMechanics ?? lesson.documentation.coreMechanics,
       whenToUse: tr.whenToUse ?? lesson.documentation.whenToUse,
       whenToAvoid: tr.whenToAvoid ?? lesson.documentation.whenToAvoid,

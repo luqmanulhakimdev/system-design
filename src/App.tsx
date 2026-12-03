@@ -274,7 +274,11 @@ export function App() {
               />
 
               {/* Explanation, Usage & Real-World Case Documentation */}
-              <DocumentationPanel documentation={activeLesson.documentation} lang={lang} />
+              <DocumentationPanel
+                lesson={activeLesson}
+                documentation={activeLesson.documentation}
+                lang={lang}
+              />
 
               {/* Step Guide & Learning Checklist (placed below documentation) */}
               <StepGuideSidebar
