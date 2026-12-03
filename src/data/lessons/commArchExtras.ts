@@ -44,7 +44,7 @@ export const restRpcGraphqlLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'REST, gRPC, and GraphQL represent three distinct API communication paradigms: REST maps resources to HTTP verbs and leverages standard HTTP caching; gRPC uses strongly typed Protocol Buffers over HTTP/2 multiplexing for low-latency binary RPCs; GraphQL exposes a typed schema over a single endpoint so clients declare exact field selections.\n\nThink of ordering at a restaurant: REST is like ordering fixed combo meals from a menu (easy, predictable). GraphQL is like a custom salad bar where you pick only the exact ingredients you want in one bowl. gRPC is like kitchen staff shouting shorthand codes to each other — super fast and compact, not meant for customers.',
+      'REST, gRPC, and GraphQL are three main ways applications talk over APIs. REST uses standard HTTP verbs and caching; GraphQL lets the caller ask for only the exact fields it needs in one request; and gRPC uses compact binary messages for very fast internal service-to-service calls.\n\nThink of ordering at a restaurant: REST is like ordering fixed combo meals from a menu. GraphQL is like a custom salad bar where you pick only the exact ingredients you want in one bowl. gRPC is like kitchen staff shouting shorthand codes to each other — super fast and compact.',
     coreMechanics: [
       'REST: Uses standard HTTP verbs (`GET`, `POST`, `PUT`, `DELETE`) and URLs (`/users/42`).',
       'gRPC: Uses binary Protocol Buffers over HTTP/2 multiplexing — tiny payloads and strict schemas.',
@@ -142,7 +142,7 @@ export const pubsubEventsLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Publish/Subscribe (Pub/Sub) is an asynchronous messaging pattern where producers emit immutable domain events to a logical topic/broker (Kafka, SNS, NATS) without coupling to downstream consumers. Multiple independent subscriber groups receive copies of each event and process them at their own pace.\n\nThink of Pub/Sub (Publish/Subscribe) like a YouTube channel: the creator uploads ONE video (event), and every subscriber gets notified and watches it on their own schedule. Adding a new subscriber never requires changing the creator’s code.',
+      'Publish/Subscribe (Pub/Sub) is a messaging pattern where a sender publishes an event to a named topic, and any number of independent subscriber services receive a copy of that event and process it on their own without the sender knowing who is listening.\n\nThink of Pub/Sub like a YouTube channel: the creator uploads one video (an event), and every subscriber gets notified and watches it on their own schedule. Adding a new subscriber never requires changing the creator’s code.',
     coreMechanics: [
       'Publisher: Emits an immutable fact (`OrderPaid`) without knowing who consumes it.',
       'Topic / Event Stream: Stores or fans out events to multiple independent consumer groups.',
@@ -233,7 +233,7 @@ export const timeoutsRetriesLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Timeouts bound the maximum duration a client waits for TCP connection establishment or response bytes, preventing thread-pool and socket exhaustion. Retries recover from transient 5xx/network faults using Exponential Backoff with Full Jitter (`random(0, base * 2^attempt)`) paired with idempotency keys to avoid duplicate side effects.\n\nThink of calling a busy friend on the phone: a Timeout means you hang up after 10 rings instead of waiting forever. A Retry with Backoff + Jitter means you wait 1 minute, then 2 minutes, then 5 minutes (with a bit of randomness) rather than redialing every second.',
+      'Timeouts set a strict limit on how long a client waits for another service to respond so connections do not hang forever, while Retries automatically re-attempt temporary failures using growing delays and a bit of randomness so the target server is not overwhelmed.\n\nThink of calling a busy friend on the phone: a Timeout means you hang up after 10 rings instead of waiting all day. A Retry with backoff means you wait 1 minute, then 2 minutes, then 4 minutes before calling again.',
     coreMechanics: [
       'Always Set Timeouts: Default HTTP clients in many languages have infinite timeouts — always set explicit connect + request timeouts.',
       'Exponential Backoff + Full Jitter: Wait `random(0, min(cap, base * 2^attempt))`.',
@@ -328,7 +328,7 @@ export const sagasLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'The Saga pattern manages data consistency across distributed microservices without blocking 2-Phase Commit (2PC) locks. A Saga executes a sequence of local ACID transactions (via event Choreography or a central Orchestrator); if any step fails, it runs deterministic compensating transactions in reverse order to undo prior side effects.\n\nThink of booking a vacation online: you reserve a flight, book a hotel, and pay. Because airlines, hotels, and banks are separate companies, they cannot share one database lock. If the payment fails, a Saga automatically runs the "undo" steps (cancels the hotel, cancels the flight).',
+      'The Saga pattern keeps data consistent across separate microservices when a single business flow spans multiple independent databases. Instead of locking everything at once, it runs each step locally and automatically runs undo (compensating) actions in reverse if any step fails.\n\nThink of booking a vacation online: you reserve a flight, book a hotel, and pay. Because airlines, hotels, and banks are separate companies, they cannot share one database lock. If payment fails, a Saga automatically cancels the hotel and then cancels the flight.',
     coreMechanics: [
       'Choreography: Services emit events (`FlightBooked`) and react to each other (good for 2–3 steps).',
       'Orchestration: A central Saga Orchestrator (like Temporal) directs each step and handles retries/compensations (best for 4+ steps).',

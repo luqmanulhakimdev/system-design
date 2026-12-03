@@ -10,7 +10,7 @@ export const LESSONS_ID_PART2_MORE: Record<string, LessonTranslation> = {
       'GraphQL untuk mengatasi over-fetching & under-fetching',
     ],
     explanation:
-      'REST, gRPC, dan GraphQL adalah tiga paradigma utama komunikasi API: REST memetakan resource ke verb HTTP dan memanfaatkan cache HTTP standar; gRPC memakai Protocol Buffers biner di atas HTTP/2 untuk RPC internal latensi rendah; GraphQL mengekspos skema terketik di satu endpoint agar client memilih field secara presisi.\n\nBayangkan memesan makanan di restoran: **REST** seperti memesan paket menu yang sudah tetap (mudah, standar). **GraphQL** seperti prasmanan di mana Anda mengambil persis lauk yang Anda mau dalam satu piring saja. **gRPC** seperti kode singkat yang diteriakkan koki di dapur — sangat cepat dan ringkas, khusus untuk komunikasi internal antar-service.',
+      'REST, gRPC, dan GraphQL adalah tiga cara utama aplikasi saling berkomunikasi lewat API. REST memakai standar HTTP biasa dan mudah di-cache; GraphQL memungkinkan pengirim meminta data tertentu saja sesuai kebutuhan dalam satu panggilan; sedangkan gRPC memakai format biner super ringkas agar komunikasi internal antar-layanan berjalan sangat cepat.\n\nBayangkan memesan makanan di restoran: REST seperti memesan paket menu yang sudah ditentukan. GraphQL seperti prasmanan di mana Anda mengambil persis lauk yang Anda mau dalam satu piring. gRPC seperti kode singkat antar-koki di dapur agar pesanan cepat selesai.',
     coreMechanics: [
       'REST: Memakai kata kerja HTTP (`GET`, `POST`, `PUT`, `DELETE`) dan URL sumber daya (`/users/42`).',
       'gRPC: Memakai format biner Protocol Buffers di atas HTTP/2 — ukuran pesan jauh lebih kecil.',
@@ -56,7 +56,7 @@ export const LESSONS_ID_PART2_MORE: Record<string, LessonTranslation> = {
       'At-least-once delivery & idempotensi',
     ],
     explanation:
-      'Message Queue (seperti RabbitMQ atau AWS SQS) adalah buffer asinkron berbasis antrean point-to-point yang memisahkan producer dan consumer, menyediakan load leveling saat trafik melonjak, jaminan at-least-once delivery, serta Dead-Letter Queue (DLQ) untuk pesan gagal.\n\nBayangkan memesan foto pas-foto di studio ramai: daripada membuat Anda berdiri menunggu 15 menit di kasir, kasir mencatat pesanan Anda ke papan antrean (Queue) dan langsung memberi struk dalam 10 detik. Tukang cetak (Worker) di belakang akan memproses antrean tersebut satu per satu dengan kecepatan stabil tanpa membuat kasir macet.',
+      'Message queue (antrian pesan) adalah mekanisme komunikasi asinkron antar-aplikasi, proses, atau layanan dengan menyimpan pesan sementara di dalam antrean hingga penerima siap memprosesnya. Pengirim dan penerima tidak perlu aktif atau merespons secara bersamaan.\n\nBayangkan memesan foto di studio yang ramai: daripada menunggu 15 menit di kasir, kasir mencatat pesanan Anda ke papan antrean lalu langsung memberi struk dalam 10 detik. Tukang cetak di belakang memproses antrean satu per satu dengan kecepatan stabil tanpa membuat kasir macet.',
     coreMechanics: [
       'Point-to-Point Queue (SQS, RabbitMQ): Tiap pesan diproses oleh tepat satu worker.',
       'Dead-Letter Queue (DLQ): Pesan rusak yang gagal berkali-kali dipisah ke antrean khusus agar tidak menyumbat antrean utama.',
@@ -100,7 +100,7 @@ export const LESSONS_ID_PART2_MORE: Record<string, LessonTranslation> = {
       'Event log yang bisa diputar ulang (Kafka)',
     ],
     explanation:
-      'Publish/Subscribe (Pub/Sub) adalah pola komunikasi asinkron di mana producer menerbitkan event domain ke topic/stream (seperti Apache Kafka atau SNS) tanpa terikat pada consumer mana pun, sehingga banyak grup subscriber independen dapat memproses salinan event secara paralel.\n\nBayangkan **Pub/Sub** seperti channel YouTube: kreator cukup mengunggah 1 video (`OrderPaid`), lalu semua subscriber (Layanan Email, Analitik, Gudang) otomatis mendapat notifikasi dan memprosesnya masing-masing. Jika besok Anda menambah fitur Poin Loyalitas, cukup subscribe ke channel tersebut tanpa menyentuh kode Checkout sama sekali!',
+      'Publish/Subscribe (Pub/Sub) adalah pola komunikasi di mana pengirim menerbitkan pesan atau kejadian ke sebuah topik, lalu banyak layanan penerima yang berlangganan topik tersebut dapat menerima dan memproses salinan pesannya secara bersamaan tanpa saling bergantung.\n\nBayangkan Pub/Sub seperti channel YouTube: kreator cukup mengunggah 1 video (misalnya Pesanan Dibayar), lalu semua subscriber (Layanan Email, Analitik, Gudang) otomatis mendapat notifikasi dan memprosesnya masing-masing tanpa mengubah kode pengirim.',
     coreMechanics: [
       'Publisher: Mengirim fakta kejadian (`OrderPaid`) tanpa peduli siapa saja yang mendengarkan.',
       'Topic / Event Stream: Menyiarkan salinan event ke tiap grup subscriber secara independen.',
@@ -144,7 +144,7 @@ export const LESSONS_ID_PART2_MORE: Record<string, LessonTranslation> = {
       'Heartbeat & reconnect dengan jitter',
     ],
     explanation:
-      'WebSocket meningkatkan koneksi HTTP (`101 Switching Protocols`) menjadi saluran TCP full-duplex yang persisten untuk pertukaran frame ber-overhead rendah. Untuk menskalakan ke banyak server gateway stateful, arsitektur menggunakan backplane Pub/Sub (Redis/NATS) serta ping/pong heartbeat.\n\nHTTP biasa itu seperti berkirim surat: tiap kali mau tahu ada pesan baru, Anda harus mengirim surat tanya dulu ("Ada pesan baru?"). **WebSocket** itu seperti sambungan telepon yang terus terbuka: begitu teman Anda bicara, suaranya langsung terdengar di telinga Anda detik itu juga tanpa perlu bertanya berulang kali.',
+      'WebSocket adalah protokol komunikasi dua arah yang menjaga jalur koneksi antara browser dan server tetap terbuka terus-menerus. Dengan koneksi ini, server dapat langsung mendorong data baru ke pengguna kapan saja tanpa menunggu pengguna bertanya terlebih dahulu.\n\nHTTP biasa seperti berkirim surat: tiap kali ingin tahu ada pesan baru, Anda harus mengirim tanya dulu. WebSocket seperti sambungan telepon yang terus terbuka: begitu lawan bicara mengirim pesan, langsung terdengar detik itu juga.',
     coreMechanics: [
       'HTTP 101 Upgrade: Koneksi dimulai lewat HTTPS biasa lalu ditingkatkan menjadi jalur dua arah terbuka.',
       'Pub/Sub Backplane: Gateway memakai Redis Pub/Sub agar pengguna di Server 1 bisa chat dengan pengguna di Server 2.',
@@ -189,7 +189,7 @@ export const LESSONS_ID_PART2_MORE: Record<string, LessonTranslation> = {
       'Graceful degradation & Bulkhead',
     ],
     explanation:
-      'Redundancy & Failover menjamin ketersediaan tinggi dengan mereplikasi komponen komputasi dan penyimpanan ke banyak Availability Zones (Multi-AZ) melalui konfigurasi Active-Active atau Active-Passive, dilengkapi deteksi heartbeat, fencing untuk mencegah split-brain, dan isolasi Bulkhead.\n\nBayangkan pesawat terbang bermesin ganda: jika satu mesin mati di udara, mesin kedua otomatis menopang pesawat agar tetap mendarat dengan selamat. Dalam sistem backend, kita menyebar salinan aplikasi dan database ke 3 zona bangunan terpisah (Availability Zones) — jika satu gedung mati lampu, trafik langsung berpindah ke gedung lain dalam hitungan detik.',
+      'Redundancy & Failover (Toleransi Kesalahan) adalah desain agar sistem tetap berjalan normal meskipun ada server, database, atau gedung pusat data yang tiba-tiba mati. Caranya dengan menyiapkan cadangan di lokasi terpisah yang siap menggantikan secara otomatis saat komponen utama bermasalah.\n\nBayangkan pesawat terbang bermesin ganda: jika satu mesin mati di udara, mesin kedua otomatis menopang pesawat agar tetap mendarat dengan selamat. Di sistem backend, salinan aplikasi disebar ke beberapa zona terpisah sehingga jika satu gedung padam, lalu lintas langsung pindah ke gedung lain.',
     coreMechanics: [
       'Active-Active: Semua zona melayani trafik bersamaan; jika satu mati, zona lain langsung menanggung beban.',
       'Active-Passive: Cadangan siaga terus menyalin data dan otomatis naik menjadi utama saat heartbeat putus.',
@@ -233,7 +233,7 @@ export const LESSONS_ID_PART2_MORE: Record<string, LessonTranslation> = {
       'Idempotency key agar tidak menagih ganda',
     ],
     explanation:
-      'Timeouts membatasi waktu tunggu maksimal pada koneksi TCP dan respons I/O agar thread pool tidak habis tersandera. Retries memulihkan kegagalan sementara (5xx/network glitch) dengan Exponential Backoff + Full Jitter (`random(0, base * 2^attempt)`) dan wajib dipasangkan dengan Idempotency Key.\n\nBayangkan menelepon teman yang sedang sibuk: **Timeout** berarti Anda menutup telepon setelah 10 kali dering alih-alih menunggu seharian. **Retry dengan Backoff + Jitter** berarti Anda menunggu 1 menit, lalu 2 menit, lalu 5 menit (ditambah sedikit waktu acak) sebelum menelepon ulang — bukannya menekan tombol panggil tiap detik.',
+      'Timeout adalah batas waktu maksimal menunggu respons dari layanan lain agar aplikasi tidak menggantung terlalu lama, sedangkan Retry adalah mekanisme mencoba ulang permintaan yang gagal sementara dengan jeda waktu yang makin lama (backoff) dan sedikit acak agar server tujuan tidak kebanjiran.\n\nBayangkan menelepon teman yang sedang sibuk: Timeout berarti menutup telepon setelah 10 kali dering daripada menunggu seharian. Retry berarti menunggu 1 menit, lalu 2 menit, lalu 4 menit sebelum menelepon ulang.',
     coreMechanics: [
       'Wajib Pasang Timeout: Banyak HTTP client bawaan tidak punya batas waktu tunggu — selalu pasang timeout eksplisit.',
       'Exponential Backoff + Full Jitter: Tunggu acak antara `0` hingga `base * 2^percobaan`.',
@@ -277,7 +277,7 @@ export const LESSONS_ID_PART2_MORE: Record<string, LessonTranslation> = {
       'Respon 429 Too Many Requests & header Retry-After',
     ],
     explanation:
-      'Rate Limiting membatasi laju request per klien, IP, atau API key menggunakan algoritma seperti Token Bucket, Leaky Bucket, atau Sliding Window Counter yang dieksekusi secara atomik di Redis (Lua script) untuk mencegah penyalahgunaan dan mengembalikan HTTP `429 Too Many Requests`.\n\nBayangkan kartu antrean wahana bermain yang otomatis terisi 10 tiket setiap menit (Token Bucket). Pengunjung biasa bisa masuk lancar dan sesekali mengajak teman sekaligus (burst), tapi jika ada bot nakal yang mencoba menerobos 1.000 kali dalam satu detik, tiketnya langsung habis dan satpam menolaknya dengan kode `429 Too Many Requests`.',
+      'Rate Limiting adalah aturan untuk membatasi jumlah permintaan yang boleh dikirim oleh satu pengguna atau alamat IP dalam jangka waktu tertentu (misalnya maksimal 100 kali per menit). Tujuannya untuk melindungi server dari serangan spam, bot, atau lonjakan trafik yang tidak wajar.\n\nBayangkan kartu antrean wahana bermain yang terisi 10 tiket setiap menit. Pengunjung biasa bisa masuk dengan lancar, tetapi jika ada bot yang mencoba menerobos 1.000 kali dalam satu detik, tiketnya langsung habis dan sistem menolaknya dengan kode 429 (Terlalu Banyak Permintaan).',
     coreMechanics: [
       'Token Bucket: Mengisi token secara stabil dan mengizinkan lonjakan singkat hingga kapasitas ember.',
       'Sliding Window: Menghitung permintaan secara akurat tanpa celah lonjakan di pergantian menit.',
@@ -321,7 +321,7 @@ export const LESSONS_ID_PART2_MORE: Record<string, LessonTranslation> = {
       'Respon cadangan (fallback) yang ramah pengguna',
     ],
     explanation:
-      'Circuit Breaker adalah state machine tiga status (Closed, Open, Half-Open) yang membungkus panggilan ke layanan eksternal/downstream. Saat rasio kegagalan melewati ambang batas, breaker berpindah ke Open untuk fail-fast dan mengembalikan respons fallback, mencegah kegagalan berantai.\n\nBayangkan sekring listrik (MCB) di rumah Anda: jika terjadi korsleting di dapur, sekring langsung **putus (OPEN)** dalam sepersekian detik agar kabel di seluruh rumah tidak ikut terbakar. Di backend, jika Layanan Rekomendasi sedang mati, Circuit Breaker langsung memutus panggilan ke sana dan menampilkan daftar "Produk Populer" cadangan agar halaman toko tetap terbuka cepat.',
+      'Circuit Breaker adalah mekanisme pengaman yang memutus sementara panggilan ke layanan lain yang sedang bermasalah atau lambat, lalu langsung mengembalikan respons cadangan (fallback). Tujuannya agar gangguan pada satu layanan tidak merembet dan menjatuhkan seluruh sistem.\n\nBayangkan sekring listrik (MCB) di rumah Anda: jika terjadi korsleting di dapur, sekring langsung memutus aliran dalam sepersekian detik agar kabel di seluruh rumah tidak ikut terbakar. Di sistem aplikasi, jika layanan rekomendasi sedang mati, Circuit Breaker langsung menampilkan daftar cadangan agar halaman utama tetap terbuka cepat.',
     coreMechanics: [
       'Closed: Trafik berjalan normal sambil menghitung persentase error.',
       'Open: Panggilan langsung ditolak dalam 1 ms dan dialihkan ke respon cadangan (fallback).',

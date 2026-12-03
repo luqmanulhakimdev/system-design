@@ -44,7 +44,7 @@ export const paymentActorsLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Every electronic payment flows across four distinct roles: the **Merchant** (seller), the **Payment Gateway** (PCI-compliant interface that encrypts and tokenizes payment credentials), the **PSP / Payment Service Provider** (orchestrator managing routing, fraud checks, multi-method APIs, and payouts), and the **Acquirer** (the licensed financial institution connected to card networks or local bank rails that clears and settles funds).\n\nThink of it like a concert: the **Merchant** is the band selling tickets; the **Payment Gateway** is the secure ticket scanner at the door; the **PSP** is the event organizer handling receipts, security, and payouts; and the **Acquirer** is the bank vault where the ticket money actually lands.',
+      'Every digital payment flows through four main roles: the Merchant (the seller), the Payment Gateway (the secure entry point that encrypts card details), the PSP or Payment Service Provider (which manages payment methods, fraud checks, and payouts), and the Acquirer (the licensed bank that receives and settles funds).\n\nThink of a concert: the Merchant is the band selling tickets; the Payment Gateway is the secure scanner at the door; the PSP is the organizer handling receipts and security; and the Acquirer is the bank vault where the ticket money actually lands.',
     coreMechanics: [
       'Merchant: Owns the product/checkout UX and bears commercial & chargeback liability.',
       'Payment Gateway: Isolates raw card numbers (PAN/CVV) from merchant servers via tokenization.',
@@ -132,7 +132,7 @@ export const openCloseAmountLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      '**Close Amount** locks a payment instrument (Virtual Account, QRIS, or checkout link) to an exact pre-defined invoice amount so the bank rejects any mismatch. **Open Amount** permits the payer to enter an arbitrary amount (optionally within min/max bounds), ideal for e-wallet top-ups, donations, or recurring utility balances.\n\nThink of Close Amount like a vending machine for a Rp15.000 bottle of water — it only accepts the exact price. Open Amount is like a charity donation box or e-wallet top-up counter where you decide whether to put in Rp20.000 or Rp500.000.',
+      'Close Amount and Open Amount are two ways to set the price on a payment code (such as a Virtual Account or QRIS). Close Amount locks the exact invoice total so any different amount is rejected, while Open Amount lets the payer type in their own amount.\n\nThink of Close Amount like a vending machine for a $2 bottle of water — it only accepts the exact price. Open Amount is like a charity donation box or wallet top-up counter where you decide whether to put in $5 or $50.',
     coreMechanics: [
       'Close Amount Validation: Acquirer verifies `paid_amount === expected_amount` before approving.',
       'Open Amount Validation: PSP credits `paid_amount` dynamically and emits the actual amount in the webhook.',
@@ -219,7 +219,7 @@ export const negativeConfirmationLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'In payment clearing, **Positive Confirmation** requires an explicit success acknowledgment (e.g., `200 OK` + signed `payment.succeeded` webhook) before marking an order paid. **Negative Confirmation** assumes a submitted transaction succeeded unless a rejection/NACK arrives within a defined timeout window — a pattern found in some legacy bank clearing batches and offline protocols.\n\nThink of Negative Confirmation like sending an invite that says "Reply ONLY if you CANNOT come": if your letter gets lost in the mail, you might wrongly assume your friend is coming! That is why banks and PSPs always run a nightly roll-call (EOD Reconciliation) to verify every single transaction.',
+      'Positive Confirmation and Negative Confirmation are two ways to confirm payment status. Positive Confirmation requires an explicit success receipt before marking an order paid, while Negative Confirmation assumes success unless a rejection arrives within a time window.\n\nThink of sending an invite that says "Reply only if you cannot come": if your friend’s rejection letter gets lost in the mail, you might wrongly assume they are coming. That is why payment systems run daily reconciliation to double-check every transaction.',
     coreMechanics: [
       'Positive Confirmation: Default for modern REST/Webhook APIs (`PAID` / `FAILED` explicit states).',
       'Negative Confirmation: Silence = assumed success; requires strict timeout windows and EOD reconciliation.',
@@ -304,7 +304,7 @@ export const mdrSettlementLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      '**MDR (Merchant Discount Rate)** is the percentage and/or flat fee charged to a merchant per processed transaction (covering Issuing Bank Interchange, Card Network scheme fees, and Acquirer/PSP margin). **Settlement** is the batch transfer of net funds (`Gross - MDR - Refunds/Chargebacks`) to the merchant’s bank account on a schedule such as `T+1` or `T+2`.\n\nThink of MDR and Settlement like selling food on a delivery app: if a customer pays Rp100.000, the platform takes a small service cut (MDR, say Rp3.000), and transfers the remaining Rp97.000 (Settlement) to your restaurant’s bank account the next day (T+1).',
+      'MDR (Merchant Discount Rate) is the fee charged to a seller per transaction to cover bank and payment network costs. Settlement is the scheduled transfer of net sales (total sales minus MDR and refunds) to the seller’s bank account, such as the next business day.\n\nThink of selling food on a delivery app: if a customer pays $100, the platform takes a small service fee (MDR, say $3), and transfers the remaining $97 (Settlement) to your restaurant’s bank account the next day.',
     coreMechanics: [
       'MDR Components: Interchange Fee (to customer’s bank) + Scheme Fee (Visa/Mastercard) + Acquirer/PSP Markup.',
       'Settlement Cutoff: Transactions captured before 23:59 settle in the next T+1/T+2 batch.',
@@ -389,7 +389,7 @@ export const refundChargebackLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'A **Refund** is a voluntary reversal initiated by the Merchant (full or partial) to return funds to a customer; if done before daily settlement cutoff, it is often a free **Void**. A **Chargeback** is a forced reversal initiated by the cardholder’s Issuing Bank after a fraud or service dispute, immediately debiting the merchant plus a dispute fee unless won via evidence (Representment).\n\nThink of it like returning shoes: a **Refund** is walking back into the store and the cashier happily giving your money back. A **Chargeback** is calling your credit card company to forcibly yank the money out of the store’s bank account — and the store gets fined a penalty fee on top!',
+      'A Refund is a voluntary return of money from the seller back to the buyer (for example, when an item is returned). A Chargeback is a forced reversal triggered by the buyer’s card-issuing bank after a fraud or dispute claim, which immediately deducts the funds plus a penalty fee.\n\nThink of returning shoes: a Refund is walking back to the store and the cashier giving your money back. A Chargeback is calling your credit card bank to forcibly pull the money out of the store’s account — and the store gets fined on top.',
     coreMechanics: [
       'Void vs Refund: Void cancels an un-settled authorization immediately; Refund reverses an already-settled charge.',
       'Chargeback Representment: Merchant submits delivery receipts, IP logs, and 3DS proof to contest an unfair dispute.',
@@ -470,7 +470,7 @@ export const kycLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      '**KYC (Know Your Customer)** — and **KYB (Know Your Business)** for companies — is the mandatory regulatory process of verifying a user or merchant’s real-world identity, checking government IDs, biometric liveness, and screening against AML (Anti-Money Laundering) / sanctions watchlists before granting full financial capabilities.\n\nThink of KYC like opening a bank account in person: the bank asks to see your national ID (KTP/Passport) and checks your face before handing you a debit card — so criminals cannot open anonymous accounts to launder stolen money.',
+      'KYC (Know Your Customer) and KYB (Know Your Business) are mandatory identity verification processes where financial platforms check official IDs, face liveness, and sanctions lists before allowing users or businesses to transact fully.\n\nThink of opening a bank account in person: the teller checks your government ID and matches your face before handing you a debit card — preventing bad actors from using anonymous accounts for fraud or money laundering.',
     coreMechanics: [
       'Document OCR + Liveness: Confirms the government ID is genuine and matches a live camera selfie.',
       'AML & Sanctions Screening: Checks names against global watchlists (OFAC, PEP, local regulators).',

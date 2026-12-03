@@ -42,7 +42,7 @@ export const cookiesLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'HTTP Cookies are small key-value pairs (capped at ~4 KB each) set by the server via the `Set-Cookie` response header and automatically attached by the browser on matching subsequent HTTP requests. Security flags (`HttpOnly`, `Secure`, `SameSite=Lax/Strict`, `Path`, `Max-Age`) control whether JavaScript can read them, whether HTTPS is required, and whether cross-origin requests include them.\n\nThink of an HTTP Cookie like a VIP stamp on your hand at a concert: once the gatekeeper stamps your hand (`Set-Cookie`), you don’t have to show your ticket again at every food stall — the browser automatically shows the stamp on every trip, and with `HttpOnly`, nobody else can copy it off your hand.',
+      'HTTP Cookies are small pieces of data sent by a server to the user’s browser and automatically attached back to future requests to the same site. They are commonly used to hold login session IDs with security flags that block scripts from stealing them.\n\nThink of an HTTP Cookie like a VIP stamp on your hand at a concert: once the gatekeeper stamps your hand, you do not have to show your ticket again at every stall — and with the right security settings, nobody else can copy it off your hand.',
     coreMechanics: [
       '`HttpOnly`: Prevents `document.cookie` JavaScript access, protecting session tokens even if an XSS bug exists.',
       '`Secure`: Ensures the cookie is only transmitted over encrypted HTTPS connections.',
@@ -129,7 +129,7 @@ export const localStorageLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Browser Storage APIs persist data locally on the user’s device scoped by Same-Origin Policy (`protocol + domain + port`). `localStorage` offers a synchronous ~5 MB string key-value store across restarts; `sessionStorage` is isolated per browser tab; `IndexedDB` provides an asynchronous transactional NoSQL store for large offline datasets.\n\nThink of `localStorage` like a sticky note taped to your desk monitor: it’s super handy for remembering your preferred dark mode or language (`EN`/`ID`) even after turning off the computer, but anyone who walks up to your desk (any third-party JS script or XSS bug) can read it — so never write your bank PIN or auth token on it!',
+      'Browser Storage APIs (localStorage, sessionStorage, and IndexedDB) store data locally inside the user’s browser. They are great for saving UI preferences like dark mode or language, but unsafe for secret tokens because any JavaScript running on the page can read them.\n\nThink of localStorage like a sticky note taped to your desk monitor: it is super handy for remembering your preferred theme even after restarting, but anyone who walks up to your desk can read it — so never write your bank PIN or auth token on it.',
     coreMechanics: [
       '`localStorage`: Synchronous string KV (~5 MB), survives browser restarts, shared across tabs of the same origin.',
       '`sessionStorage`: Cleared when the tab closes; ideal for multi-step checkout wizard state per tab.',
@@ -215,7 +215,7 @@ export const sessionLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Session Management maintains authenticated user state across stateless HTTP requests. In **Stateful Sessions**, the client holds only an opaque cryptographically random Session ID (`HttpOnly` cookie) while session data lives in Redis; in **Stateless Sessions**, signed claims live inside a short-lived JWT. Regenerating the Session ID upon privilege change prevents Session Fixation.\n\nThink of a Stateful Redis Session like a coat-check ticket at a theater: the ticket itself (`sid=8f2a`) contains zero personal info, and the attendant (Redis) holds your actual coat. If your ticket is stolen, the attendant simply crosses off `8f2a` on their list (instant revocation!) and the thief gets nothing.',
+      'Session Management keeps track of who is logged in across stateless HTTP requests. In Stateful Sessions, the browser holds only a random session ID while session data lives on the server (Redis); in Stateless Sessions, signed user claims live inside a short-lived token (JWT).\n\nThink of a Stateful Session like a theater coat-check ticket: the ticket itself holds zero personal info, and the attendant holds your actual coat. If your ticket is stolen, the attendant crosses off that number on the list and revokes access immediately.',
     coreMechanics: [
       'Opaque Session ID: Generate 128–256 bits of CSPRNG randomness so attackers cannot guess valid IDs.',
       'Sliding Expiration: Extend Redis TTL whenever an active user makes a request, while enforcing an absolute max lifetime (e.g., 30 days).',

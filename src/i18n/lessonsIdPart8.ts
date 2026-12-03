@@ -10,7 +10,7 @@ export const LESSONS_ID_PART8: Record<string, LessonTranslation> = {
       'Verifikasi Email / OTP & proteksi bot (Turnstile / Rate Limit)',
     ],
     explanation:
-      'Form Verification menggabungkan **validasi skema input** (tipe data, format, batas panjang, daftar field diizinkan), **proteksi bot/spam** (rate limit, CAPTCHA/Turnstile), dan **verifikasi kepemilikan kanal** (tautan email sekali pakai atau OTP 6-digit ter-hash dengan TTL singkat). Validasi sisi server wajib ada karena validasi di browser mudah dilewati.\n\nBayangkan Form Verification seperti naik pesawat internasional: menimbang koper di rumah (Validasi Client) membantu Anda agar tidak repot, tetapi petugas bandara tetap memindai koper dan mengecek paspor Anda di gerbang (Validasi Server + OTP) sebelum mengizinkan Anda masuk.',
+      'Form Verification adalah proses memeriksa kebenaran data yang dikirim pengguna lewat formulir (seperti format email, panjang teks, dan perlindungan dari bot) sekaligus memastikan kepemilikan email atau nomor HP lewat kode OTP. Pemeriksaan wajib dilakukan di server karena pemeriksaan di browser mudah dilewati.\n\nBayangkan naik pesawat internasional: menimbang koper di rumah membantu Anda agar tidak repot, tetapi petugas bandara tetap memindai koper dan mengecek paspor Anda di gerbang sebelum mengizinkan Anda masuk.',
     coreMechanics: [
       'Allowlist Schema Parsing: Ambil hanya field yang diizinkan (`{ name, email }`) agar penyerang tidak bisa menyisipkan `{ role: "admin" }`.',
       'Hashed One-Time Tokens: Simpan `SHA-256(otp)` di Redis dengan TTL 5–10 menit dan maksimal 5 kali percobaan.',
@@ -54,7 +54,7 @@ export const LESSONS_ID_PART8: Record<string, LessonTranslation> = {
       'Menangani data baru masuk real-time tanpa baris terlewat atau ganda',
     ],
     explanation:
-      'Pagination membagi hasil query besar menjadi halaman-halaman kecil. **Offset Pagination** (`LIMIT N OFFSET M`) melompati `M` baris secara berurutan sehingga melambat O(M) di halaman dalam dan rawan item ganda saat ada data baru masuk. **Cursor (Keyset) Pagination** memakai penanda terindeks (`WHERE (created_at, id) < (c_ts, c_id)`) untuk mencari dalam waktu konstan O(log N).\n\nBayangkan membaca novel 1.000 halaman: **Offset** itu seperti menutup buku lalu menghitung 642 halaman dari halaman 1 setiap kali Anda ingin lanjut membaca. **Cursor** itu seperti menaruh **pembatas buku (bookmark)** di halaman 642 — besok Anda langsung membuka tepat di halaman itu dalam 1 detik!',
+      'Pagination adalah teknik membagi daftar data yang sangat banyak menjadi halaman-halaman kecil agar aplikasi tetap cepat dan ringan. Offset Pagination melompat berdasarkan nomor halaman (makin lambat di halaman belakang), sedangkan Cursor Pagination memakai penanda item terakhir agar tetap cepat di halaman mana pun.\n\nBayangkan membaca novel 1.000 halaman: Offset seperti menghitung dari halaman 1 setiap kali ingin lanjut membaca halaman 642. Cursor seperti menaruh pembatas buku di halaman 642 — besok Anda langsung membuka tepat di halaman itu dalam 1 detik.',
     coreMechanics: [
       'Ambil `limit + 1`: Query 21 baris untuk ukuran halaman 20 — jika dapat 21, artinya `hasNextPage = true` (hemat tanpa `COUNT(*)`!).',
       'Opaque Cursor: Encode `(created_at, id)` ke Base64 agar client menganggapnya token buram.',
@@ -99,7 +99,7 @@ export const LESSONS_ID_PART8: Record<string, LessonTranslation> = {
       'Preferensi pengguna, deduplikasi & rate limiting',
     ],
     explanation:
-      'Notification System mendistribusikan pesan ke berbagai kanal (Mobile Push FCM/APNs, Email SES/SendGrid, SMS Twilio, dan In-App WebSocket) dengan pengecekan preferensi pengguna, rendering template, antrean berprioritas, deduplikasi, dan failover penyedia.\n\nBayangkan Notification System seperti kantor pos pintar dengan kurir kilat dan pos biasa: paspor mendesak (OTP Login) naik motor kurir kilat agar sampai dalam hitungan detik, sementara majalah bulanan (Email Promo) naik truk reguler — dan jika warga menempel stiker "Tolak Brosur" (Preferensi User), kantor pos otomatis melewatinya.',
+      'Notification System adalah layanan terpusat yang mengirimkan pesan ke pengguna melalui berbagai saluran (seperti Push Notification HP, Email, SMS, dan notifikasi dalam aplikasi) dengan memisahkan pesan mendesak (seperti OTP) dari pesan biasa (seperti promo) serta menghormati pengaturan pilihan pengguna.\n\nBayangkan kantor pos pintar dengan kurir kilat dan pos biasa: kode OTP login dikirim dengan kurir kilat agar sampai dalam hitungan detik, sedangkan email promo dikirim dengan pos reguler — dan jika pengguna mematikan notifikasi promo, sistem otomatis melewatinya.',
     coreMechanics: [
       'Isolasi Antrean Prioritas: Pisahkan `critical` (OTP, alert fraud) dari `bulk` (newsletter) agar promo 1 juta email tidak menunda OTP!',
       'Preferensi & Frequency Cap: Hormati opt-out user, jam tenang (quiet hours), dan batas maksimal notifikasi per jam.',

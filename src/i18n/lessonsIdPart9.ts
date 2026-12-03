@@ -10,7 +10,7 @@ export const LESSONS_ID_PART9: Record<string, LessonTranslation> = {
       'Batas ukuran 4 KB & mengapa cookie harus tetap ringkas',
     ],
     explanation:
-      'HTTP Cookies adalah pasangan key-value kecil (maksimal ~4 KB per cookie) yang dikirim server lewat header respons `Set-Cookie` lalu otomatis dilampirkan kembali oleh browser pada setiap request HTTP yang cocok. Flag keamanan (`HttpOnly`, `Secure`, `SameSite=Lax/Strict`, `Path`, `Max-Age`) mengatur apakah JavaScript boleh membacanya, wajib HTTPS, dan apakah dikirim pada request lintas situs.\n\nBayangkan HTTP Cookie seperti stempel VIP di tangan Anda saat masuk konser: sekali penjaga gerbang mengecap tangan Anda (`Set-Cookie`), Anda tidak perlu menunjukkan tiket lagi di setiap stan — browser otomatis menunjukkan cap itu tiap kali Anda memesan, dan dengan `HttpOnly`, tidak ada orang lain yang bisa menyalin cap tersebut dari tangan Anda.',
+      'HTTP Cookies adalah potongan data kecil yang dikirim server ke browser pengguna, lalu otomatis dikirim kembali oleh browser setiap kali pengguna mengakses situs yang sama. Cookie sering dipakai untuk menyimpan ID sesi login dengan pengaturan keamanan agar tidak bisa dicuri oleh skrip berbahaya.\n\nBayangkan HTTP Cookie seperti stempel VIP di tangan Anda saat masuk konser: sekali penjaga gerbang mengecap tangan Anda, Anda tidak perlu menunjukkan tiket lagi di setiap stan — dan dengan aturan keamanan yang tepat, tidak ada orang lain yang bisa menyalin cap tersebut.',
     coreMechanics: [
       '`HttpOnly`: Memblokir akses JavaScript `document.cookie`, melindungi token sesi meski ada celah XSS.',
       '`Secure`: Memastikan cookie hanya dikirim melalui koneksi HTTPS terenkripsi.',
@@ -54,7 +54,7 @@ export const LESSONS_ID_PART9: Record<string, LessonTranslation> = {
       'Mengapa celah XSS membuat localStorage berbahaya untuk JWT/secret',
     ],
     explanation:
-      'Browser Storage API menyimpan data secara lokal di perangkat pengguna sesuai aturan Same-Origin Policy (`protokol + domain + port`). `localStorage` menyediakan penyimpanan key-value string sinkron ~5 MB yang bertahan setelah browser ditutup; `sessionStorage` terisolasi per tab; `IndexedDB` adalah store NoSQL asinkron untuk data offline berukuran besar.\n\nBayangkan `localStorage` seperti catatan tempel (sticky note) di monitor meja kerja Anda: sangat praktis untuk mengingat tema gelap atau pilihan bahasa (`EN`/`ID`) meski komputer dimatikan, tetapi siapa saja yang lewat ke meja Anda (skrip JS pihak ketiga atau celah XSS) bisa membacanya — jadi jangan pernah menulis PIN bank atau token login di sana!',
+      'Browser Storage API (seperti localStorage, sessionStorage, dan IndexedDB) adalah tempat penyimpanan data langsung di dalam browser pengguna. Penyimpanan ini cocok untuk menyimpan preferensi tampilan (seperti mode gelap atau pilihan bahasa), tetapi tidak aman untuk menyimpan token login atau data rahasia karena bisa dibaca oleh JavaScript.\n\nBayangkan localStorage seperti catatan tempel (sticky note) di monitor meja kerja Anda: sangat praktis untuk mengingat pilihan tema meski komputer dimatikan, tetapi siapa saja yang lewat ke meja Anda bisa membacanya — jadi jangan pernah menulis PIN bank di sana.',
     coreMechanics: [
       '`localStorage`: String KV sinkron (~5 MB), bertahan saat browser ditutup, dibagi antar tab satu origin.',
       '`sessionStorage`: Terhapus otomatis saat tab ditutup; cocok untuk state formulir multi-langkah per tab.',
@@ -98,7 +98,7 @@ export const LESSONS_ID_PART9: Record<string, LessonTranslation> = {
       'Rotasi Session ID saat login untuk mencegah Session Fixation',
     ],
     explanation:
-      'Session Management menjaga status autentikasi pengguna di antara request HTTP yang stateless. Pada **Stateful Session**, client hanya memegang Session ID acak buram (`HttpOnly` cookie) sementara data sesi disimpan di Redis; pada **Stateless Session**, klaim terenkripsi/bertanda tangan ditaruh di JWT berumur pendek.\n\nBayangkan Stateful Redis Session seperti tiket penitipan jaket di bioskop: karcisnya (`sid=8f2a`) tidak berisi data pribadi apa pun, sementara petugas (Redis) yang memegang jaket asli Anda. Jika karcis Anda dicuri, petugas cukup mencoret nomor `8f2a` di daftarnya (pencabutan instan!) dan pencuri tidak mendapat apa-apa.',
+      'Session Management adalah cara sistem mengingat apakah seorang pengguna sedang login di antara permintaan HTTP yang tidak saling mengingat. Pada Stateful Session, browser hanya memegang ID acak sementara data login disimpan di server (Redis); pada Stateless Session, data login yang ditandatangani digital disimpan di dalam token (JWT).\n\nBayangkan Stateful Session seperti tiket penitipan jaket di bioskop: karcisnya tidak berisi data pribadi apa pun, sementara petugas yang memegang jaket asli Anda. Jika karcis dicuri, petugas cukup mencoret nomor tersebut dari daftar sehingga akses langsung dicabut.',
     coreMechanics: [
       'Opaque Session ID: Buat angka acak CSPRNG 128–256 bit agar tidak bisa ditebak penyerang.',
       'Sliding Expiration: Perpanjang TTL Redis saat pengguna aktif, dengan batas maksimal absolut (mis. 30 hari).',

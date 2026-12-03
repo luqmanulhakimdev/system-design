@@ -44,7 +44,7 @@ export const authorizationLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Authorization (AuthZ) evaluates whether an authenticated principal is permitted to perform an action on a target resource. Production systems enforce RBAC (Role-Based Access Control), ABAC (Attribute-Based), or ReBAC (Relationship-Based graph checks like Google Zanzibar) on the server to prevent privilege escalation and IDOR vulnerabilities.\n\nIf Authentication is showing your ID card to enter an office building, Authorization is your keycard only opening the doors for your department — not the CEO’s office or the server room.',
+      'Authorization (AuthZ) checks what an already logged-in user is allowed to do on a specific resource. Production systems enforce these permission checks on the server (using roles, attributes, or ownership rules) so users cannot view or modify someone else’s data.\n\nIf Authentication is showing your ID card to enter an office building, Authorization is your keycard only opening the doors for your department — not the CEO’s office or the server room.',
     coreMechanics: [
       'RBAC (Role-Based Access Control): Users get roles (`admin`, `editor`, `viewer`), and roles have permissions.',
       'ABAC (Attribute-Based): Rules based on attributes (`user.dept === doc.dept && time < 18:00`).',
@@ -132,7 +132,7 @@ export const encryptionSecretsLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Cryptographic defense-in-depth protects data across three states: in-transit via TLS 1.3 (asymmetric handshake + symmetric session cipher), at-rest via AES-256-GCM envelope encryption managed by KMS, and credentials via one-way memory-hard password hashing (Argon2id/bcrypt) with runtime secret injection from Vault.\n\nEncryption scrambles data so only someone with the right key can read it — like sending a letter inside a locked briefcase (TLS) and storing files in a locked safe (AES-256 at rest). Passwords are even stricter: we use one-way hashing (Argon2) so even the server itself never knows your real password.',
+      'Encryption & Secret Management protect sensitive data in three places: in transit over the network (using HTTPS/TLS), at rest in storage (using AES-256 encryption), and for passwords (using one-way hashing like Argon2 so the original password can never be read back).\n\nThink of sending a confidential document: HTTPS is a locked briefcase during delivery, disk encryption is a locked safe at the destination, and password hashing is a one-way shredder so even server admins never know your real password.',
     coreMechanics: [
       'TLS 1.3: Prevents Wi-Fi eavesdroppers from reading tokens or passwords in transit.',
       'Envelope Encryption (KMS): A Data Encryption Key (DEK) encrypts rows, and a Master Key in KMS protects the DEK.',
@@ -219,7 +219,7 @@ export const testingLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'The Testing Pyramid balances fast, deterministic Unit tests (isolated pure logic), Integration tests (verifying real database queries, Redis, and API contracts via containerized dependencies), and focused End-to-End (E2E) + load tests (k6/Playwright) to maximize regression confidence while keeping CI feedback loops under a few minutes.\n\nThink of building a car: Unit tests check that each individual part (spark plug, brake pad) works on a bench. Integration tests check that the engine and transmission work together. End-to-End (E2E) tests drive the finished car around a test track.',
+      'The Testing Pyramid balances three layers of automated tests: many fast Unit tests (checking small functions in isolation), enough Integration tests (checking real database queries and APIs together), and a focused set of End-to-End tests (checking full user flows) to keep deployments safe and fast.\n\nThink of building a car: Unit tests check each individual part (spark plug, brake pad) on a bench. Integration tests check that the engine and transmission work together. End-to-End tests drive the finished car around a test track.',
     coreMechanics: [
       'Unit Tests: Test business rules and edge cases in isolation (fast, deterministic).',
       'Integration Tests: Spin up ephemeral Docker DBs (Testcontainers) to verify real SQL and API contracts.',

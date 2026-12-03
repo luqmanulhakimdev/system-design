@@ -10,7 +10,7 @@ export const LESSONS_ID_PART5: Record<string, LessonTranslation> = {
       'Semantic Versioning (SemVer) & kompatibilitas mundur',
     ],
     explanation:
-      'Software Development Kit (SDK) adalah library client khusus bahasa pemrograman yang membungkus endpoint HTTP/gRPC mentah menjadi fungsi-fungsi idiomatis ber-tipe kuat, sekaligus menyertakan fitur lintas kebutuhan seperti signing autentikasi, connection pooling, timeout, pembuatan Idempotency-Key, dan retry ber-jitter.\n\nBayangkan SDK seperti membeli makanan siap saji di microwave vs membeli bumbu mentah dan kompor: API memberi Anda bahan mentah lewat HTTP, sedangkan SDK memberi Anda satu tombol praktis ("Panaskan 2 Menit") yang sudah dilengkapi pengaman otomatis.',
+      'Software Development Kit (SDK) adalah paket kode siap pakai untuk bahasa pemrograman tertentu yang membungkus panggilan API mentah menjadi fungsi-fungsi yang mudah dipanggil, lengkap dengan pengaman seperti timeout, retry otomatis, dan tanda tangan keamanan.\n\nBayangkan SDK seperti makanan siap saji dibanding membeli bumbu mentah: API memberi Anda akses mentah lewat HTTP, sedangkan SDK memberi satu tombol praktis yang sudah dilengkapi pengaman otomatis.',
     coreMechanics: [
       'DX Ergonomis: Input/output bertipe lengkap, autocomplete IDE, dan kelas error yang jelas (`RateLimitError`).',
       'Ketahanan Bawaan: Otomatis membuat `Idempotency-Key`, keep-alive, dan Full Jitter retry.',
@@ -54,7 +54,7 @@ export const LESSONS_ID_PART5: Record<string, LessonTranslation> = {
       'Inspeksi, perbaikan, dan replay (redrive) pesan DLQ',
     ],
     explanation:
-      'Dead-Letter Queue (DLQ) adalah antrean penampungan sekunder tempat message broker (SQS, RabbitMQ, Kafka) otomatis memindahkan pesan yang melebihi batas maksimal percobaan (`maxReceiveCount`) atau kedaluwarsa. Tujuannya mengisolasi payload rusak ("poison pill") tanpa menghentikan aliran tugas sehat.\n\nBayangkan DLQ seperti meja "Masalah Bagasi" di bandara: jika satu koper memiliki barcode robek yang membuat mesin konveyor macet 3 kali berturut-turut, petugas menarik koper itu ke meja inspeksi khusus agar 5.000 koper lainnya tetap berjalan lancar.',
+      'Dead-Letter Queue (DLQ) adalah antrean penampungan khusus untuk menaruh pesan yang terus-menerus gagal diproses setelah beberapa kali percobaan. Tujuannya agar satu pesan yang rusak tidak menyumbat antrean utama dan menghentikan pesan lain yang sehat.\n\nBayangkan DLQ seperti meja "Masalah Bagasi" di bandara: jika satu koper memiliki barcode robek yang membuat mesin pemindai macet 3 kali berturut-turut, petugas menarik koper itu ke meja inspeksi khusus agar 5.000 koper lainnya tetap berjalan lancar.',
     coreMechanics: [
       'Redrive Policy: Atur `maxReceiveCount: 3` di antrean utama.',
       'Alert saat DLQ > 0: Setiap pesan yang masuk ke DLQ wajib memicu notifikasi ke Slack/Ops.',
@@ -98,7 +98,7 @@ export const LESSONS_ID_PART5: Record<string, LessonTranslation> = {
       'CQRS (memisahkan model tulis dari proyeksi baca)',
     ],
     explanation:
-      'Event-Driven Architecture (EDA) menyusun sistem di sekitar produksi, deteksi, dan reaksi terhadap event domain yang immutable ("OrderPlaced", "PaymentFailed") melalui event broker alih-alih rantai request-response sinkron. Pola lanjutannya mencakup Event-Carried State Transfer dan Transactional Outbox.\n\nBayangkan EDA seperti pengumuman pernikahan di papan pengumuman: daripada pengantin menelepon 200 tamu satu per satu dan menunggu di telepon (RPC sinkron), mereka menempel pengumuman di papan (Event Broker), lalu katering, fotografer, dan tamu menyiapkan diri masing-masing.',
+      'Event-Driven Architecture (EDA) adalah gaya arsitektur di mana layanan-layanan saling berinteraksi dengan mengirimkan dan merespons peristiwa (event) penting seperti "Pesanan Dibuat" melalui perantara event, bukan saling memanggil langsung secara menunggu.\n\nBayangkan EDA seperti menempel pengumuman di papan informasi: daripada menelepon 200 tamu satu per satu, penyelenggara cukup menempel pengumuman di papan, lalu tim katering, fotografer, dan tamu menyiapkan diri masing-masing.',
     coreMechanics: [
       'Event Notification: Sinyal kecil (`{ orderId }`); consumer memanggil balik jika butuh detail.',
       'Event-Carried State Transfer: Membawa salinan data lengkap agar consumer menyimpan read-copy lokal.',
@@ -142,7 +142,7 @@ export const LESSONS_ID_PART5: Record<string, LessonTranslation> = {
       'Berbagi bandwidth & ketahanan vs kerumitan koordinasi',
     ],
     explanation:
-      'Peer-to-Peer (P2P) adalah topologi jaringan terdesentralisasi di mana node peserta (peer) berkomunikasi langsung satu sama lain, berperan sebagai client dan server sekaligus tanpa server pusat untuk transfer data. Routing sering memakai Distributed Hash Table (DHT) atau WebRTC + STUN/TURN untuk menembus NAT.\n\nBayangkan P2P seperti acara makan bersama (potluck) vs restoran: di restoran (Client-Server), satu dapur memasak untuk semua orang dan kewalahan jika 500 tamu datang. Di potluck (P2P), setiap tamu membawa masakan dan saling berbagi langsung — makin banyak tamu, makin banyak makanan!',
+      'Peer-to-Peer (P2P) adalah jaringan di mana setiap perangkat peserta terhubung dan bertukar data langsung satu sama lain tanpa bergantung pada satu server pusat. Setiap perangkat bisa bertindak sebagai penerima sekaligus pengirim data.\n\nBayangkan P2P seperti acara makan bersama (potluck) dibanding restoran: di restoran, satu dapur memasak untuk semua orang dan kewalahan jika 500 tamu datang. Di acara potluck, setiap tamu membawa masakan dan saling berbagi langsung.',
     coreMechanics: [
       'Distributed Hash Table (DHT): Memetakan hash konten ke peer dalam O(log N) hop tanpa direktori pusat.',
       'WebRTC + ICE (STUN/TURN): Membantu browser menemukan IP publik di balik router rumah (NAT) untuk streaming P2P.',
@@ -186,7 +186,7 @@ export const LESSONS_ID_PART5: Record<string, LessonTranslation> = {
       'Batas waktu eksekusi & connection pooling database',
     ],
     explanation:
-      'Serverless (Function-as-a-Service seperti AWS Lambda atau Edge Workers) adalah model eksekusi cloud di mana penyedia menjalankan micro-VM ringan (Firecracker/V8 isolate) hanya saat ada event atau request HTTP, melakukan scaling otomatis, dan menagih per milidetik eksekusi — turun ke nol saat sepi.\n\nBayangkan Serverless seperti naik taksi online vs membeli mobil pribadi: punya mobil sendiri (server EC2 24/7) berarti Anda tetap bayar parkir dan servis meski sedang tidur. Naik taksi (Serverless) berarti Anda hanya membayar perjalanan 10 menit — meski sesekali menunggu 30 detik (Cold Start).',
+      'Serverless adalah model layanan cloud di mana kode Anda hanya dijalankan saat ada permintaan atau pemicu yang masuk, lalu dimatikan saat sepi. Anda tidak perlu mengelola server sendiri dan hanya membayar sesuai durasi pemakaian.\n\nBayangkan Serverless seperti naik taksi online dibanding membeli mobil pribadi: punya mobil sendiri berarti Anda tetap bayar parkir dan servis meski sedang tidur. Naik taksi berarti Anda hanya membayar perjalanan 10 menit saat butuh — meski sesekali perlu menunggu sebentar di awal.',
     coreMechanics: [
       'Event Triggers: Dipicu oleh API Gateway HTTP, upload S3, antrean SQS, atau jadwal Cron.',
       'Cold Start: Panggilan pertama setelah sepi butuh waktu booting runtime (50–400 ms di Lambda; <5 ms di V8 Edge).',
@@ -230,7 +230,7 @@ export const LESSONS_ID_PART5: Record<string, LessonTranslation> = {
       'Entities, Value Objects, dan Aggregates',
     ],
     explanation:
-      'Domain-Driven Design (DDD) adalah metodologi pemodelan sistem bisnis kompleks. Strategic DDD membagi domain besar menjadi **Bounded Context** yang tegas (masing-masing dengan Ubiquitous Language bersama antara engineer dan tim bisnis), sedangkan Tactical DDD menyusun kode dengan Entity, Value Object immutable, Aggregate, dan Domain Event.\n\nBayangkan DDD seperti bagian-bagian di rumah sakit: bagi Resepsionis, "Pasien" berarti nama dan kartu asuransi; bagi Apotek, "Pasien" berarti alergi dan resep obat; bagi Kasir, artinya tagihan. Memberi tiap bagian formulir sendiri mencegah satu tabel raksasa 50 kolom yang membingungkan semua orang!',
+      'Domain-Driven Design (DDD) adalah pendekatan merancang perangkat lunak dengan membagi sistem besar sesuai batas area bisnisnya (Bounded Context) dan menyamakan istilah antara tim bisnis dan programmer. Setiap area bisnis memiliki model data sendiri yang jelas agar tidak tercampur aduk.\n\nBayangkan bagian-bagian di rumah sakit: bagi Resepsionis, "Pasien" berarti nama dan kartu asuransi; bagi Apotek, artinya alergi dan resep obat; bagi Kasir, artinya tagihan. Memisahkan formulir tiap bagian mencegah satu formulir raksasa yang membingungkan semua orang.',
     coreMechanics: [
       'Ubiquitous Language: Nama kelas & method di kode cocok dengan istilah bisnis nyata (`Order.cancel()`).',
       'Entity vs Value Object: Entity punya ID tetap (`Order #42`); Value Object didefinisikan oleh nilainya (`Money(50, "USD")`, immutable).',
@@ -274,7 +274,7 @@ export const LESSONS_ID_PART5: Record<string, LessonTranslation> = {
       'Unit test logika bisnis super cepat tanpa database',
     ],
     explanation:
-      'Clean Architecture (serumpun dengan Hexagonal / Ports & Adapters) menyusun kode dalam lapisan konsentris yang diatur oleh Dependency Rule: ketergantungan kode hanya boleh mengarah ke dalam. Entity dan Use Case inti mendefinisikan Port (interface) abstrak tanpa mengimpor framework web atau driver database sama sekali.\n\nBayangkan Clean Architecture seperti port USB-C universal di laptop: otak laptop (Domain Core) tidak peduli apakah Anda mencolokkan monitor Samsung, mouse Sony, atau flashdisk Kingston (Adapters) — selama cocok dengan Port USB-C (Interface), Anda bebas mengganti perangkat kapan saja tanpa membongkar laptop!',
+      'Clean Architecture adalah cara menyusun struktur kode secara berlapis agar aturan bisnis inti tetap bersih dan terpisah dari urusan teknis seperti framework web atau jenis database. Dengan aturan ini, mengganti database atau framework di masa depan tidak akan merusak logika bisnis utama.\n\nBayangkan Clean Architecture seperti colokan USB-C universal di laptop: otak laptop tidak peduli apakah Anda mencolokkan monitor, mouse, atau flashdisk merek apa — selama cocok dengan port antarmukanya, perangkat bisa diganti kapan saja tanpa membongkar laptop.',
     coreMechanics: [
       'Inner Core (Entities & Use Cases): Aturan bisnis murni tanpa import framework luar.',
       'Ports (Interfaces): `interface OrderRepo { save(order): Promise<void> }` dimiliki oleh lapisan Use Case.',

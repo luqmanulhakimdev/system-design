@@ -41,7 +41,7 @@ export const retryMechanismLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'A Retry Mechanism automatically re-attempts failed transient operations using bounded attempts, Exponential Backoff (`base * 2^attempt`), randomized Jitter, and Retry Budgets (limiting total retries to e.g. 10% of normal traffic). Only transient errors (`429`, `502`, `503`, `504`, network resets) on idempotent calls should be retried.\n\nThink of a Retry Mechanism like knocking on a friend’s door: if they don’t answer immediately, you don’t bang the door 50 times in 2 seconds. You wait 10 seconds, then 20 seconds, then 40 seconds — and if the whole neighborhood is knocking at once, you stop so you don’t break the door down.',
+      'A Retry Mechanism automatically re-attempts operations that fail due to temporary issues (like a brief network drop or a busy server), using growing wait times and a bit of randomness so the target server is not overwhelmed.\n\nThink of a Retry Mechanism like knocking on a friend’s door: if they do not answer right away, you do not bang on the door 50 times in 2 seconds. You wait 10 seconds, then 20 seconds, then 40 seconds — and if too many people are knocking at once, you pause.',
     coreMechanics: [
       'Error Classification: Retry `5xx` / `429` / network timeouts; NEVER retry `400`, `401`, `403`, or `404`.',
       'Respect `Retry-After`: When an API returns `429 Too Many Requests` with `Retry-After: 5`, wait at least 5 seconds.',
@@ -125,7 +125,7 @@ export const secretManagementLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Secret Management centralizes the encrypted storage, access control, audit logging, and automated rotation of sensitive credentials (database passwords, API keys, TLS private keys) using tools like HashiCorp Vault, AWS Secrets Manager, or GCP Secret Manager. Workloads authenticate via platform identity (IAM/OIDC) rather than static `.env` files.\n\nThink of Secret Management like a hotel digital keycard system: instead of giving every guest a permanent metal master key that works forever even if lost, the front desk (Vault) issues a temporary keycard that expires automatically at checkout and logs every door it opens.',
+      'Secret Management centralizes the encrypted storage, access control, audit logging, and automatic rotation of sensitive credentials (like database passwords and API keys) so secrets never need to be stored in code or plain text files.\n\nThink of Secret Management like a hotel digital keycard system: instead of giving every guest a permanent metal master key that stays dangerous if lost, the front desk issues a temporary keycard that expires automatically at checkout and logs every door it opens.',
     coreMechanics: [
       'Platform Identity Auth: Pods prove who they are via AWS IAM Roles or Kubernetes ServiceAccount JWTs (no "secret zero" problem).',
       'Dynamic Secrets: Vault creates a fresh Postgres user (`v-app-9a2f`) with a 1-hour TTL and drops it automatically on expiry.',
@@ -267,7 +267,7 @@ export const paymentPlatformLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'A Payment Platform orchestrates electronic money movement across four core actors — Merchant, Payment Gateway, PSP, and Acquirer — governed by KYC compliance, amount validation rules (Open vs Close Amount), confirmation protocols (Positive vs Negative Confirmation), clearing/settlement minus MDR fees, and post-transaction reversals (Refund & Chargeback).\n\nThink of a Payment Platform like a concert venue: the **Merchant** is the band selling tickets; the **Payment Gateway** is the secure ticket scanner; the **PSP** is the full event organizer handling fraud checks, receipts, and payouts; the **Acquirer** is the bank receiving the money; **MDR** is the small organizer fee; **Settlement** is transferring the net earnings after the show; a **Refund** is the band politely returning ticket money; and a **Chargeback** is the credit card company forcibly pulling the money back because a fan claimed fraud!',
+      'A Payment Platform coordinates electronic money movement across four main actors — Merchant, Payment Gateway, PSP, and Acquirer — covering identity verification (KYC), amount checks, transaction confirmation, fee settlement, and reversals (Refunds & Chargebacks).\n\nThink of a Payment Platform like a concert venue: the Merchant is the band selling tickets; the Payment Gateway is the secure card scanner; the PSP is the event organizer handling payments and fraud checks; the Acquirer is the bank holding the funds; and Settlement is transferring net earnings after the show.',
     coreMechanics: [
       'Merchant / Payment Gateway / PSP / Acquirer: Merchant sells goods; Gateway encrypts/tokenizes card data; PSP routes & settles; Acquirer is the licensed bank/processor connected to Visa/Mastercard/local rails.',
       'Open Amount vs Close Amount: Close Amount enforces an exact pre-set invoice total (e.g., e-commerce checkout); Open Amount lets the payer enter any amount (e.g., e-wallet top-up or donation).',

@@ -10,7 +10,7 @@ export const LESSONS_ID_PART7: Record<string, LessonTranslation> = {
       'Peran Acquirer (Bank Pemroses) & Jaringan Kartu',
     ],
     explanation:
-      'Setiap pembayaran elektronik mengalir melewati empat aktor utama: **Merchant** (penjual), **Payment Gateway** (antarmuka berstandar PCI yang mengenkripsi & menokenisasi data kartu), **PSP / Payment Service Provider** (orkestrator routing, cek fraud, API multi-metode, dan payout), serta **Acquirer** (bank berlisensi yang terhubung ke Visa/Mastercard/BI-FAST untuk kliring & pencairan dana).\n\nBayangkan penyelenggaraan konser: **Merchant** adalah band yang menjual tiket; **Payment Gateway** adalah mesin pemindai tiket yang aman di pintu masuk; **PSP** adalah promotor lengkap yang mengurus struk, keamanan, dan pencairan uang; dan **Acquirer** adalah brankas bank tempat uang tiket benar-benar masuk.',
+      'Setiap transaksi pembayaran digital melewati empat aktor utama: Merchant (toko atau penjual), Payment Gateway (pintu masuk aman untuk mengenkripsi data kartu), PSP atau Payment Service Provider (pengelola metode bayar dan cek penipuan), serta Acquirer (bank berlisensi yang menerima dan mencairkan dana).\n\nBayangkan penyelenggaraan konser: Merchant adalah band yang menjual tiket; Payment Gateway adalah mesin pemindai tiket yang aman di pintu masuk; PSP adalah promotor yang mengurus struk dan keamanan; dan Acquirer adalah brankas bank tempat uang tiket benar-benar masuk.',
     coreMechanics: [
       'Merchant: Pemilik produk & checkout UX, menanggung risiko komersial & chargeback.',
       'Payment Gateway: Mengisolasi nomor kartu mentah (PAN/CVV) dari server merchant lewat tokenisasi.',
@@ -55,7 +55,7 @@ export const LESSONS_ID_PART7: Record<string, LessonTranslation> = {
       'Mencegah kasus kurang bayar (underpayment) & lebih bayar',
     ],
     explanation:
-      '**Close Amount** mengunci instrumen pembayaran (Virtual Account, QRIS, atau link bayar) pada satu nominal invoice yang persis sehingga bank otomatis menolak jika nominal berbeda. **Open Amount** mengizinkan pembayar mengetik nominal bebas (opsional dengan batas min/maks), ideal untuk top-up e-wallet atau donasi.\n\nBayangkan Close Amount seperti mesin penjual air mineral seharga Rp15.000 — mesin hanya menerima uang pas. Open Amount seperti kotak donasi atau loket isi ulang e-wallet di mana Anda bebas memasukkan Rp20.000 atau Rp500.000.',
+      'Close Amount dan Open Amount adalah dua cara menentukan nominal pada kode pembayaran (seperti Virtual Account atau QRIS). Close Amount mengunci nominal tepat sesuai tagihan sehingga pembayaran dengan angka berbeda otomatis ditolak, sedangkan Open Amount membiarkan pembayar mengetik nominal sendiri.\n\nBayangkan Close Amount seperti mesin penjual minuman seharga Rp15.000 — mesin hanya menerima uang pas. Open Amount seperti loket isi ulang saldo atau kotak donasi di mana Anda bebas memasukkan Rp20.000 atau Rp500.000.',
     coreMechanics: [
       'Validasi Close Amount: Bank memeriksa `paid_amount === expected_amount` sebelum menyetujui transaksi.',
       'Validasi Open Amount: PSP mengkreditkan `paid_amount` secara dinamis dan mengirim nominal aktualnya di webhook.',
@@ -99,7 +99,7 @@ export const LESSONS_ID_PART7: Record<string, LessonTranslation> = {
       'Rekonsiliasi Settlement Akhir Hari (EOD) otomatis',
     ],
     explanation:
-      'Dalam kliring pembayaran, **Positive Confirmation** mewajibkan tanda terima sukses eksplisit (`200 OK` + webhook `payment.succeeded`) sebelum pesanan dianggap lunas. **Negative Confirmation** mengasumsikan transaksi sukses kecuali ada pesan penolakan (NACK) dalam jendela waktu tertentu — pola yang ditemukan di beberapa jalur kliring bank lama.\n\nBayangkan Negative Confirmation seperti undangan yang bertuliskan "Balas HANYA jika Anda TIDAK bisa datang": jika surat penolakan teman Anda hilang di pos, Anda bisa salah mengira dia akan datang! Karena itu bank dan PSP wajib melakukan absen malam (Rekonsiliasi EOD) untuk mencocokkan setiap transaksi.',
+      'Positive Confirmation dan Negative Confirmation adalah dua cara memastikan status pembayaran. Positive Confirmation mewajibkan bukti konfirmasi sukses yang jelas sebelum pesanan dianggap lunas, sedangkan Negative Confirmation menganggap transaksi berhasil selama tidak ada pesan penolakan dalam batas waktu tertentu.\n\nBayangkan undangan yang bertuliskan "Balas hanya jika Anda tidak bisa datang": jika surat penolakan teman Anda hilang di jalan, Anda bisa salah mengira dia akan hadir. Karena itulah sistem pembayaran tetap melakukan pencocokan catatan harian (rekonsiliasi) di akhir hari.',
     coreMechanics: [
       'Positive Confirmation: Standar API modern (`PAID` / `FAILED` eksplisit).',
       'Negative Confirmation: Diam = dianggap sukses; wajib punya batas timeout ketat dan rekonsiliasi EOD.',
@@ -143,7 +143,7 @@ export const LESSONS_ID_PART7: Record<string, LessonTranslation> = {
       'Siklus pencairan (Real-time, T+1, T+2)',
     ],
     explanation:
-      '**MDR (Merchant Discount Rate)** adalah persentase dan/atau biaya tetap per transaksi (mencakup Interchange Bank Penerbit, biaya jaringan Visa/Mastercard, dan margin Acquirer/PSP). **Settlement** adalah transfer massal dana bersih (`Gross - MDR - Refund/Chargeback`) ke rekening bank merchant sesuai jadwal seperti `T+1` atau `T+2`.\n\nBayangkan MDR dan Settlement seperti berjualan di aplikasi pesan-antar makanan: jika pembeli membayar Rp100.000, platform memotong biaya layanan kecil (MDR, misal Rp3.000), lalu mentransfer sisa Rp97.000 (Settlement) ke rekening restoran Anda keesokan harinya (T+1).',
+      'MDR (Merchant Discount Rate) adalah biaya potongan per transaksi yang dikenakan kepada penjual untuk biaya layanan bank dan penyedia pembayaran. Settlement adalah proses pengiriman uang hasil penjualan bersih (setelah dipotong MDR dan pengembalian dana) ke rekening penjual sesuai jadwal, misalnya 1 atau 2 hari kerja.\n\nBayangkan berjualan di aplikasi pesan-antar makanan: jika pembeli membayar Rp100.000, platform memotong biaya layanan (MDR, misalnya Rp3.000), lalu mentransfer sisa Rp97.000 (Settlement) ke rekening restoran Anda keesokan harinya.',
     coreMechanics: [
       'Komponen MDR: Interchange Fee + Scheme Fee + Markup Acquirer/PSP.',
       'Cutoff Settlement: Transaksi sebelum 23:59 cair pada batch T+1/T+2 berikutnya.',
@@ -187,7 +187,7 @@ export const LESSONS_ID_PART7: Record<string, LessonTranslation> = {
       'Dampak ke saldo merchant & batas rasio chargeback',
     ],
     explanation:
-      '**Refund** adalah pengembalian dana sukarela oleh Merchant (penuh atau sebagian) kepada pembeli; jika dilakukan sebelum cutoff settlement harian sering kali cukup **Void** gratis. **Chargeback** adalah pembalikan paksa oleh Bank Penerbit kartu pembeli akibat laporan penipuan/sengketa, yang langsung memotong saldo merchant ditambah denda sengketa.\n\nBayangkan mengembalikan sepatu ke toko: **Refund** itu Anda datang ke kasir dan toko dengan senang hati mengembalikan uang Anda. **Chargeback** itu Anda menelepon bank kartu kredit untuk menarik paksa uang dari rekening toko — dan toko dikenai denda penalti tambahan!',
+      'Refund adalah pengembalian dana secara sukarela oleh penjual kepada pembeli (misalnya karena barang batal dikirim), sedangkan Chargeback adalah penarikan dana secara paksa oleh bank penerbit kartu pembeli akibat laporan penipuan atau sengketa transaksi.\n\nBayangkan mengembalikan sepatu ke toko: Refund berarti Anda datang ke kasir dan toko dengan senang hati mengembalikan uang Anda. Chargeback berarti Anda menelepon bank kartu kredit untuk menarik paksa uang dari rekening toko — dan toko juga dikenai denda penalti.',
     coreMechanics: [
       'Void vs Refund: Void membatalkan otorisasi sebelum cair; Refund membalikkan transaksi yang sudah settle.',
       'Chargeback Representment: Merchant mengirim bukti resi kirim, log IP, dan bukti 3DS untuk membantah klaim.',
@@ -231,7 +231,7 @@ export const LESSONS_ID_PART7: Record<string, LessonTranslation> = {
       'Limit bertingkat & gerbang pencairan (payout gating)',
     ],
     explanation:
-      '**KYC (Know Your Customer)** — dan **KYB (Know Your Business)** untuk badan usaha — adalah proses regulasi wajib untuk memverifikasi identitas asli pengguna atau merchant melalui dokumen resmi, liveness biometrik, dan penyaringan daftar sanksi AML (Anti-Money Laundering) sebelum membuka akses finansial penuh.\n\nBayangkan KYC seperti membuka rekening bank langsung di cabang: teller meminta KTP asli dan mencocokkan wajah Anda sebelum menyerahkan kartu ATM — agar penjahat tidak bisa membuka rekening anonim untuk mencuci uang hasil kejahatan.',
+      'KYC (Know Your Customer) dan KYB (Know Your Business) adalah proses verifikasi identitas asli pengguna atau pemilik usaha menggunakan dokumen resmi dan pencocokan wajah sebelum mereka diizinkan bertransaksi penuh di platform keuangan.\n\nBayangkan membuka rekening bank di cabang: petugas meminta KTP asli dan mencocokkan wajah Anda sebelum menyerahkan kartu ATM — tujuannya agar pihak tidak bertanggung jawab tidak bisa memakai akun anonim untuk pencucian uang atau penipuan.',
     coreMechanics: [
       'OCR Dokumen + Liveness: Memastikan KTP/Paspor asli dan cocok dengan selfie kamera langsung.',
       'AML & Sanctions Screening: Mengecek nama terhadap daftar pantauan global (OFAC, PEP, PPATK/OJK).',

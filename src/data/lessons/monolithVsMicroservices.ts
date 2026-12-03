@@ -833,7 +833,7 @@ export const monolithVsMicroservicesLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'A Monolith packages all business capabilities (users, catalog, orders, payments) into a single deployable artifact sharing one database. Microservices decompose that system into small, independently deployable services aligned with business domains, each owning its private data store and communicating over network protocols (HTTP/gRPC) or asynchronous event buses (Kafka/RabbitMQ).',
+      'A Monolith puts all application features into one deployable program sharing a single database. Microservices break that system into small, independent services organized by business area, each with its own database and communicating over the network.\n\nThink of a Monolith like a single general store: the kitchen, cashier, and warehouse are under one roof — simple for a small team. Microservices are like a food court with separate stalls: each team runs its own stall and fridge independently, though deliveries between stalls now travel across the courtyard.',
     coreMechanics: [
       'Bounded Contexts: Services are split by business capability (Orders, Billing, Inventory), not technical layers (Controllers, Models).',
       'Database-per-Service: Each microservice owns its schema privately; cross-service data is fetched via APIs or replicated asynchronously via domain events.',

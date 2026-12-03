@@ -42,7 +42,7 @@ export const monitoringLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Monitoring is the practice of collecting and checking predefined metrics and health checks to verify whether a system is operating within expected thresholds (known unknowns), such as CPU saturation, disk usage, or HTTP 5xx error rates.\n\nThink of Monitoring like the dashboard gauges in your car: the speedometer, fuel gauge, and "Check Engine" light tell you *that* something you already know about is wrong (e.g., fuel is low or engine is overheating) — even if they don’t tell you *which* tiny wire caused it.',
+      'Monitoring is the practice of collecting and checking predefined metrics and health checks (like CPU usage, disk space, and HTTP error rates) to verify that a system is operating within expected limits.\n\nThink of Monitoring like the dashboard gauges in your car: the speedometer, fuel gauge, and Check Engine light tell you that something you already anticipated is wrong (like low fuel or overheating), even if they do not tell you which tiny wire caused it.',
     coreMechanics: [
       'Black-Box Monitoring: Probes the system from the outside (HTTP uptime pings, synthetic checkout bots) without knowing internal state.',
       'White-Box Monitoring: Reads internal telemetry exposed by the app (DB pool usage, queue depth, GC pauses).',
@@ -126,7 +126,7 @@ export const observabilityLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Observability is a property of a system that allows engineers to understand its internal state and debug novel, unpredicted failures ("unknown unknowns") purely by inspecting external outputs (Metrics, Structured Logs, and Distributed Traces) without deploying new debug code.\n\nThink of Observability like a hospital MRI & blood-lab workup: whereas Monitoring is just a thermometer saying "you have a fever", Observability lets the doctor zoom into your exact cells, trace where the blockage is, and pinpoint *why* it is happening.',
+      'Observability is the ability to understand what is happening inside a system and debug unexpected failures purely from its external outputs (Metrics, Logs, and Traces) without needing to deploy extra debug code first.\n\nThink of Observability like a hospital MRI and blood workup: whereas Monitoring is just a thermometer saying you have a fever, Observability lets the doctor look inside, trace where the blockage is, and pinpoint why it is happening.',
     coreMechanics: [
       'High-Cardinality Context: Attach `user_id`, `tenant_id`, `shard_id`, `release_sha`, and `trace_id` to events.',
       'Wide Canonical Events: Emit one rich structured event per request per service instead of 20 scattered `console.log` lines.',
@@ -215,7 +215,7 @@ export const loggingLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Logging captures immutable, timestamped records of discrete events inside an application. Modern systems use structured JSON logging emitted to `stdout` and shipped asynchronously by log agents (FluentBit/Vector) into centralized search engines (Grafana Loki, Elasticsearch, Datadog).\n\nThink of Logging like an airplane’s black-box flight recorder: while everything is flying smoothly you rarely read it, but the moment something goes wrong, you open the exact timestamped log to see every switch that flipped right before the error.',
+      'Logging is the practice of recording timestamped events inside an application (usually as structured JSON lines) and shipping them to a central searchable store so teams can investigate errors after they happen.\n\nThink of Logging like an airplane’s black-box flight recorder: while everything flies smoothly you rarely read it, but the moment something goes wrong, you open the timestamped log to see every switch that flipped right before the error.',
     coreMechanics: [
       'Structured JSON: `{ "level": "error", "trace_id": "abc", "order_id": 42, "msg": "Payment timeout" }` is machine-searchable.',
       'Log Levels: Use `ERROR` for actionable failures, `WARN` for recoverable anomalies, `INFO` for key lifecycle events, and `DEBUG` only in dev/staging.',
@@ -299,7 +299,7 @@ export const metricsLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Metrics are numeric measurements sampled over time intervals (time-series) using Counters (monotonically increasing totals), Gauges (current snapshots like active connections), and Histograms (latency distribution buckets for P50/P95/P99).\n\nThink of Metrics like a fitness smartwatch: it doesn’t write a diary paragraph for every heartbeat (that’s Logging); instead it tracks compact numbers — steps per minute, current heart rate, and average pace — so you can see 30-day trends at a glance.',
+      'Metrics are numeric measurements recorded at regular intervals over time to track system health and performance — such as requests per second, active connections, or response-time percentiles.\n\nThink of Metrics like a fitness smartwatch: it does not write a diary paragraph for every heartbeat (that is Logging); instead it tracks compact numbers — steps per minute, current heart rate, and average pace — so trends appear at a glance.',
     coreMechanics: [
       'Counter: Only goes up (e.g., `http_requests_total`) — use `rate()` to get RPS.',
       'Gauge: Goes up and down (e.g., `active_db_connections`, `queue_depth`).',
@@ -387,7 +387,7 @@ export const distributedTracesLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Distributed Tracing tracks the end-to-end journey of a single request as it hops across multiple microservices, databases, and queues. Each unit of work is recorded as a Span (`startTime`, `duration`, `parentSpanId`) stitched together by a shared `trace_id` propagated via W3C `traceparent` headers.\n\nThink of Distributed Tracing like a package tracking timeline from an online store: instead of just knowing "your package was late", you see *every stop* — Packed at Warehouse (1 hour), Airport Customs (18 hours!), Local Courier (2 hours) — so you know immediately that Customs was the bottleneck.',
+      'Distributed Tracing tracks the end-to-end journey of a single request as it travels across multiple services, databases, and queues. Every step shares the same trace ID so you can immediately spot which service caused a slowdown or error.\n\nThink of Distributed Tracing like an online package tracking timeline: instead of just knowing your package was late, you see every stop — Packed at Warehouse (1 hour), Customs (18 hours), Local Courier (2 hours) — making the bottleneck obvious.',
     coreMechanics: [
       'Root Span & Child Spans: The edge gateway starts a `trace_id`; every downstream RPC/DB call creates a child span.',
       'Context Propagation: Pass `traceparent` across HTTP headers, gRPC metadata, and Kafka message headers.',
@@ -470,7 +470,7 @@ export const alertingLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Alerting evaluates telemetry rules continuously and notifies engineers via Slack, email, or PagerDuty when a system breaches or is rapidly burning its Service Level Objective (SLO). Effective alerting prioritizes symptom-based user impact over noisy low-level resource spikes.\n\nThink of Alerting like a home smoke alarm: if the alarm goes off every time you fry an egg (noisy CPU alert), you will eventually unplug the battery (Alert Fatigue) and miss a real fire! Good alerting only rings loudly when real users are actually getting burned.',
+      'Alerting automatically notifies engineers (via Slack, email, or PagerDuty) when system metrics cross a danger threshold and start impacting real users.\n\nThink of Alerting like a home smoke alarm: if the alarm goes off every time you fry an egg, you will eventually unplug the battery and miss a real fire. Good alerting only rings loudly when real users are actually affected.',
     coreMechanics: [
       'Symptom-Based Alerting: Page when checkout errors or P99 latency breach SLO — not just because 1 of 20 pods had high CPU.',
       'Burn-Rate Alerts: Detect fast outages (2% of monthly error budget burned in 1 hour) without noisy single-spike pages.',
@@ -556,7 +556,7 @@ export const correlationIdLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'A Correlation ID (`X-Correlation-Id` or `X-Request-Id`) is a unique identifier generated at the system’s entry edge and propagated across every downstream HTTP/gRPC call, message queue payload, and structured log entry belonging to the same user business flow.\n\nThink of a Correlation ID like a hospital wristband number: from the moment you walk into the ER, through X-ray, blood lab, and pharmacy, every department writes that same wristband number on your chart — so anyone can pull your entire story with one lookup.',
+      'A Correlation ID is a unique identifier generated when a user request first enters the system and passed along to every downstream service call, queue message, and log entry belonging to that same request.\n\nThink of a Correlation ID like a hospital wristband number: from the moment you walk into the ER, through X-ray, blood lab, and pharmacy, every department writes that same number on your chart so anyone can pull your entire story with one lookup.',
     coreMechanics: [
       'Edge Generation: Gateway checks for incoming `X-Correlation-Id`; if absent, generates a UUIDv4/ULID.',
       'Async Propagation: Attach the Correlation ID inside Kafka/SQS message headers so background workers keep the chain alive.',

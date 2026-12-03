@@ -42,7 +42,7 @@ export const sdkLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'A Software Development Kit (SDK) is a language-specific client library that wraps raw HTTP/gRPC endpoints into idiomatic, strongly-typed functions while bundling cross-cutting concerns such as authentication signing, connection pooling, timeouts, idempotency key generation, and jittered retries.\n\nThink of an SDK like buying a microwave meal vs buying raw spices and a stove: an API gives you raw ingredients over HTTP, while an SDK gives you a ready-to-press button ("Heat 2 min") with safety checks already built in.',
+      'A Software Development Kit (SDK) is a language-specific library that wraps raw API endpoints into clean, ready-to-use functions with built-in safeguards like authentication signing, timeouts, and automatic retries.\n\nThink of an SDK like a ready-to-heat meal vs raw spices and a stove: an API gives you raw ingredients over HTTP, while an SDK gives you a ready-to-press button with safety checks built in.',
     coreMechanics: [
       'Ergonomic DX: Typed inputs/outputs, IDE autocomplete, and clear error classes (`RateLimitError`, `AuthError`).',
       'Built-in Resilience: Automatic `Idempotency-Key` generation, connection keep-alive, and Full Jitter retries.',
@@ -137,7 +137,7 @@ export const dlqLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'A Dead-Letter Queue (DLQ) is a secondary holding queue where message brokers (SQS, RabbitMQ, Kafka) automatically route messages that exceed a configured maximum delivery/retry count (`maxReceiveCount`) or expire via TTL. This isolates corrupt "poison pill" payloads without halting healthy queue throughput.\n\nThink of a DLQ like an airport baggage "Problem Desk": if one suitcase has a torn barcode that jams the main conveyor belt 3 times, staff pull that suitcase aside to a special inspection desk so the other 5,000 bags keep moving smoothly.',
+      'A Dead-Letter Queue (DLQ) is a separate holding queue where a message broker automatically moves messages that keep failing after multiple retries. This isolates broken messages so they do not block healthy messages in the main queue.\n\nThink of a DLQ like an airport baggage Problem Desk: if one suitcase has a torn barcode that jams the conveyor belt 3 times, staff pull it aside to a special inspection desk so the other 5,000 bags keep moving smoothly.',
     coreMechanics: [
       'Redrive Policy: Configure `maxReceiveCount: 3` on the primary queue.',
       'Alert on DLQ Depth > 0: Any message landing in a DLQ should trigger a Slack/Ops alert.',
@@ -234,7 +234,7 @@ export const eventDrivenLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Event-Driven Architecture (EDA) structures software around producing, detecting, and reacting to immutable domain events ("OrderPlaced", "PaymentFailed") via an event broker rather than synchronous request-response chains. Advanced forms include Event-Carried State Transfer (embedding payload state) and Event Sourcing + CQRS.\n\nThink of Event-Driven Architecture like a wedding announcement: instead of the bride personally calling 200 guests one by one and waiting on hold (synchronous RPC), she posts the announcement on the community board (Event Broker), and the caterer, photographer, and guests all prepare at their own pace.',
+      'Event-Driven Architecture (EDA) structures a system around emitting and reacting to important business events (like OrderPlaced or PaymentFailed) through an event broker instead of calling services directly and waiting for replies.\n\nThink of Event-Driven Architecture like posting a wedding announcement on a community board: instead of calling 200 guests one by one, you post the news once, and the caterer, photographer, and guests all prepare at their own pace.',
     coreMechanics: [
       'Event Notification: Small signal (`{ orderId }`); consumer calls back if it needs details.',
       'Event-Carried State Transfer: Carries full snapshot (`{ orderId, items, total }`) so consumers keep local read copies.',
@@ -320,7 +320,7 @@ export const p2pLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Peer-to-Peer (P2P) is a decentralized network topology where participating nodes (peers) communicate directly with one another, acting simultaneously as both clients and servers without relying on a central coordination server for data transfer. Routing often uses Distributed Hash Tables (DHT like Kademlia) or WebRTC with STUN/TURN for NAT traversal.\n\nThink of P2P like a neighborhood potluck vs a restaurant: in a restaurant (Client-Server), one kitchen cooks for everyone and gets overwhelmed if 500 people show up. At a potluck (P2P), every guest brings a dish and shares directly with neighbors — the more guests arrive, the more food there is!',
+      'Peer-to-Peer (P2P) is a decentralized network where participating devices communicate and share data directly with each other—acting as both client and server—without relying on a central server.\n\nThink of P2P like a neighborhood potluck vs a restaurant: in a restaurant, one kitchen cooks for everyone and gets overwhelmed if 500 people show up. At a potluck, every guest brings a dish and shares directly with neighbors.',
     coreMechanics: [
       'Distributed Hash Table (DHT): Maps content hashes to peers in O(log N) hops without a central directory.',
       'WebRTC + ICE (STUN/TURN): Lets browsers discover their public IP behind home routers (NAT) and stream video/audio peer-to-peer.',
@@ -401,7 +401,7 @@ export const serverlessLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Serverless (Function-as-a-Service like AWS Lambda or Edge Workers) is a cloud execution model where the provider dynamically provisions lightweight micro-VMs (Firecracker/V8 isolates) on each incoming event or HTTP trigger, scales concurrency automatically, and bills strictly per invocation duration — scaling down to zero when idle.\n\nThink of Serverless like taking a taxi (Grab/Uber) vs owning a car: owning a car (24/7 EC2 server) means you pay parking and maintenance even while sleeping. Taking a taxi (Serverless) means you pay only for the exact 10-minute ride — though sometimes you wait 30 seconds for the driver to arrive (Cold Start).',
+      'Serverless is a cloud model where the provider runs your code only when an event or HTTP request arrives, scales it automatically, and bills only for actual execution time — dropping to zero cost when idle.\n\nThink of Serverless like taking a taxi vs owning a car: owning a car means you pay parking and maintenance even while sleeping. Taking a taxi means you pay only for the exact 10-minute ride — though sometimes you wait briefly at pickup.',
     coreMechanics: [
       'Event Triggers: Triggered by HTTP API Gateway, S3 file uploads, SQS queues, or Cron schedules.',
       'Cold Start: First invocation after idle must boot the runtime (50–400 ms on Node/Python; <5 ms on V8 Edge isolates).',
@@ -488,7 +488,7 @@ export const dddLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Domain-Driven Design (DDD) is a software modeling methodology for complex business systems. Strategic DDD divides large domains into explicit **Bounded Contexts** (each with its own Ubiquitous Language shared by engineers and business experts), while Tactical DDD structures code using Entities, immutable Value Objects, Aggregates (transactional consistency boundaries), and Domain Events.\n\nThink of DDD like departments in a hospital: to the Receptionist, a "Patient" means name and insurance card; to the Pharmacy, a "Patient" means allergies and prescriptions; to Billing, it means invoices. Giving each department its own focused form prevents one giant 50-page spreadsheet that nobody understands!',
+      'Domain-Driven Design (DDD) is a method for designing complex software by splitting large systems into clear business areas (Bounded Contexts) and sharing exact terminology between engineers and business experts.\n\nThink of DDD like departments in a hospital: to Reception, a Patient means name and insurance; to the Pharmacy, a Patient means allergies and prescriptions; to Billing, it means invoices. Giving each department its own focused form avoids one giant confusing spreadsheet.',
     coreMechanics: [
       'Ubiquitous Language: Code class/method names match real business terms (`Order.cancel()`, not `OrderHelper.setStatus(9)`).',
       'Entity vs Value Object: An Entity has a persistent ID (`Order #42`); a Value Object is defined by its value (`Money(50, "USD")`, immutable).',
@@ -577,7 +577,7 @@ export const cleanArchitectureLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Clean Architecture (closely related to Hexagonal / Ports & Adapters) organizes code into concentric layers governed by the Dependency Rule: source code dependencies may only point inward. Core business Entities and Use Cases define abstract Ports (interfaces) and have zero imports from outer frameworks, HTTP servers, or database drivers.\n\nThink of Clean Architecture like a universal USB-C port on a laptop: the laptop’s internal brain (Domain Core) doesn’t care whether you plug in a Samsung monitor, a Sony mouse, or a Kingston drive (Adapters) — as long as they fit the standard USB-C Port (Interface), you can swap hardware anytime without rebuilding the laptop!',
+      'Clean Architecture organizes code in concentric layers so core business rules stay independent of web frameworks, UI, or database drivers. Because outer layers depend on inner interfaces, you can swap databases or frameworks without rewriting core logic.\n\nThink of Clean Architecture like a universal USB-C port on a laptop: the laptop’s brain does not care whether you plug in a Samsung monitor, a Sony mouse, or a Kingston drive — as long as they fit the standard port, you can swap hardware anytime.',
     coreMechanics: [
       'Inner Core (Entities & Use Cases): Pure business rules with zero framework imports.',
       'Ports (Interfaces): `interface PaymentGateway { charge(amount): Promise<Receipt> }` owned by the Use Case layer.',

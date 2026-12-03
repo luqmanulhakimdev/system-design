@@ -42,7 +42,7 @@ export const databaseIndexingLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'A database index is an auxiliary data structure (usually a balanced B+Tree) maintained alongside a table so queries can locate rows in logarithmic time instead of scanning every row.',
+      'Database Indexing is the technique of creating an extra data structure (such as a B-Tree) on one or more table columns so queries can locate matching rows far faster without scanning every row in the table one by one.\n\nThink of it like the index at the back of a thick book that points straight to exact page numbers, so you do not have to flip through pages 1 to 1,000 one by one.',
     coreMechanics: [
       'B+Tree Index: Supports `=`, `<`, `>`, `BETWEEN`, and `ORDER BY` range queries.',
       'Composite Index `(tenant_id, created_at)`: Works for queries filtering `tenant_id` alone or both, but NOT `created_at` alone (leftmost prefix rule).',
@@ -123,7 +123,7 @@ export const dataPartitioningLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Data Partitioning divides a large dataset into smaller, independent segments. Unlike sharding (which distributes across separate servers), partitioning often lives within a single database cluster for manageability and query pruning.',
+      'Data Partitioning is the technique of splitting one very large database table into smaller physical segments (for example, by month or region) inside the same database server. This lets queries scan only the relevant segment and makes deleting old data almost instant.\n\nThink of storing 5 years of store receipts in one giant box: finding this month’s receipt takes forever. Partitioning separates them into monthly folders so you only open one folder when searching this month.',
     coreMechanics: [
       'Horizontal Partitioning: Split rows by date range, region, or hash.',
       'Vertical Partitioning: Split wide tables by column (move rarely accessed 50KB `bio_blob` into a separate table).',
@@ -207,7 +207,7 @@ export const eventualConsistencyLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Eventual Consistency is a weak consistency model used by high-availability distributed systems: updates propagate asynchronously, and all replicas converge to the same state over time without blocking writes on global consensus.',
+      'Eventual Consistency is a consistency model in distributed systems where data updates spread to replica servers gradually in the background rather than all at the exact same instant. As long as no new writes arrive, all replicas eventually converge to the exact same value.\n\nThink of a match scoreboard tracked by 3 scorekeepers on different sides of a field. When a goal happens, scorekeeper A writes it down and tells B and C a few seconds later. For a few moments the boards may differ slightly, but soon every board shows the same score.',
     coreMechanics: [
       'Gossip Protocol: Nodes periodically exchange state summaries with random peers.',
       'Read-Repair: When a read quorum detects one replica has an older version, it asynchronously updates that stale replica.',

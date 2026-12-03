@@ -42,7 +42,7 @@ export const sqlVsNosqlLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Polyglot persistence means using the right database for each workload: relational SQL databases for structured, transactional data, and NoSQL databases for massive write throughput, key-value lookups, or schemaless documents.',
+      'SQL vs NoSQL is the choice between two main database styles. SQL (relational) stores data in structured tables with strict columns and relationships, ideal for transactions that require high accuracy. NoSQL (non-relational) stores data as flexible documents or key-value pairs to handle massive write speeds and changing schemas.\n\nThink of SQL like a neat office filing cabinet where every folder follows the exact same form and links by ID number. NoSQL is like a giant flexible storage bin where you can toss in millions of notes quickly without requiring every note to share the same layout.',
     coreMechanics: [
       'SQL (RDBMS): Normalized tables, foreign keys, B-Tree indexes, and ACID transactions.',
       'Key-Value / Document (Redis, MongoDB, DynamoDB): Fast O(1) key lookups and nested JSON documents.',
@@ -138,7 +138,7 @@ export const readReplicasLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Primary-Replica replication maintains one writable Primary database and one or more Read Replicas that asynchronously replay the Primary’s transaction log.',
+      'Read Replicas copy data from one writable Primary database to one or more read-only Replica databases. The Primary handles all writes (inserts, updates, deletes), while Replicas serve read queries so the main database does not get bogged down.\n\nThink of an author writing one master manuscript (Primary) and printing 5 photocopies (Read Replicas) so 500 readers can read at the same time without interrupting the author. Because copying takes a split second, a reader might occasionally see a page from a moment ago.',
     coreMechanics: [
       'WAL Streaming: Primary streams binary log / WAL entries to replicas.',
       'Read-Your-Own-Writes: After a user updates their profile, route their reads to Primary for ~2 seconds so they don’t see stale data.',
@@ -232,7 +232,7 @@ export const messageQueuesLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Message queues and event buses enable asynchronous communication between services. Producers publish messages without waiting for consumers, smoothing traffic bursts and isolating failures.',
+      'A Message Queue is an asynchronous communication mechanism between apps or services that temporarily holds messages in a queue until a receiver is ready to process them. The sender and receiver do not need to be active or respond at the same time.\n\nThink of ordering photos at a busy studio: instead of making you wait 15 minutes at the counter, the cashier puts your order on a ticket board and hands you a receipt in 10 seconds. The print worker processes orders one by one at a steady pace without blocking the cashier.',
     coreMechanics: [
       'Point-to-Point Queue (SQS, RabbitMQ): Each message is processed by exactly one worker.',
       'Pub/Sub Log (Kafka, SNS): Multiple independent consumer groups can read the same event stream.',
@@ -323,7 +323,7 @@ export const rateLimitingLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Rate limiting caps how many requests a client, IP, or API key can make in a given time window, protecting backend services from DDoS, brute-force attacks, and runaway client bugs.',
+      'Rate Limiting restricts how many requests a single user, IP address, or API key can send within a time window (for example, 100 requests per minute). Its goal is to protect backend servers from spam, bots, abuse, and sudden traffic spikes.\n\nThink of a theme park ride pass that refills 10 tickets every minute. Regular visitors ride smoothly, but if a bot tries to rush the gate 1,000 times in one second, its tickets run out immediately and the gate rejects it with HTTP 429 (Too Many Requests).',
     coreMechanics: [
       'Token Bucket: Refills at steady rate; supports bursts up to bucket capacity.',
       'Sliding Window Log/Counter: Eliminates boundary-spike bugs of Fixed Window counters.',
@@ -421,7 +421,7 @@ export const circuitBreakerLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'A Circuit Breaker wraps calls to external or downstream services. When failures exceed a threshold, it trips Open to fail fast and serve fallbacks, periodically testing recovery in Half-Open state.',
+      'A Circuit Breaker is a safety switch that temporarily stops calling a failing or slow downstream service and immediately returns a fallback response instead. This prevents one broken service from causing a chain reaction that brings down the entire system.\n\nThink of a circuit breaker in your home electrical panel: if a short circuit happens in the kitchen, the breaker trips open in a fraction of a second so the whole house does not catch fire. In software, if the Recommendations service is down, the breaker shows a fallback list so the storefront still loads fast.',
     coreMechanics: [
       'Closed: Normal traffic flows; failures are counted in a sliding window.',
       'Open: Calls fail immediately without touching the network.',

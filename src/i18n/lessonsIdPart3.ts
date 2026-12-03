@@ -13,7 +13,7 @@ export const LESSONS_ID_PART3: Record<string, LessonTranslation> = {
       'Migrasi aman dengan pola Strangler Fig',
     ],
     explanation:
-      'Monolith mengemas seluruh kapabilitas bisnis ke dalam satu artefak deploy yang berbagi satu database ACID dan berkomunikasi lewat pemanggilan fungsi in-memory (~10 ns). Microservices mendekomposisi sistem menjadi layanan independen per Bounded Context dengan database privat (Database-per-Service) yang berkomunikasi melalui jaringan (HTTP/gRPC) atau event bus.\n\nBayangkan **Monolith** seperti satu rumah toko serba ada: dapur, kasir, gudang, dan meja makan ada di satu gedung — gampang diawasi dan cepat untuk tim kecil. **Microservices** seperti mengubahnya menjadi food court dengan banyak kios terpisah: tiap tim mengelola kios dan dapurnya sendiri, tapi sekarang kurir harus berjalan antar kios (jaringan) dan setiap kios punya kulkas masing-masing (database privat).',
+      'Monolith adalah arsitektur di mana seluruh fitur aplikasi digabung dalam satu program dan satu database yang sama. Sebaliknya, Microservices memecah aplikasi menjadi banyak layanan kecil yang berdiri sendiri, memiliki database masing-masing, dan saling berkomunikasi lewat jaringan.\n\nBayangkan Monolith seperti satu toko serba ada: dapur, kasir, dan gudang ada di satu gedung — mudah diawasi untuk tim kecil. Microservices seperti food court dengan banyak kios terpisah: tiap tim mengelola kios dan dapurnya sendiri, tetapi kurir harus berjalan antar-kios untuk mengantar pesanan.',
     coreMechanics: [
       'Bounded Contexts: Service dipecah berdasarkan domain bisnis (Orders, Billing, Inventory), bukan layer teknis.',
       'Database-per-Service: Tiap microservice memiliki skema datanya sendiri secara privat; akses lintas service lewat API atau event.',
@@ -147,7 +147,7 @@ export const LESSONS_ID_PART3: Record<string, LessonTranslation> = {
       'Service Registry (Consul / etcd / CoreDNS)',
     ],
     explanation:
-      'Service Discovery memungkinkan layanan di lingkungan cloud/container dinamis saling menemukan alamat IP secara otomatis melalui Service Registry konsisten (etcd/Consul/CoreDNS) dan heartbeat TTL, baik secara Client-Side (gRPC/Envoy xDS) maupun Server-Side (Load Balancer/API Gateway).\n\nBayangkan resepsionis hotel (Service Registry): setiap kali ada karyawan baru masuk kamar mana (Pod IP `10.0.4.19`), ia melapor ke resepsionis. Saat layanan Orders butuh menghubungi Payments, Orders cukup bertanya ke resepsionis — tidak perlu menghafal nomor kamar karena nomornya bisa berubah setiap kali server di-restart!',
+      'Service Discovery adalah mekanisme agar layanan-layanan di server cloud yang alamat IP-nya sering berubah dapat saling menemukan satu sama lain secara otomatis. Setiap layanan mendaftarkan alamatnya ke daftar pusat (Service Registry), sehingga layanan lain cukup menanyakan alamat tujuan ke daftar tersebut.\n\nBayangkan resepsionis hotel: setiap karyawan baru melapor nomor kamarnya ke resepsionis. Saat layanan Orders ingin menghubungi Payments, Orders cukup bertanya ke resepsionis tanpa perlu menghafal nomor kamar yang bisa berubah setiap kali server di-restart.',
     coreMechanics: [
       'Service Registry: Penyimpanan konsisten (etcd, Consul) berisi daftar `{ nama_service -> [IP sehat] }`.',
       'Server-Side Discovery: Client memanggil Gateway / Service VIP yang otomatis meneruskan ke pod sehat.',
@@ -191,7 +191,7 @@ export const LESSONS_ID_PART3: Record<string, LessonTranslation> = {
       'Virtual Nodes (vnodes) untuk pembagian merata',
     ],
     explanation:
-      'Consistent Hashing memetakan node server dan kunci data ke ruang hash melingkar (`0..2³²-1`), menugaskan setiap kunci ke node pertama searah jarum jam dan menggunakan Virtual Nodes (vnodes) untuk keseimbangan beban. Saat node ditambah atau dihapus, hanya ~`1/N` kunci yang perlu dipindahkan.\n\nJika Anda membagi data ke 3 server dengan rumus `hash(kunci) % 3`, begitu Anda menambah server ke-4 (`% 4`), hampir semua data harus pindah tempat sehingga cache mendadak kosong! **Consistent Hashing** menyusun server dan data di atas lingkaran jam (Hash Ring): saat server ke-4 masuk, hanya sebagian kecil data di sebelahnya yang perlu bergeser.',
+      'Consistent Hashing adalah teknik membagi dan menyebarkan data ke banyak server cache atau database dengan memetakan server dan kunci data ke dalam sebuah lingkaran virtual. Keunggulannya, saat ada server baru ditambahkan atau dimatikan, hanya sebagian kecil data yang perlu dipindahkan.\n\nJika membagi data dengan rumus biasa (sisa bagi jumlah server), menambah 1 server baru akan memaksa hampir semua data pindah tempat sehingga cache mendadak kosong. Consistent Hashing menyusun server di atas lingkaran jam: saat server baru masuk, hanya data di sebelahnya saja yang bergeser.',
     coreMechanics: [
       'Hash Ring: Memetakan IP server dan kunci data ke ruang angka melingkar `0..2³²-1`.',
       'Virtual Nodes: Tiap server fisik didaftarkan 100+ kali di titik acak lingkaran agar beban tersebar merata.',
@@ -234,7 +234,7 @@ export const LESSONS_ID_PART3: Record<string, LessonTranslation> = {
       'Transaksi kompensasi (undo) untuk rollback bersih',
     ],
     explanation:
-      'Pola Saga menjaga konsistensi data lintas microservices tanpa kunci terdistribusi 2-Phase Commit (2PC). Saga menjalankan rangkaian transaksi lokal (melalui Choreography berbasis event atau Orchestrator terpusat) dan mengeksekusi transaksi kompensasi secara terbalik apabila salah satu langkah gagal.\n\nBayangkan memesan paket liburan online: pesan tiket pesawat, pesan hotel, lalu bayar. Karena maskapai, hotel, dan bank punya sistem terpisah, mereka tidak bisa mengunci satu database bersama. Jika pembayaran gagal di langkah ke-3, **Saga** otomatis menjalankan langkah "pembatalan" (batalkan hotel, lalu batalkan pesawat) agar semuanya kembali rapi.',
+      'Pola Saga adalah cara menjaga konsistensi data ketika satu proses bisnis melibatkan beberapa layanan dan database yang terpisah. Alih-alih mengunci semua database sekaligus, Saga menjalankan transaksi secara bertahap dan otomatis menjalankan pembatalan (kompensasi) jika salah satu tahap gagal.\n\nBayangkan memesan paket liburan online: pesan tiket pesawat, pesan hotel, lalu bayar. Karena maskapai, hotel, dan bank punya sistem terpisah, jika pembayaran gagal di langkah terakhir, Saga otomatis membatalkan hotel lalu membatalkan tiket pesawat agar data kembali rapi.',
     coreMechanics: [
       'Choreography: Tiap service memancarkan event dan bereaksi (bagus untuk 2–3 langkah).',
       'Orchestration: Satu koordinator pusat (seperti Temporal) mengatur tiap langkah dan rollback-nya (terbaik untuk 4+ langkah).',
@@ -278,7 +278,7 @@ export const LESSONS_ID_PART3: Record<string, LessonTranslation> = {
       'Pertahanan berlapis antar layanan internal',
     ],
     explanation:
-      'Authentication memverifikasi identitas klien di gerbang sistem menggunakan JWT asimetris (RS256/EdDSA) yang diverifikasi via JWKS tanpa query database berulang, dipadukan dengan OAuth2 dan rotasi Refresh Token berumur panjang untuk pencabutan sesi instan.\n\nBayangkan **Authentication** seperti pemeriksaan paspor di gerbang bandara (API Gateway). Petugas memeriksa tanda tangan paspor digital (JWT) satu kali di depan, lalu menempelkan stiker "ID: User 42" (`X-User-Id`) agar seluruh layanan di dalam bandara (Orders, Billing) langsung percaya tanpa perlu memeriksa paspor lagi.',
+      'Authentication (Autentikasi) adalah proses memverifikasi identitas pengguna ("Siapa Anda?") sebelum mengizinkannya masuk ke dalam sistem. Umumnya sistem memakai token seperti JWT yang ditandatangani secara digital di gerbang masuk (API Gateway) agar layanan di belakangnya tidak perlu mengecek password berulang kali.\n\nBayangkan pemeriksaan paspor di bandara: petugas memeriksa paspor Anda satu kali di gerbang depan, lalu menempelkan stiker identitas agar semua loket di dalam bandara langsung memercayai identitas Anda.',
     coreMechanics: [
       'Asymmetric JWT (RS256/EdDSA): Auth service menandatangani token dengan private key; Gateway memverifikasi memakai public key JWKS.',
       'Refresh Token Rotation: Refresh token berumur panjang disimpan di database agar sesi bisa dicabut seketika jika perangkat hilang.',
@@ -321,7 +321,7 @@ export const LESSONS_ID_PART3: Record<string, LessonTranslation> = {
       'Mencegah celah IDOR (akses data milik orang lain)',
     ],
     explanation:
-      'Authorization (AuthZ) mengevaluasi izin akses prinsipal yang telah terautentikasi terhadap suatu resource target. Sistem produksi menegakkan RBAC (Role-Based), ABAC (Attribute-Based), atau ReBAC (grafik relasi seperti Google Zanzibar) di sisi server untuk mencegah eskalasi hak akses dan celah IDOR.\n\nJika **Authentication** adalah menunjukkan KTP untuk masuk ke gedung kantor, **Authorization** adalah kartu akses Anda yang hanya bisa membuka pintu divisi Anda sendiri — bukan ruang brankas atau ruang direktur. Jadi meski sudah login, User #42 tetap dilarang menghapus tagihan milik User #7.',
+      'Authorization (Otorisasi) adalah proses memeriksa hak akses pengguna yang sudah login ("Apa yang boleh Anda lakukan?"). Pemeriksaan ini wajib dilakukan di server (misalnya berdasarkan peran atau kepemilikan data) agar pengguna tidak bisa mengakses atau menghapus data milik orang lain.\n\nJika Authentication adalah menunjukkan KTP untuk masuk gedung kantor, Authorization adalah kartu akses yang hanya bisa membuka pintu divisi Anda sendiri — bukan ruang brankas atau ruang direktur.',
     coreMechanics: [
       'RBAC: Pengguna diberi peran (`admin`, `editor`, `viewer`), dan peran menentukan hak akses.',
       'ABAC: Aturan berbasis atribut (`user.divisi === dokumen.divisi`).',
@@ -365,7 +365,7 @@ export const LESSONS_ID_PART3: Record<string, LessonTranslation> = {
       'Mengelola API key dengan KMS & Vault (jangan di Git)',
     ],
     explanation:
-      'Pertahanan kriptografis berlapis mengamankan data di tiga kondisi: in-transit melalui TLS 1.3, at-rest melalui enkripsi amplop AES-256-GCM yang dikelola KMS, serta kredensial melalui one-way memory-hard hashing (Argon2id/bcrypt) dan injeksi secret saat runtime dari Vault.\n\nBayangkan mengirim dokumen rahasia: **TLS (HTTPS)** adalah koper terkunci saat dokumen dibawa kurir di jalan agar tidak diintip penyadap Wi-Fi. **At-Rest Encryption (AES-256)** adalah brankas terkunci di kantor tujuan. Sedangkan password memakai **Hashing satu arah (Argon2)** — seperti mesin penghancur kertas unik: bahkan admin server pun tidak bisa melihat password asli Anda.',
+      'Enkripsi & Manajemen Rahasia adalah cara melindungi data sensitif di tiga kondisi: saat dikirim lewat jaringan (memakai HTTPS/TLS), saat disimpan di disk atau database (memakai enkripsi AES-256), dan saat menyimpan password (memakai hash satu arah seperti Argon2id agar password asli tidak bisa dibaca siapa pun).\n\nBayangkan mengirim dokumen rahasia: HTTPS seperti koper terkunci saat dibawa kurir di jalan, enkripsi disk seperti brankas di kantor tujuan, dan hash password seperti mesin pengacak satu arah sehingga bahkan admin server tidak tahu password asli Anda.',
     coreMechanics: [
       'TLS 1.3: Melindungi token dan password saat melewati jaringan publik.',
       'Envelope Encryption (KMS): Kunci data mengenkripsi baris, dan Master Key di KMS melindungi kunci data tersebut.',
@@ -409,7 +409,7 @@ export const LESSONS_ID_PART3: Record<string, LessonTranslation> = {
       'Propagasi trace_id lintas layanan',
     ],
     explanation:
-      'Observability menggabungkan tiga pilar telemetri — Metrics time-series (metode RED: Rate, Errors, Duration), Structured JSON Logs, dan Distributed Tracing (OpenTelemetry dengan propagasi `trace_id` dan tail-based sampling) — untuk mendeteksi anomali SLO dan mempercepat root-cause analysis.\n\nBayangkan dokter memeriksa pasien: **Metrics** itu seperti termometer dan monitor detak jantung — memberi tahu ADA yang tidak beres ("Demam 39°C / P99 > 2 detik!"). **Distributed Tracing** itu seperti foto rontgen yang menunjukkan DI MANA letak masalahnya ("Macet 1,8 detik di Payments -> FraudDB"). **Logs** adalah catatan detail dokter tentang MENGAPA itu terjadi ("SQL Timeout").',
+      'Observability adalah kemampuan memahami kondisi internal sistem hanya dengan melihat data keluaran yang dikumpulkannya: Metrics (angka statistik), Logs (catatan kejadian), dan Traces (jejak perjalanan permintaan antar-layanan). Dengan tiga data ini, tim dapat menemukan akar masalah gangguan dengan cepat.\n\nBayangkan dokter memeriksa pasien: Metrics seperti termometer yang memberi tahu ada demam; Tracing seperti foto rontgen yang menunjukkan di mana letak sumbatannya; dan Logs adalah catatan detail tentang penyebabnya.',
     coreMechanics: [
       'RED Metrics: Pantau Request Rate, Error Rate, dan Duration (P50/P95/P99) tiap service.',
       'OpenTelemetry (OTel): Menyisipkan `trace_id` yang sama melewati batas HTTP/gRPC dan antrean.',
@@ -453,7 +453,7 @@ export const LESSONS_ID_PART3: Record<string, LessonTranslation> = {
       'Load & Chaos Testing sebelum peluncuran besar',
     ],
     explanation:
-      'Piramida Testing menyeimbangkan Unit test deterministik berkecepatan tinggi, Integration test berbasis container nyata (Postgres/Redis) untuk memvalidasi SQL dan kontrak API, serta End-to-End (E2E) + load test (k6/Playwright) terfokus guna menjaga pipeline CI tetap cepat dan bebas flaky test.\n\nBayangkan merakit mobil: **Unit Test** mengecek tiap komponen kecil (busi, kampas rem) secara terpisah — sangat cepat. **Integration Test** mengecek apakah mesin dan transmisi bekerja harmonis bersama. **End-to-End (E2E) Test** mengendarai mobil jadi di lintasan uji dari menyalakan kunci sampai mengerem.',
+      'Piramida Testing adalah strategi menyusun pengujian perangkat lunak secara berimbang: banyak Unit Test (menguji fungsi kecil dengan cepat), secukupnya Integration Test (menguji hubungan antar-komponen dan database), dan sedikit End-to-End Test (menguji alur lengkap dari sudut pandang pengguna).\n\nBayangkan merakit mobil: Unit Test mengecek tiap komponen kecil seperti busi dan kampas rem secara terpisah. Integration Test mengecek apakah mesin dan transmisi bekerja harmonis bersama. End-to-End Test mengendarai mobil jadi di lintasan uji dari menyalakan kunci sampai mengerem.',
     coreMechanics: [
       'Unit Tests: Menguji aturan bisnis murni secara terisolasi (milidetik, deterministik).',
       'Integration Tests: Menjalankan database Postgres/Redis asli di container Docker untuk memverifikasi query SQL & API.',
@@ -497,7 +497,7 @@ export const LESSONS_ID_PART3: Record<string, LessonTranslation> = {
       'Rollback otomatis berbasis SLO error rate',
     ],
     explanation:
-      'Pipeline CI/CD mengotomatiskan build, test, dan deployment ke produksi tanpa downtime menggunakan strategi Blue-Green (cutover router antar dua lingkungan identik) atau Canary (pergeseran bobot trafik bertahap 1% -> 5% -> 100% dengan rollback otomatis berbasis SLO) serta migrasi skema expand-and-contract.\n\nBayangkan mengganti ban mobil tanpa menghentikan perjalanan: dengan **Blue-Green**, Anda menyiapkan mobil kedua yang identik (Green), lalu memindahkan penumpang sekaligus. Dengan **Canary**, Anda menguji versi baru ke 5% pengguna dulu selama 10 menit — jika aman, naikkan ke 100%; jika ada error, langsung kembalikan ke 0% dalam hitungan detik!',
+      'Blue-Green & Canary Deployment adalah dua cara merilis versi aplikasi baru ke server produksi tanpa membuat pengguna mengalami gangguan (zero downtime). Blue-Green memindahkan seluruh trafik sekaligus ke lingkungan baru yang sudah siap, sedangkan Canary merilis ke sebagian kecil pengguna dulu (misalnya 5%) sebelum dilepas ke 100%.\n\nBayangkan mengganti ban mobil tanpa berhenti: dengan Blue-Green, Anda menyiapkan mobil kedua yang identik lalu memindahkan penumpang sekaligus. Dengan Canary, Anda menguji versi baru ke 5% penumpang dulu — jika aman baru naikkan ke 100%, jika error langsung kembalikan.',
     coreMechanics: [
       'Blue-Green: Dua lingkungan identik; alihkan router dari Blue ke Green sekaligus.',
       'Canary: Geser trafik 1% -> 5% -> 25% -> 100% sambil memantau grafik error 5xx.',
@@ -541,7 +541,7 @@ export const LESSONS_ID_PART3: Record<string, LessonTranslation> = {
       'Redirect 301 vs 302 & pencatatan analitik asinkron',
     ],
     explanation:
-      'Arsitektur URL Shortener memetakan URL panjang ke alias Base62 7-karakter (`62⁷ = 3,5 triliun` kombinasi) untuk beban kerja read-heavy 100:1, mengandalkan Redis cache untuk latensi redirect sub-5ms (`301`/`302`) dan pipeline Kafka asinkron untuk pencatatan analitik klik.\n\nURL Shortener mengubah tautan super panjang menjadi kode pendek 7 huruf (`bit.ly/8M0kX`) dan melayani ratusan ribu klik per detik. Karena orang jauh lebih sering **mengklik** link daripada **membuat** link (rasio 100:1), kuncinya adalah menyimpan link populer di memori Redis agar redirect selesai di bawah 5 ms!',
+      'URL Shortener adalah sistem yang mengubah tautan web panjang menjadi kode pendek (misalnya 7 karakter) lalu mengarahkan pengguna kembali ke tautan aslinya saat kode tersebut diklik. Karena orang jauh lebih sering mengklik link daripada membuatnya, sistem ini mengandalkan cache memori (Redis) agar pengalihan berlangsung sangat cepat.\n\nBayangkan kode pendek 7 huruf seperti nomor loker singkat yang mewakili alamat gudang yang sangat panjang: saat jutaan orang mengklik link tersebut, sistem cukup mencocokkannya di memori cepat tanpa selalu membebani database utama.',
     coreMechanics: [
       'Encoding Base62: Mengubah angka ID unik menjadi 7 karakter `[0-9a-zA-Z]` (3,5 triliun kombinasi).',
       'Redis Read Cache: Menyerap >95% trafik klik agar tidak menghantam database utama.',

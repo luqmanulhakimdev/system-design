@@ -10,7 +10,7 @@ export const LESSONS_ID_PART1: Record<string, LessonTranslation> = {
       'Mengukur P50, P95, dan P99 tail latency',
     ],
     explanation:
-      'Secara teknis, Latency adalah durasi round-trip (dalam ms/µs) untuk menyelesaikan satu request dari client hingga respons diterima, sedangkan Throughput (RPS/QPS) adalah jumlah total request yang berhasil diselesaikan sistem per detik. Saat beban mendekati saturasi, hukum antrean (Little’s Law: L = λW) menyebabkan waktu tunggu melonjak non-linear dan merusak tail latency P95/P99.\n\nBayangkan sebuah kedai kopi: Latency adalah waktu membuat 1 gelas kopi dari pesan sampai jadi (misal 2 menit). Throughput adalah berapa banyak gelas kopi yang bisa dibuat per jam (misal 120 gelas). Jika 50 orang datang bersamaan padahal baristanya cuma 1, membuat kopi tetap butuh 2 menit, tapi waktu tunggu Anda (latency) membengkak jadi 30 menit!',
+      'Latency adalah waktu yang dibutuhkan untuk menyelesaikan satu permintaan dari awal dikirim hingga respons diterima (biasanya dalam milidetik), sedangkan Throughput adalah jumlah total permintaan yang berhasil diproses sistem dalam satu detik. Jika antrean permintaan menumpuk melebihi kapasitas server, waktu tunggu tiap pengguna akan melonjak drastis.\n\nBayangkan sebuah kedai kopi: Latency adalah waktu membuat 1 gelas kopi dari pesan sampai jadi (misalnya 2 menit). Throughput adalah berapa banyak gelas kopi yang bisa dibuat per jam (misalnya 120 gelas). Jika 50 orang datang bersamaan padahal baristanya cuma 1, membuat kopi tetap butuh 2 menit, tetapi waktu tunggu Anda membengkak jadi 30 menit.',
     coreMechanics: [
       'Latency: Waktu tempuh satu permintaan dari dikirim sampai jawabannya kembali.',
       'Throughput (RPS / QPS): Jumlah total permintaan yang berhasil diselesaikan per detik.',
@@ -62,7 +62,7 @@ export const LESSONS_ID_PART1: Record<string, LessonTranslation> = {
       'Alur Reverse Proxy ke server aplikasi',
     ],
     explanation:
-      'Setiap permintaan web diawali dengan resolusi DNS hierarkis (memetakan hostname ke alamat IPv4/IPv6 melalui cache lokal, resolver rekursif, hingga authoritative nameserver), dilanjutkan dengan TCP handshake, negosiasi TLS 1.3 di Edge/Reverse Proxy, dan penerusan HTTP ke server aplikasi melalui connection pool persisten.\n\nBayangkan DNS seperti buku kontak di HP Anda: Anda mengetik nama "tokoku.com", lalu DNS mencarikan nomor IP aslinya (seperti `104.18.22.41`) agar browser tahu harus menghubungi server yang mana. Setelah ketemu, koneksi aman (HTTPS/TLS) dibuka melalui pintu gerbang (Edge Proxy) sebelum masuk ke server aplikasi.',
+      'Arsitektur Client-Server & DNS adalah alur dasar bagaimana perangkat pengguna (client) menemukan dan menghubungi server di internet. Pertama, DNS menerjemahkan nama domain yang mudah dibaca manusia (seperti tokoku.com) menjadi alamat IP server, lalu browser membuka koneksi aman (HTTPS/TLS) dan mengirim permintaan ke server.\n\nBayangkan DNS seperti buku kontak di HP Anda: Anda mengetik nama "tokoku.com", lalu DNS mencarikan nomor IP aslinya (seperti 104.18.22.41) agar browser tahu harus menghubungi server yang mana sebelum membuka koneksi aman.',
     coreMechanics: [
       'DNS Bertingkat: Cache Browser -> Cache OS -> Resolver ISP -> Root -> TLD (.com) -> Authoritative NS.',
       'Anycast Routing: Banyak server global memakai IP yang sama; pengguna otomatis diarahkan ke lokasi terdekat.',
@@ -114,7 +114,7 @@ export const LESSONS_ID_PART1: Record<string, LessonTranslation> = {
       'PACELC: memilih latensi vs konsistensi saat normal',
     ],
     explanation:
-      'Teorema CAP menyatakan bahwa sistem penyimpanan terdistribusi hanya dapat menjamin maksimal dua dari tiga properti sekaligus: Consistency (pembacaan linearizable selalu melihat tulisan terbaru), Availability (setiap node sehat selalu merespons), dan Partition Tolerance (sistem tetap berjalan saat pesan antar node terputus). Karena partisi jaringan (P) tidak terhindarkan, sistem harus memilih CP (konsistensi ketat via kuorum Raft/Paxos) atau AP (ketersediaan tinggi dengan rekonsiliasi eventual).\n\nBayangkan dua kasir toko yang mencatat stok barang di buku masing-masing, lalu kabel telepon di antara mereka putus (Partition). Jika kasir memilih **CP (Consistent)**, mereka berhenti menjual sementara daripada stoknya salah hitung. Jika memilih **AP (Available)**, keduanya tetap melayani pembeli dan baru mencocokkan catatan nanti setelah telepon nyambung lagi.',
+      'CAP theorem (juga dikenal sebagai Teorema Brewer) adalah prinsip dalam sistem terdistribusi yang menyatakan bahwa sebuah penyimpanan data terdistribusi hanya dapat menjamin paling banyak dua dari tiga sifat berikut secara bersamaan: Consistency (Konsistensi), Availability (Ketersediaan), dan Partition Tolerance (Toleransi Partisi).\n\nBayangkan dua kasir toko yang mencatat stok barang di buku masing-masing, lalu kabel telepon di antara mereka putus (Partition). Jika memilih Consistency (CP), mereka berhenti menjual sementara agar stok tidak salah hitung. Jika memilih Availability (AP), keduanya tetap melayani pembeli dan mencocokkan catatan nanti setelah jaringan tersambung kembali.',
     coreMechanics: [
       'Quorum Consensus (Raft/Paxos): Wajibkan W + R > N node sepakat agar pembacaan selalu melihat data terbaru (CP).',
       'Eventual Consistency & Gossip: Node menerima tulisan secara lokal lalu bertukar perubahan di latar belakang (AP).',
@@ -173,7 +173,7 @@ export const LESSONS_ID_PART1: Record<string, LessonTranslation> = {
       'Pemicu auto-scaling (CPU, RPS, kedalaman antrean)',
     ],
     explanation:
-      'Skalabilitas adalah kemampuan arsitektur untuk menangani pertumbuhan beban kerja tanpa menurunkan SLA latensi atau ketersediaan. Vertical Scaling (Scale Up) meningkatkan kapasitas CPU/RAM/IOPS pada satu node, sementara Horizontal Scaling (Scale Out) mendistribusikan beban ke N node stateless di belakang Load Balancer dengan dukungan auto-scaling berbasis metrik.\n\nBayangkan bisnis katering yang makin ramai. **Vertical Scaling (Scale Up)** itu seperti mengganti kompor kecil menjadi kompor raksasa — praktis tanpa ubah cara masak, tapi ada batas ukuran maksimalnya. **Horizontal Scaling (Scale Out)** itu seperti menambah 10 kompor standar dan 10 koki — bisa terus ditambah selama ada pesanan, dan kalau 1 kompor rusak, yang lain tetap jalan.',
+      'Skalabilitas adalah kemampuan sistem untuk menangani peningkatan jumlah pengguna atau beban kerja tanpa menjadi lambat atau macet. Ada dua cara utama: Vertical Scaling (memperbesar kapasitas CPU/RAM pada satu server) dan Horizontal Scaling (menambah jumlah server yang bekerja bersamaan).\n\nBayangkan bisnis katering yang makin ramai. Vertical Scaling seperti mengganti kompor kecil menjadi kompor raksasa — praktis, tapi ada batas ukuran maksimalnya. Horizontal Scaling seperti menambah 10 kompor standar dan 10 koki — kapasitas bisa terus ditambah sesuai pesanan, dan jika 1 kompor rusak, yang lain tetap jalan.',
     coreMechanics: [
       'Stateless Compute: Simpan sesi di Redis dan file di S3 agar server apa pun bisa melayani pengguna mana pun.',
       'Auto-Scaling: Tambah server otomatis saat CPU, latensi, atau antrean melewati ambang batas.',
@@ -224,7 +224,7 @@ export const LESSONS_ID_PART1: Record<string, LessonTranslation> = {
       'Deploy tanpa downtime dan auto-scaling mulus',
     ],
     explanation:
-      'Stateless Service tidak menyimpan state sesi klien maupun file persisten di dalam memori lokal (RAM) atau disk lokal antar-request. Seluruh state dieksternalisasi ke penyimpanan terpusat bersama (seperti Redis untuk sesi dan S3 untuk objek), sehingga Load Balancer bebas mengarahkan request ke instance mana pun dan memungkinkan auto-scaling serta rolling deploy tanpa downtime.\n\nBayangkan kasir restoran cepat saji yang mencatat pesanan di layar dapur bersama, bukan di ingatannya sendiri. Jika kasir itu istirahat dan diganti kasir lain, pelanggan tetap mendapat makanannya dengan benar. Itulah **Stateless Service**: data penting disimpan di luar server (Redis/Database/S3) sehingga server mana pun bisa diganti kapan saja.',
+      'Stateless Service adalah layanan yang tidak menyimpan data sesi pengguna atau file sementara di dalam memori server itu sendiri. Semua data penting disimpan di penyimpanan terpusat di luar server (seperti Redis atau database), sehingga permintaan pengguna bisa ditangani oleh server mana saja secara bergantian.\n\nBayangkan kasir restoran cepat saji yang mencatat pesanan di layar dapur bersama, bukan di ingatannya sendiri. Jika kasir itu istirahat dan diganti kasir lain, pelanggan tetap mendapat makanannya dengan benar karena catatannya tersimpan di luar diri kasir.',
     coreMechanics: [
       'Externalized Sessions: Simpan sesi login di Redis atau token JWT, bukan di RAM lokal server.',
       'Externalized Files: Simpan foto/dokumen ke Object Storage (S3/R2), bukan folder lokal server.',
@@ -274,7 +274,7 @@ export const LESSONS_ID_PART1: Record<string, LessonTranslation> = {
       'Health check aktif & graceful draining saat deploy',
     ],
     explanation:
-      'Load Balancer bertindak sebagai reverse proxy di Layer 4 (TCP/UDP) atau Layer 7 (HTTP/gRPC) untuk mendistribusikan trafik masuk ke kumpulan server backend menggunakan algoritma seperti Round Robin, Least Connections, atau EWMA latency-aware routing, sekaligus menjalankan health check aktif dan connection draining.\n\nBayangkan pintu masuk bank dengan 5 loket teller dan 1 satpam pengatur antrean. Satpam (Load Balancer) mengarahkan nasabah ke loket yang paling kosong. Jika Teller #2 tiba-tiba pingsan atau tutup (gagal Health Check), satpam langsung berhenti mengarahkan nasabah ke loket #2 agar tidak ada yang mengantre sia-sia.',
+      'Load Balancer adalah komponen penyeimbang beban yang duduk di depan kumpulan server dan membagi lalu lintas permintaan pengguna secara merata ke server-server yang sehat. Jika ada satu server yang mati atau terlalu sibuk, Load Balancer otomatis mengalihkan permintaan ke server lain.\n\nBayangkan pintu masuk bank dengan 5 loket teller dan 1 satpam pengatur antrean. Satpam (Load Balancer) mengarahkan nasabah ke loket yang paling kosong. Jika Loket 2 tiba-tiba tutup, satpam langsung berhenti mengarahkan nasabah ke sana agar tidak ada yang mengantre sia-sia.',
     coreMechanics: [
       'L4 Load Balancing: Mengarahkan paket berdasarkan IP & port TCP/UDP (sangat cepat, mis. AWS NLB).',
       'L7 Load Balancing: Membaca path URL, header HTTP, dan cookie untuk routing cerdas (mis. NGINX, Envoy, ALB).',
@@ -325,7 +325,7 @@ export const LESSONS_ID_PART1: Record<string, LessonTranslation> = {
       'Mengatur TTL dan invalidasi cache dengan aman',
     ],
     explanation:
-      'Caching menyimpan salinan data yang sering diakses di lapisan memori berkecepatan tinggi (in-memory Redis/Memcached, sub-milidetik) untuk memangkas latensi baca dan mengurangi beban query database utama. Pola utamanya meliputi Cache-Aside, Write-Through, serta proteksi Cache Stampede menggunakan Single-Flight Request Coalescing dan TTL ber-jitter.\n\nBayangkan Anda belajar di meja: daripada bolak-balik ke rak perpustakaan (Database, lambat) setiap kali butuh rumus yang sama, Anda menempelkan catatan rumus itu di meja kerja (Redis Cache, super cepat). Jika catatannya belum ada (Cache Miss), barulah Anda ambil dari rak dan menyalinnya ke meja.',
+      'Caching adalah teknik menyimpan salinan data yang sering diakses di memori berkecepatan tinggi (seperti Redis atau Memcached) agar aplikasi tidak perlu selalu mengambil data dari database yang lebih lambat. Dengan caching, waktu respons menjadi jauh lebih cepat dan beban database berkurang drastis.\n\nBayangkan Anda sedang belajar di meja: daripada bolak-balik ke rak perpustakaan setiap kali butuh rumus yang sama, Anda menempelkan catatan rumus itu di meja kerja. Jika catatannya belum ada di meja, barulah Anda mengambilnya dari rak lalu menyalinnya ke meja.',
     coreMechanics: [
       'Cache-Aside: Aplikasi cek Redis dulu; jika miss, ambil dari DB lalu simpan ke Redis dengan TTL.',
       'Write-Through: Setiap tulisan langsung memperbarui Cache dan DB bersamaan (data selalu segar, tulis sedikit lebih lambat).',
@@ -376,7 +376,7 @@ export const LESSONS_ID_PART1: Record<string, LessonTranslation> = {
       'Origin Shield untuk melindungi server utama',
     ],
     explanation:
-      'Content Delivery Network (CDN) adalah jaringan terdistribusi server proxy (Edge PoPs) yang men-cache aset statis maupun respons API publik berdasarkan header HTTP `Cache-Control` dan `ETag` di lokasi geografis terdekat pengguna, sehingga memangkas jarak tempuh paket jaringan dan beban egress server origin.\n\nBayangkan gudang pabrik ada di Amerika, tapi pembelinya ada di Jakarta. Kalau setiap paket dikirim dari Amerika, pasti lama dan ongkirnya mahal. **CDN** menaruh cabang gudang kecil (Edge PoP) di Jakarta, Singapura, dan ratusan kota lain. Saat warga Jakarta minta gambar atau video, barangnya langsung dikirim dari gudang Jakarta dalam 12 ms!',
+      'Content Delivery Network (CDN) adalah jaringan server yang tersebar di berbagai lokasi geografis untuk menyimpan salinan aset statis (seperti gambar, video, dan file web) sedekat mungkin dengan pengguna. Tujuannya agar pengguna tidak perlu mengambil data dari server pusat yang jauh, sehingga halaman terbuka jauh lebih cepat.\n\nBayangkan pabriknya ada di Amerika, tetapi pembelinya di Jakarta. Jika setiap paket dikirim dari Amerika, pengirimannya pasti lama. CDN menaruh cabang gudang kecil di Jakarta dan Singapura sehingga warga Jakarta bisa langsung menerima barang dalam hitungan milidetik.',
     coreMechanics: [
       'Pull CDN: Edge mengambil file dari Origin saat pertama kali diminta, lalu menyimpannya sesuai header `Cache-Control`.',
       'Cache Busting: Menambahkan hash di nama file (`app.8f3a1c.js`) agar file aman di-cache selama 1 tahun penuh.',

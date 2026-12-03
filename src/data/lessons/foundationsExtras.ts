@@ -67,7 +67,7 @@ export const latencyThroughputLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Latency measures the round-trip duration (in ms/µs) for a single request from client dispatch to response receipt, whereas Throughput (RPS/QPS) measures the total number of requests a system completes per unit time. As concurrency approaches saturation, queuing theory (Little’s Law: L = λW) dictates that wait time grows non-linearly, spiking P95/P99 tail latency.\n\nThink of a coffee shop: Latency is how long it takes to make ONE cup of coffee from order to handoff (say, 2 minutes). Throughput is how many cups the shop can serve per hour (say, 120 cups). If 50 people walk in at once and there is only 1 barista, the coffee still takes 2 minutes to make, but your wait time (latency) jumps to 30 minutes!',
+      'Latency is the time it takes to complete a single request from start to finish (usually measured in milliseconds), while Throughput is the total number of requests a system can handle per second. When too many requests arrive at once, queues build up and wait times shoot up rapidly.\n\nThink of a coffee shop: Latency is how long it takes to make one cup of coffee from order to handoff (say, 2 minutes). Throughput is how many cups the shop serves per hour (say, 120 cups). If 50 people walk in at once with only 1 barista, making a cup still takes 2 minutes, but your wait time jumps to 30 minutes.',
     coreMechanics: [
       'Latency: The round-trip time for a single request to travel, be processed, and return.',
       'Throughput (RPS / QPS): Total number of requests a system successfully finishes per second.',
@@ -183,7 +183,7 @@ export const statelessServicesLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'A Stateless Service stores zero client-session or application state in local process memory or local disk between requests. All persistent or session state is externalized to shared backing stores (Redis, PostgreSQL, S3), allowing load balancers to route any request to any healthy instance and enabling zero-downtime auto-scaling.\n\nThink of a stateless service like a fast-food cashier who writes every order onto a shared kitchen screen rather than keeping it in their head. If that cashier goes on break and a new cashier steps in, the customer still gets their exact burger without repeating the order.',
+      'A Stateless Service is a server that does not keep user session data or temporary files in its own local memory between requests. All shared state is stored externally in a central store (like Redis or a database), so any server in the fleet can handle any incoming request.\n\nThink of a fast-food cashier who writes every order onto a shared kitchen screen rather than keeping it in their head. If that cashier goes on break and another steps in, the customer still gets the right meal because the order lives outside the cashier.',
     coreMechanics: [
       'Externalized Sessions: Keep login sessions in Redis or signed JWT cookies instead of server memory.',
       'Externalized Files: Upload avatars/PDFs directly to Object Storage (S3/R2) instead of local `/uploads` folders.',
@@ -293,7 +293,7 @@ export const transactionsIsolationLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Database Transactions group multiple read/write operations into an atomic unit governed by ACID guarantees (Atomicity, Consistency, Isolation, Durability). Isolation levels (Read Committed, Repeatable Read, Serializable) use MVCC snapshots or row-level locks (`SELECT FOR UPDATE`) to prevent concurrency anomalies such as Dirty Reads, Lost Updates, and Phantom Reads.\n\nThink of a database Transaction like a bank transfer: taking $100 from Account A and adding $100 to Account B must happen together (Atomicity) — never half-done if power goes out. Isolation ensures two people using the ATM at the same time cannot withdraw the same $100 twice.',
+      'Database Transactions group multiple read and write steps into one all-or-nothing unit of work (either all steps succeed or all are rolled back), while Isolation prevents concurrent users from interfering with each other when modifying the same data at the same time.\n\nThink of a bank transfer: taking $100 from Account A and adding $100 to Account B must happen together — never half-done if power goes out. Isolation ensures two people buying the last concert ticket at the exact same second cannot both succeed.',
     coreMechanics: [
       'Atomicity: Either every SQL statement in the transaction succeeds, or all of them roll back.',
       'Read Committed (Postgres default): You never see uncommitted dirty writes from other users.',

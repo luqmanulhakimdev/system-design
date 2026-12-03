@@ -10,7 +10,7 @@ export const LESSONS_ID_PART4: Record<string, LessonTranslation> = {
       'Perbedaan mendasar Monitoring vs Observability',
     ],
     explanation:
-      'Monitoring adalah praktik mengumpulkan dan memeriksa metrik serta health check yang telah ditentukan sebelumnya untuk memastikan sistem berjalan di dalam ambang batas normal (known unknowns), seperti saturasi CPU, kapasitas disk, atau rasio error HTTP 5xx.\n\nBayangkan Monitoring seperti panel indikator di dashboard mobil: jarum kecepatan, indikator bensin, dan lampu "Check Engine" memberi tahu Anda *bahwa* ada hal yang sudah Anda antisipasi sedang bermasalah (bensin habis atau mesin panas) — meski belum tentu menjelaskan kabel kecil mana yang putus.',
+      'Monitoring adalah praktik memantau metrik dan kondisi kesehatan sistem secara berkala (seperti penggunaan CPU, kapasitas disk, atau jumlah error) untuk memastikan semuanya berjalan dalam batas normal.\n\nBayangkan Monitoring seperti panel indikator di dashboard mobil: jarum kecepatan, indikator bensin, dan lampu peringatan memberi tahu bahwa ada hal yang sudah Anda antisipasi sedang bermasalah (misalnya bensin hampir habis atau mesin panas), meski belum tentu menjelaskan kabel mana yang putus.',
     coreMechanics: [
       'Black-Box Monitoring: Mengecek sistem dari luar (ping uptime HTTP, bot checkout sintetis) tanpa melihat kondisi internal.',
       'White-Box Monitoring: Membaca telemetri internal aplikasi (pemakaian pool DB, kedalaman antrean, GC pause).',
@@ -53,7 +53,7 @@ export const LESSONS_ID_PART4: Record<string, LessonTranslation> = {
       'Menggabungkan Logs, Metrics, Traces, dan Correlation ID',
     ],
     explanation:
-      'Observability adalah properti sistem yang memungkinkan engineer memahami kondisi internal dan men-debug kegagalan baru yang tidak terduga ("unknown unknowns") hanya dari output eksternal (Metrics, Structured Logs, Distributed Traces) tanpa perlu deploy kode debug baru.\n\nBayangkan Observability seperti pemeriksaan MRI & laboratorium lengkap di rumah sakit: jika Monitoring hanyalah termometer yang bilang "Anda demam", Observability memungkinkan dokter melihat aliran darah, mencari titik sumbatan persisnya, dan menemukan *mengapa* itu terjadi.',
+      'Observability adalah kemampuan untuk memahami kondisi internal sistem dan melacak penyebab gangguan baru yang tidak terduga hanya dari data keluaran sistem (Metrics, Logs, dan Traces) tanpa perlu mengubah kode terlebih dahulu.\n\nBayangkan Observability seperti pemeriksaan MRI dan laboratorium di rumah sakit: jika Monitoring hanyalah termometer yang bilang Anda demam, Observability memungkinkan dokter melihat aliran darah, mencari titik sumbatan persisnya, dan menemukan mengapa itu terjadi.',
     coreMechanics: [
       'High-Cardinality Context: Sematkan `user_id`, `tenant_id`, `shard_id`, `release_sha`, dan `trace_id` ke event.',
       'Wide Canonical Events: Kirim satu event terstruktur yang kaya konteks per request di tiap service.',
@@ -96,7 +96,7 @@ export const LESSONS_ID_PART4: Record<string, LessonTranslation> = {
       'Agregasi terpusat (ELK / Grafana Loki) & penyaringan PII',
     ],
     explanation:
-      'Logging merekam catatan peristiwa diskrit yang bertanda waktu di dalam aplikasi. Sistem modern menggunakan structured JSON logging ke `stdout` yang dikirim asinkron oleh log agent (FluentBit/Vector) ke mesin pencari terpusat (Grafana Loki, Elasticsearch).\n\nBayangkan Logging seperti kotak hitam (black box) di pesawat: saat penerbangan lancar Anda jarang membukanya, tapi begitu terjadi insiden, Anda membuka rekaman bertanda waktu tersebut untuk melihat setiap tombol yang ditekan sebelum error muncul.',
+      'Logging adalah proses mencatat setiap kejadian penting di dalam aplikasi secara terstruktur (biasanya berformat JSON dengan cap waktu) lalu mengirimkannya ke tempat penyimpanan log terpusat agar mudah dicari saat terjadi masalah.\n\nBayangkan Logging seperti kotak hitam (black box) di pesawat: saat penerbangan lancar Anda jarang membukanya, tetapi begitu terjadi gangguan, Anda membuka rekaman bertanda waktu tersebut untuk melihat urutan kejadian sebelum error muncul.',
     coreMechanics: [
       'Structured JSON: `{ "level": "error", "trace_id": "abc", "order_id": 42 }` mudah difilter mesin.',
       'Log Levels: `ERROR` untuk gagal yang butuh tindakan, `WARN` untuk anomali ringan, `INFO` untuk alur utama.',
@@ -140,7 +140,7 @@ export const LESSONS_ID_PART4: Record<string, LessonTranslation> = {
       'Model Pull (Prometheus) vs Push (StatsD/OTLP)',
     ],
     explanation:
-      'Metrics adalah pengukuran numerik yang dicatat berkala (time-series) menggunakan Counter (angka naik terus), Gauge (angka naik-turun saat ini), dan Histogram (pengelompokan distribusi latensi untuk menghitung P50/P95/P99).\n\nBayangkan Metrics seperti jam tangan pintar olahraga (smartwatch): ia tidak menulis cerita harian untuk setiap detak jantung (itu Logging), melainkan mencatat angka ringkas — langkah per menit, detak jantung sekarang, dan rata-rata kecepatan — agar tren 30 hari terlihat sekejap.',
+      'Metrics adalah data angka yang dicatat secara berkala dari waktu ke waktu untuk mengukur performa dan kesehatan sistem — misalnya jumlah permintaan per detik, rata-rata waktu respons, atau persentase memori yang terpakai.\n\nBayangkan Metrics seperti jam tangan pintar olahraga: ia tidak menulis cerita panjang untuk setiap detak jantung, melainkan mencatat angka ringkas (langkah per menit, detak jantung sekarang, dan rata-rata kecepatan) agar trennya langsung terlihat.',
     coreMechanics: [
       'Counter: Selalu bertambah (mis. `http_requests_total`) — pakai `rate()` untuk melihat RPS.',
       'Gauge: Bisa naik dan turun (mis. `active_db_connections`, `queue_depth`).',
@@ -184,7 +184,7 @@ export const LESSONS_ID_PART4: Record<string, LessonTranslation> = {
       'Head-based vs Tail-based sampling',
     ],
     explanation:
-      'Distributed Tracing melacak perjalanan ujung-ke-ujung satu request saat melompat melewati banyak microservices, database, dan antrean. Setiap unit kerja dicatat sebagai Span yang disatukan oleh `trace_id` bersama melalui header W3C `traceparent`.\n\nBayangkan Distributed Tracing seperti riwayat pelacakan paket belanja online: alih-alih cuma tahu "paket telat", Anda bisa melihat *setiap persinggahan* — Dikemas di Gudang (1 jam), Bea Cukai (18 jam!), Kurir Lokal (2 jam) — sehingga langsung ketahuan Bea Cukai yang bikin macet.',
+      'Distributed Tracing adalah teknik melacak perjalanan satu permintaan dari awal hingga akhir saat melewati banyak layanan, database, dan antrean. Setiap langkah diberi satu ID pelacakan yang sama sehingga titik lambat atau error langsung terlihat.\n\nBayangkan Distributed Tracing seperti riwayat pelacakan paket belanja online: alih-alih cuma tahu paket terlambat, Anda bisa melihat setiap persinggahan — Dikemas di Gudang (1 jam), Transit (18 jam), Kurir Lokal (2 jam) — sehingga langsung ketahuan bagian mana yang macet.',
     coreMechanics: [
       'Root Span & Child Spans: Gateway memulai `trace_id`; tiap panggilan RPC/DB di belakangnya membuat child span.',
       'Context Propagation: Teruskan header `traceparent` di HTTP, gRPC, dan header pesan Kafka.',
@@ -228,7 +228,7 @@ export const LESSONS_ID_PART4: Record<string, LessonTranslation> = {
       'Runbook, tingkat keparahan, dan kebijakan eskalasi',
     ],
     explanation:
-      'Alerting mengevaluasi aturan telemetri secara terus-menerus dan mengirim notifikasi ke Slack atau PagerDuty saat sistem melanggar atau membakar habis Service Level Objective (SLO) terlalu cepat. Alerting yang baik berfokus pada dampak nyata ke pengguna, bukan lonjakan CPU sesaat.\n\nBayangkan Alerting seperti alarm asap di rumah: jika alarm berbunyi setiap kali Anda menggoreng telur (alert CPU berisik), lama-lama Anda akan mencabut baterainya (Alert Fatigue) dan malah melewatkan kebakaran sungguhan! Alarm yang baik hanya berbunyi nyaring saat pengguna benar-benar dirugikan.',
+      'Alerting adalah mekanisme memberi peringatan otomatis kepada tim teknis (misalnya lewat Slack atau PagerDuty) ketika metrik sistem melewati batas bahaya dan mulai berdampak ke pengguna.\n\nBayangkan Alerting seperti alarm asap di rumah: jika alarm berbunyi setiap kali Anda menggoreng telur, lama-lama Anda akan mengabaikannya. Alarm yang baik hanya berbunyi nyaring saat ada gangguan nyata yang benar-benar merugikan pengguna.',
     coreMechanics: [
       'Symptom-Based Alerting: Bangunkan on-call saat error checkout atau P99 menembus SLO — bukan karena CPU 1 pod naik sebentar.',
       'Burn-Rate Alerts: Mendeteksi gangguan cepat (mis. 2% budget error bulanan habis dalam 1 jam).',
@@ -272,7 +272,7 @@ export const LESSONS_ID_PART4: Record<string, LessonTranslation> = {
       'Perbedaan Correlation ID dan Trace ID',
     ],
     explanation:
-      'Correlation ID (`X-Correlation-Id` atau `X-Request-Id`) adalah pengenal unik yang dibuat di pintu masuk sistem dan diteruskan ke setiap panggilan HTTP/gRPC, payload message queue, dan log JSON yang berasal dari alur pengguna yang sama.\n\nBayangkan Correlation ID seperti nomor gelang pasien di rumah sakit: sejak Anda masuk IGD, lalu ke ruang rontgen, laboratorium darah, hingga apotek, semua bagian menuliskan nomor gelang yang sama di catatan Anda — sehingga seluruh riwayat Anda bisa dicari dengan satu nomor saja.',
+      'Correlation ID adalah kode unik yang dibuat saat permintaan pengguna pertama kali masuk ke sistem, lalu terus dibawa ke setiap layanan, antrean, dan catatan log yang memproses permintaan tersebut.\n\nBayangkan Correlation ID seperti nomor gelang pasien di rumah sakit: sejak masuk IGD, ruang rontgen, laboratorium, hingga apotek, semua bagian menuliskan nomor gelang yang sama sehingga seluruh riwayat Anda bisa dicari dengan satu nomor saja.',
     coreMechanics: [
       'Edge Generation: Gateway membuat UUIDv4/ULID baru jika header belum ada.',
       'Async Propagation: Sisipkan Correlation ID ke dalam header pesan Kafka/SQS agar background worker tetap menyambung.',
@@ -316,7 +316,7 @@ export const LESSONS_ID_PART4: Record<string, LessonTranslation> = {
       'Menangani request duplikat yang masuk bersamaan',
     ],
     explanation:
-      'Idempotency Key adalah token unik yang dibuat oleh client (umumnya UUIDv4) dan dikirim melalui header (`Idempotency-Key`) pada request pengubah data (`POST`/`PATCH`). Server mencatat kunci tersebut secara atomik beserta respons pertamanya, sehingga retry berikutnya dengan kunci yang sama langsung mengembalikan hasil pertama tanpa mengulang eksekusi.\n\nBayangkan Idempotency Key seperti tombol lift: menekan tombol "Lantai 5" sekali akan menyalakan lampu; menekannya 10 kali lagi karena tidak sabar TIDAK akan mendatangkan 10 lift — tetap hanya mengantar Anda ke Lantai 5 satu kali.',
+      'Idempotency Key adalah kunci unik yang dikirim oleh aplikasi pengirim agar server tahu apakah sebuah permintaan (seperti pembayaran) sudah pernah diproses sebelumnya. Jika permintaan yang sama terkirim dua kali karena jaringan putus-nyambung, server cukup mengembalikan hasil pertama tanpa memproses ulang.\n\nBayangkan tombol lift: menekan tombol Lantai 5 sekali akan menyalakan lampu; menekannya 10 kali lagi karena tidak sabar tidak akan mendatangkan 10 lift — tetap hanya mengantar Anda ke Lantai 5 satu kali.',
     coreMechanics: [
       'Client-Generated Key: Client membuat 1 UUID per niat transaksi (mis. 1 kali klik bayar) dan memakainya ulang saat retry.',
       'Atomic Lock + Cache: Simpan hasil sukses selama 24 jam agar retry mengembalikan respons yang identik.',
@@ -360,7 +360,7 @@ export const LESSONS_ID_PART4: Record<string, LessonTranslation> = {
       'Distributed Lock (Redis SET NX EX) & Fencing Token',
     ],
     explanation:
-      'Locking menserialisasi akses bersamaan ke resource bersama guna mencegah race condition. Pessimistic locking mengunci baris sejak awal (`SELECT FOR UPDATE`); Optimistic locking mengecek konflik saat commit memakai kolom `version`; Distributed locking mengoordinasikan kunci lintas mesin lewat Redis (`SET NX PX`) atau lease etcd.\n\nBayangkan Locking seperti kunci toilet di kedai kopi: **Pessimistic** berarti membawa kunci fisik agar orang lain menunggu di luar sampai Anda selesai. **Optimistic** berarti tidak bawa kunci — Anda masuk, lalu saat mau keluar mengecek apakah ada yang mengubah ruangan; jika ada, Anda mengulang prosesnya.',
+      'Locking (Penguncian) adalah mekanisme mengatur antrean akses terhadap data yang sama agar tidak terjadi tabrakan atau kesalahan perhitungan saat dua proses mengubahnya secara bersamaan.\n\nBayangkan Locking seperti kunci pintu ruangan: Pessimistic Locking berarti mengunci pintu sejak masuk sehingga orang lain harus menunggu di luar sampai Anda selesai. Optimistic Locking berarti masuk tanpa mengunci, lalu saat mau menyimpan hasil Anda mengecek apakah ada orang lain yang sudah mengubah isi ruangan terlebih dahulu.',
     coreMechanics: [
       'Optimistic (`WHERE id = 1 AND version = 5`): Tanpa tunggu lock; retry jika terjadi bentrokan.',
       'Pessimistic (`SELECT ... FOR UPDATE`): Mengunci baris DB sampai `COMMIT`; ideal untuk rebutan stok panas.',
@@ -404,7 +404,7 @@ export const LESSONS_ID_PART4: Record<string, LessonTranslation> = {
       'Orkestrasi (Kubernetes): Pod, scaling, self-healing',
     ],
     explanation:
-      'Container (Docker/OCI) mengemas kode aplikasi beserta seluruh dependensinya ke lingkungan terisolasi memakai Linux namespaces dan cgroups dengan berbagi kernel OS host. Orkestrator seperti Kubernetes mengotomatiskan penjadwalan, scaling, dan pemulihan otomatis (self-healing) di cluster server.\n\nBayangkan Container seperti peti kemas standar di pelabuhan: dulu sebelum ada peti kemas, memindahkan barang curah antar kapal itu lambat dan sering rusak ("jalan di laptop saya, error di server!"). Dengan peti kemas standar, derek (Kubernetes) bisa mengangkat dan menumpuk aplikasi apa saja ke server mana saja secara identik.',
+      'Container (seperti Docker) adalah cara membungkus kode aplikasi beserta seluruh library dan pengaturannya ke dalam satu paket yang terisolasi agar berjalan sama persis di laptop developer maupun di server produksi. Kubernetes kemudian mengatur penempatan dan pemulihan paket-paket container ini secara otomatis.\n\nBayangkan Container seperti peti kemas standar di pelabuhan: dulu sebelum ada peti kemas, memindahkan barang antar kapal sering rusak dan repot. Dengan peti kemas standar, derek (Kubernetes) bisa mengangkat dan menaruh aplikasi apa saja ke server mana saja secara seragam.',
     coreMechanics: [
       'Namespaces & cgroups: Mengisolasi proses tiap container dan membatasi RAM/CPU.',
       'Multi-Stage Builds: Compile kode di tahap build, lalu salin hanya hasil akhirnya ke image runtime yang kecil.',
@@ -448,7 +448,7 @@ export const LESSONS_ID_PART4: Record<string, LessonTranslation> = {
       'Offboarding terpusat & penegakan MFA',
     ],
     explanation:
-      'Single Sign-On (SSO) adalah arsitektur autentikasi terfederasi di mana banyak aplikasi (Service Provider) menyerahkan proses login ke satu Identity Provider (IdP) pusat melalui OpenID Connect (OIDC/JWT) atau SAML 2.0. Pengguna cukup login sekali di IdP untuk mengakses seluruh aplikasi terhubung.\n\nBayangkan SSO seperti gelang tiket terusan di taman hiburan: daripada membeli tiket terpisah di setiap wahana (mengetik password baru di 20 aplikasi), Anda cukup verifikasi sekali di gerbang utama (Google/Okta), mendapat gelang resmi, dan langsung bisa naik semua wahana!',
+      'Single Sign-On (SSO) adalah sistem login terpusat di mana pengguna cukup masuk satu kali melalui satu penyedia identitas (seperti Google atau Okta) untuk bisa langsung mengakses banyak aplikasi yang berbeda tanpa perlu mengetik ulang password.\n\nBayangkan SSO seperti gelang tiket terusan di taman hiburan: daripada membeli tiket di setiap wahana (mengetik password di 20 aplikasi), Anda cukup verifikasi sekali di gerbang utama, mendapat gelang resmi, dan langsung bisa naik semua wahana.',
     coreMechanics: [
       'OIDC: Lapisan JSON/JWT modern di atas OAuth 2.0 — ideal untuk web & mobile.',
       'SAML 2.0: Standar berbasis XML yang populer di tim IT perusahaan B2B (Okta, Azure AD).',
@@ -492,7 +492,7 @@ export const LESSONS_ID_PART4: Record<string, LessonTranslation> = {
       'Mengamankan endpoint callback (allowlist & state)',
     ],
     explanation:
-      'Dalam sistem terdistribusi, Callback adalah endpoint balik per-request (`callbackUrl` atau OAuth `redirect_uri`) yang disertakan pemanggil agar layanan eksternal dapat mengirimkan hasil penyelesaian pekerjaan atau otorisasi secara asinkron.\n\nBayangkan Callback seperti meninggalkan nomor HP di tempat laundry sibuk: daripada berdiri menunggu 2 jam di kasir, Anda memberikan nomor HP Anda khusus untuk *jas tersebut* lalu pulang; begitu jas selesai dicuci, petugas menelepon nomor itu.',
+      'Callback adalah alamat URL balik yang disertakan pengirim saat meminta suatu pekerjaan atau login ke layanan lain, agar layanan tersebut dapat mengirimkan hasilnya kembali setelah proses selesai.\n\nBayangkan Callback seperti meninggalkan nomor HP di tempat laundry: daripada berdiri menunggu 2 jam di kasir, Anda memberikan nomor HP Anda khusus untuk cucian tersebut lalu pulang; begitu cucian selesai, petugas menghubungi nomor itu.',
     coreMechanics: [
       'Async Job Callbacks: Client mengirim `callback_url` di `POST /jobs`; worker mengirim hasilnya saat selesai.',
       'OAuth Redirect Callbacks: Browser kembali ke `/auth/callback?code=...&state=...` setelah user menyetujui login.',
@@ -536,7 +536,7 @@ export const LESSONS_ID_PART4: Record<string, LessonTranslation> = {
       'ACK 200 cepat + antrean asinkron + retry',
     ],
     explanation:
-      'Webhook adalah endpoint HTTP yang didaftarkan pengguna untuk menerima dorongan `POST` real-time setiap kali event tertentu terjadi di platform eksternal (mis. `payment.succeeded`, `git.push`). Penerima webhook yang baik memverifikasi tanda tangan HMAC-SHA256, menaruh payload ke antrean lokal, dan segera membalas `200 OK`.\n\nBayangkan Webhook seperti berlangganan majalah: Anda cukup mendaftarkan alamat rumah sekali saja ke penerbit, lalu setiap kali edisi baru terbit, kurir otomatis mengantarnya ke kotak surat Anda — tanpa Anda harus berjalan ke toko setiap pagi bertanya "Sudah terbit belum?".',
+      'Webhook adalah mekanisme di mana suatu platform otomatis mengirimkan notifikasi HTTP ke server Anda setiap kali ada kejadian tertentu (misalnya pembayaran berhasil), sehingga server Anda tidak perlu bertanya terus-menerus.\n\nBayangkan Webhook seperti berlangganan majalah: Anda cukup mendaftarkan alamat rumah sekali ke penerbit, lalu setiap kali edisi baru terbit, kurir otomatis mengantarnya ke kotak surat Anda tanpa Anda harus datang ke toko setiap pagi.',
     coreMechanics: [
       'HMAC Verification: Hitung `HMAC_SHA256(secret, rawBody)` dan bandingkan secara timing-safe.',
       'Fast 200 ACK: Penyedia akan timeout dalam 3–5 detik; proses berat wajib masuk queue lokal.',

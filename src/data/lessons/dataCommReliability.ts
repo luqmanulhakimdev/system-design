@@ -69,7 +69,7 @@ export const urlShortenerLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'A URL Shortener maps arbitrary long URLs to compact 7-character aliases and handles massive read-heavy redirect traffic with single-digit millisecond latency.',
+      'A URL Shortener maps long web links to compact short codes (such as 7 characters) and redirects visitors to the original URL when clicked. Because people click links far more often than they create them, it relies on fast in-memory caching (Redis) to redirect in just a few milliseconds.\n\nThink of a 7-letter short code like a brief locker number representing a long warehouse address: when millions of people click the link, the system matches it directly in fast memory without hitting the main database.',
     coreMechanics: [
       'Base62 Encoding: Converts a unique auto-incrementing or Snowflake ID into `[0-9a-zA-Z]`.',
       'Read-Heavy Caching: 80/20 rule applies strongly — caching top links in Redis absorbs >95% of DB reads.',
@@ -158,7 +158,7 @@ export const apiGatewayAuthLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'An API Gateway acts as the single front door for all client requests, handling cross-cutting concerns like JWT authentication, rate limiting, request transformation, and telemetry.',
+      'An API Gateway is the single front door for all incoming client requests, sitting in front of backend services. It handles shared tasks like verifying login tokens (Authentication), limiting request rates, and routing each request to the right internal service.\n\nThink of passport control at an airport: an officer checks your digital passport once at the front gate and stamps your pass so every counter inside the airport trusts your identity without rechecking.',
     coreMechanics: [
       'Asymmetric JWTs (RS256/EdDSA): Auth service signs with private key; Gateway verifies with cached public JWKS.',
       'Refresh Token Rotation: Long-lived opaque refresh tokens stored in DB allow instant session revocation.',
@@ -245,7 +245,7 @@ export const blueGreenCanaryLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Blue-Green and Canary deployments eliminate deployment downtime and limit the blast radius of bad releases by running old and new versions simultaneously.',
+      'Blue-Green and Canary deployments are two ways to release new software versions to production with zero downtime. Blue-Green switches all traffic at once to an identical new environment, while Canary sends a small slice of users (like 5%) to the new version first before rolling out to 100%.\n\nThink of changing a tire without stopping the car: with Blue-Green, you prepare an identical second car and move passengers over at once. With Canary, you test the new version on 5% of passengers first — if everything looks safe, roll out to 100%; if errors appear, roll back immediately.',
     coreMechanics: [
       'Blue-Green: Two identical environments; switch router from Blue to Green all at once.',
       'Canary: Shift 1% -> 5% -> 25% -> 100% while watching automated SLO metrics.',

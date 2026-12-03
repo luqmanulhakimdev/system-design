@@ -10,7 +10,7 @@ export const LESSONS_ID_PART6: Record<string, LessonTranslation> = {
       'Retry Budget untuk mencegah amplifikasi kegagalan berantai',
     ],
     explanation:
-      'Retry Mechanism mengulang operasi yang gagal sementara secara otomatis menggunakan batas percobaan, Exponential Backoff (`base * 2^percobaan`), Jitter acak, serta Retry Budget (membatasi total retry maksimal misalnya 10% dari trafik normal). Hanya error sementara (`429`, `502`, `503`, `504`, timeout) pada operasi idempoten yang boleh diulang.\n\nBayangkan Retry Mechanism seperti mengetuk pintu rumah teman: jika tidak langsung dibuka, Anda tidak menggedor pintu 50 kali dalam 2 detik. Anda menunggu 10 detik, lalu 20 detik, lalu 40 detik — dan jika seluruh tetangga ikut mengetuk bersamaan, Anda berhenti agar pintu tidak roboh.',
+      'Retry Mechanism adalah teknik mengulang kembali permintaan yang gagal karena gangguan sementara (seperti jaringan putus sesaat atau server sibuk) secara otomatis, dengan jeda waktu yang makin panjang dan sedikit acak agar server tidak makin kewalahan.\n\nBayangkan Retry Mechanism seperti mengetuk pintu rumah teman: jika tidak langsung dibuka, Anda tidak menggedor pintu 50 kali dalam 2 detik. Anda menunggu 10 detik, lalu 20 detik, lalu 40 detik — dan jika terlalu banyak orang mengetuk bersamaan, Anda berhenti sejenak agar tidak menumpuk.',
     coreMechanics: [
       'Klasifikasi Error: Retry `5xx` / `429` / timeout; JANGAN PERNAH retry `400`, `401`, `403`, atau `404`.',
       'Patuhi `Retry-After`: Jika API membalas `429` dengan `Retry-After: 5`, tunggu minimal 5 detik.',
@@ -54,7 +54,7 @@ export const LESSONS_ID_PART6: Record<string, LessonTranslation> = {
       'Kredensial dinamis berumur pendek & rotasi tanpa downtime',
     ],
     explanation:
-      'Secret Management memusatkan penyimpanan terenkripsi, kontrol akses, audit log, dan rotasi otomatis kredensial sensitif (password DB, API key, private key TLS) memakai HashiCorp Vault atau AWS Secrets Manager. Aplikasi membuktikan identitasnya via IAM/OIDC alih-alih file `.env` statis.\n\nBayangkan Secret Management seperti kartu kunci digital hotel: alih-alih memberi setiap tamu kunci master besi permanen yang tetap berbahaya jika hilang, resepsionis (Vault) memberi kartu akses sementara yang otomatis mati saat jam checkout dan mencatat setiap pintu yang dibuka.',
+      'Secret Management adalah sistem terpusat untuk menyimpan, mengenkripsi, membatasi akses, dan mengganti secara berkala data rahasia aplikasi seperti password database dan API key — sehingga rahasia tersebut tidak perlu ditulis langsung di dalam kode atau file teks biasa.\n\nBayangkan Secret Management seperti kartu kunci digital hotel: daripada memberi kunci master besi permanen yang berbahaya jika hilang, resepsionis memberi kartu akses sementara yang otomatis mati saat jam checkout dan mencatat setiap pintu yang dibuka.',
     coreMechanics: [
       'Auth Identitas Platform: Pod membuktikan dirinya lewat AWS IAM Role atau Kubernetes ServiceAccount JWT.',
       'Dynamic Secrets: Vault membuat user Postgres baru berumur 1 jam (`v-app-9a2f`) dan menghapusnya otomatis.',
@@ -99,7 +99,7 @@ export const LESSONS_ID_PART6: Record<string, LessonTranslation> = {
       'KYC (Know Your Customer) & pencegahan penipuan',
     ],
     explanation:
-      'Platform Pembayaran mengatur perpindahan uang elektronik melalui empat aktor utama — Merchant, Payment Gateway, PSP, dan Acquirer — yang diatur oleh kepatuhan KYC, validasi nominal (Open vs Close Amount), protokol konfirmasi (Positive vs Negative Confirmation), pencairan dana (Settlement) dikurangi biaya MDR, serta pembalikan transaksi (Refund & Chargeback).\n\nBayangkan Payment Platform seperti penyelenggaraan konser musik: **Merchant** adalah band yang menjual tiket; **Payment Gateway** adalah mesin pemindai kartu yang aman; **PSP** adalah promotor lengkap yang mengurus cek penipuan, struk, dan pembayaran; **Acquirer** adalah bank penampung uang; **MDR** adalah potongan biaya promotor; **Settlement** adalah transfer hasil bersih ke band setelah konser; **Refund** adalah band mengembalikan uang tiket secara sukarela; dan **Chargeback** adalah bank kartu kredit menarik paksa uang kembali karena penonton melapor penipuan!',
+      'Platform Pembayaran adalah sistem yang mengatur perpindahan uang elektronik antara pembeli, penjual (Merchant), penyedia layanan pembayaran (Payment Gateway & PSP), dan bank penampung (Acquirer), mulai dari verifikasi identitas, konfirmasi transaksi, potongan biaya, pencairan dana, hingga pengembalian dana.\n\nBayangkan penyelenggaraan konser musik: Merchant adalah band yang menjual tiket; Payment Gateway adalah mesin pemindai kartu; PSP adalah promotor yang mengurus pembayaran dan keamanan; Acquirer adalah bank penampung uang; dan Settlement adalah transfer hasil bersih penjualan ke band setelah konser selesai.',
     coreMechanics: [
       'Merchant / Payment Gateway / PSP / Acquirer: Merchant = penjual; Gateway = jalur enkripsi/tokenisasi kartu; PSP (Stripe/Midtrans/Xendit) = platform orkestrasi lengkap; Acquirer = bank berlisensi yang terhubung ke jaringan kartu/BI-FAST.',
       'Open Amount vs Close Amount: Close Amount mengunci nominal tagihan persis (mis. checkout belanja Rp150.000); Open Amount membebaskan pembayar mengetik nominal sendiri (mis. top-up e-wallet atau donasi).',

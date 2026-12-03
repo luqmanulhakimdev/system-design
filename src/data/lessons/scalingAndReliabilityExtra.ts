@@ -67,7 +67,7 @@ export const scalabilityLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Scalability is a system’s ability to handle increased load without degrading latency or availability. Vertical scaling adds more CPU/RAM to one machine; horizontal scaling adds more machines to a pool.',
+      'Scalability is a system’s ability to handle growing numbers of users or requests without slowing down or crashing. Vertical Scaling upgrades a single machine with more CPU and RAM, while Horizontal Scaling adds more machines working together behind a load balancer.\n\nThink of a catering business getting busier: Vertical Scaling is buying one giant stove — easy at first, but there is a physical size limit. Horizontal Scaling is adding 10 standard stoves and 10 cooks — you can keep adding capacity as orders grow, and if one stove breaks, the others keep cooking.',
     coreMechanics: [
       'Stateless Compute: Store sessions in Redis and uploads in Object Storage (S3) so any server can handle any request.',
       'Predictive & Reactive Auto-Scaling: Scale out when CPU, p99 latency, or queue depth crosses a threshold.',
@@ -154,7 +154,7 @@ export const cdnLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'A Content Delivery Network (CDN) is a geographically distributed network of proxy servers (Edge PoPs) that cache static and semi-dynamic content close to end users.',
+      'A Content Delivery Network (CDN) is a global network of edge servers that store copies of static files (such as images, videos, and web assets) close to where users live. This keeps users from having to download files from a distant central server, making pages load much faster.\n\nThink of a factory located in the US with customers in Tokyo: shipping every package from the US takes too long. A CDN places small local warehouses (Edge PoPs) in Tokyo and hundreds of other cities so local shoppers receive their files in milliseconds.',
     coreMechanics: [
       'Pull CDN: Edge fetches from Origin on first miss and caches according to `Cache-Control: public, max-age=31536000, immutable`.',
       'Cache Busting: Append content hashes to filenames (`app.8f3a1c.js`) so assets can be cached for 1 year safely.',
@@ -241,7 +241,7 @@ export const faultToleranceLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Fault tolerance is the property that enables a system to continue operating properly in the event of the failure of one or more of its components (disks, servers, switches, or entire Availability Zones).',
+      'Fault Tolerance (Redundancy & Failover) is designing a system so it keeps running normally even if a server, disk, or entire data center suddenly fails. It works by keeping backup copies in separate locations ready to take over automatically.\n\nThink of a twin-engine airplane: if one engine fails mid-flight, the second engine keeps the plane flying safely. In backend systems, we run copies of our app and database across multiple separate zones so if one building loses power, traffic shifts to another in seconds.',
     coreMechanics: [
       'Active-Active: Multiple zones serve live traffic simultaneously; if one dies, remaining zones absorb load.',
       'Active-Passive: A hot standby stays synced via replication and takes over via heartbeat timeout.',

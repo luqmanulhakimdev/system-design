@@ -10,7 +10,7 @@ export const LESSONS_ID_PART2: Record<string, LessonTranslation> = {
       'Pemodelan NoSQL berbasis pola akses',
     ],
     explanation:
-      'Polyglot persistence memisahkan penggunaan database relasional SQL (RDBMS dengan skema ketat, B-Tree index, dan transaksi ACID) dengan NoSQL (Key-Value, Document, atau Wide-Column berbasis LSM-Tree untuk throughput tulis horizontal tinggi dan skema fleksibel).\n\nBayangkan **SQL** seperti lemari arsip kantor yang rapi: setiap map punya format kolom yang jelas, saling terhubung lewat nomor induk, dan tidak boleh ada data setengah jadi. **NoSQL** seperti kotak penyimpanan fleksibel yang sangat besar: Anda bisa melempar jutaan catatan ke dalamnya super cepat tanpa pusing format kolomnya sama atau tidak.',
+      'SQL vs NoSQL adalah pilihan antara dua jenis database utama. SQL (relasional) menyimpan data dalam tabel dengan kolom yang rapi dan hubungan antar-tabel yang ketat, cocok untuk data transaksi yang butuh akurasi tinggi. NoSQL (non-relasional) menyimpan data dalam bentuk dokumen, key-value, atau kolom lebar yang fleksibel agar mampu menulis data dalam jumlah sangat besar dengan cepat.\n\nBayangkan SQL seperti lemari arsip kantor yang rapi: setiap map punya format kolom yang jelas dan saling terhubung lewat nomor induk. NoSQL seperti kotak penyimpanan fleksibel yang sangat besar: Anda bisa memasukkan jutaan catatan dengan cepat tanpa harus menyamakan format setiap catatan.',
     coreMechanics: [
       'SQL (RDBMS): Tabel terstruktur, foreign key, B-Tree index, dan transaksi ACID.',
       'Key-Value / Document (Redis, MongoDB, DynamoDB): Pencarian key O(1) super cepat dan dokumen JSON fleksibel.',
@@ -55,7 +55,7 @@ export const LESSONS_ID_PART2: Record<string, LessonTranslation> = {
       'Menangani failover replika',
     ],
     explanation:
-      'Replikasi Primary-Replica memisahkan node Primary yang menerima seluruh operasi tulis (`INSERT`/`UPDATE`/`DELETE`) dan mengalirkan Write-Ahead Log (WAL) secara asinkron ke satu atau lebih Read Replicas yang melayani query `SELECT`. Untuk mengatasi replication lag, aplikasi menerapkan session pinning (Read-Your-Own-Writes).\n\nBayangkan seorang penulis buku (Primary DB) yang menerbitkan satu naskah asli, lalu mencetak 5 salinan fotokopi (Read Replicas) agar 500 pembaca bisa membaca bersamaan tanpa mengganggu si penulis. Namun karena fotokopi butuh waktu beberapa milidetik (Replication Lag), pembaca bisa sesekali melihat halaman versi beberapa detik lalu.',
+      'Read Replicas adalah teknik menyalin data dari satu database utama (Primary) ke satu atau beberapa database salinan (Replica). Database utama khusus menangani penulisan data (tambah, ubah, hapus), sedangkan database salinan melayani permintaan baca agar beban database utama tidak penuh.\n\nBayangkan seorang penulis buku (Primary DB) yang menerbitkan satu naskah asli, lalu mencetak 5 salinan fotokopi (Read Replicas) agar 500 orang bisa membaca bersamaan tanpa mengganggu penulis. Karena menyalin butuh waktu sepersekian detik, pembaca terkadang bisa melihat halaman versi beberapa saat yang lalu.',
     coreMechanics: [
       'WAL Streaming: Primary mengirim catatan perubahan log secara terus-menerus ke replika.',
       'Read-Your-Own-Writes: Sesaat setelah user mengedit profilnya, arahkan bacaannya ke Primary selama ~2 detik agar perubahannya langsung terlihat.',
@@ -98,7 +98,7 @@ export const LESSONS_ID_PART2: Record<string, LessonTranslation> = {
       'Dampak perlambatan tulis & ukuran index',
     ],
     explanation:
-      'Database Index adalah struktur data terpisah (umumnya B+Tree seimbang atau Hash/Inverted Index) yang memetakan nilai kolom ke lokasi disk page sehingga kompleksitas pencarian turun dari Full Table Scan O(N) menjadi O(log N), dengan konsekuensi write amplification pada setiap operasi tulis.\n\nBayangkan mencari kata "Arsitektur" di buku tebal 1.000 halaman. Tanpa daftar isi (Index), Anda harus membalik halaman 1 sampai 1.000 satu per satu (Full Table Scan). Dengan **Database Index** (daftar isi terurut di belakang buku), Anda langsung tahu kata itu ada di halaman 482 dalam hitungan milidetik!',
+      'Indexing database adalah teknik membuat struktur data tambahan (seperti B-tree) pada satu atau beberapa kolom tabel agar pencarian data jauh lebih cepat tanpa memindai seluruh baris tabel satu per satu.\n\nBayangkan seperti daftar isi atau indeks di bagian belakang buku yang langsung menunjuk ke nomor halaman tertentu, sehingga Anda tidak perlu membuka halaman 1 sampai 1.000 satu per satu.',
     coreMechanics: [
       'B+Tree Index: Mendukung pencarian `=`, `<`, `>`, `BETWEEN`, dan pengurutan `ORDER BY`.',
       'Composite Index `(user_id, created_at)`: Efektif untuk filter `user_id` saja atau keduanya, tapi tidak untuk `created_at` saja.',
@@ -142,7 +142,7 @@ export const LESSONS_ID_PART2: Record<string, LessonTranslation> = {
       'Perbedaan Partitioning vs Sharding',
     ],
     explanation:
-      'Data Partitioning membagi tabel logis berukuran besar menjadi segmen-segmen fisik terpisah secara horizontal (range/list/hash) atau vertikal (pemisahan kolom) di dalam satu cluster database, memungkinkan query optimizer melakukan Partition Pruning dan penghapusan data lama secara instan lewat `DROP PARTITION`.\n\nBayangkan tumpukan kwitansi toko selama 5 tahun di satu kardus besar — mencari nota bulan ini pasti lama. **Data Partitioning** memisahkan kwitansi itu ke dalam map terpisah per bulan (`Jan_2026`, `Feb_2026`, dst). Saat mencari nota bulan ini, Anda cukup membuka 1 map saja; dan jika ingin membuang nota 5 tahun lalu, cukup buang 1 map sekaligus dalam sekejap!',
+      'Data Partitioning adalah teknik memecah satu tabel database yang sangat besar menjadi bagian-bagian fisik yang lebih kecil (misalnya berdasarkan bulan atau wilayah) di dalam satu server database yang sama. Tujuannya agar pencarian data hanya memeriksa bagian yang relevan dan penghapusan data lama bisa dilakukan jauh lebih cepat.\n\nBayangkan tumpukan kwitansi toko selama 5 tahun di satu kardus besar: mencari nota bulan ini pasti lama. Data Partitioning memisahkan kwitansi itu ke dalam map terpisah per bulan, sehingga Anda cukup membuka 1 map saja saat mencari nota bulan ini.',
     coreMechanics: [
       'Horizontal Partitioning: Memecah baris berdasarkan tanggal, wilayah, atau hash.',
       'Vertical Partitioning: Memecah kolom gemuk (mis. blob deskripsi 50KB) ke tabel terpisah.',
@@ -186,7 +186,7 @@ export const LESSONS_ID_PART2: Record<string, LessonTranslation> = {
       'Tantangan query lintas shard dan resharding',
     ],
     explanation:
-      'Database Sharding mendistribusikan baris data secara horizontal ke banyak instance database independen (shards) yang tidak berbagi CPU, RAM, atau disk, menggunakan Shard Key (`hash(key) % N` atau Consistent Hashing) untuk menskalakan throughput tulis secara linear.\n\nJika **Partitioning** adalah membagi lemari menjadi beberapa laci di dalam SATU ruangan, **Sharding** adalah memindahkan laci-laci itu ke beberapa gedung berbeda. Server 1 menyimpan user A–G, Server 2 menyimpan H–N, dan seterusnya — sehingga beban tulis dan kapasitas disk terbagi rata ke banyak mesin.',
+      'Database Sharding adalah teknik membagi dan menyebarkan baris data ke banyak server database yang terpisah (masing-masing disebut shard). Setiap server hanya menyimpan sebagian data dan bekerja secara mandiri, sehingga kapasitas penyimpanan dan kecepatan menulis bisa terus ditambah seiring pertumbuhan pengguna.\n\nJika Partitioning adalah membagi lemari menjadi beberapa laci di dalam satu ruangan, Sharding adalah memindahkan laci-laci itu ke beberapa gedung berbeda. Server 1 menyimpan pengguna A–G, Server 2 menyimpan H–N, dan seterusnya agar beban kerja terbagi rata.',
     coreMechanics: [
       'Hash Sharding: Membagi baris merata lewat `hash(key) % N` agar tidak ada satu shard yang kepenuhan.',
       'Consistent Hashing: Meminimalkan pemindahan data saat jumlah server shard ditambah.',
@@ -230,7 +230,7 @@ export const LESSONS_ID_PART2: Record<string, LessonTranslation> = {
       'Level isolasi: Read Committed vs Repeatable Read vs Serializable',
     ],
     explanation:
-      'Transaksi database menggabungkan beberapa operasi baca/tulis menjadi satu unit kerja atomik yang dijamin oleh properti ACID (Atomicity, Consistency, Isolation, Durability). Level isolasi (Read Committed, Repeatable Read, Serializable) memanfaatkan MVCC atau row-level lock (`SELECT FOR UPDATE`) untuk mencegah anomali konkurensi seperti Dirty Read dan Lost Update.\n\nBayangkan transfer bank: memotong Rp100 ribu dari Rekening A dan menambah Rp100 ribu ke Rekening B harus sukses **keduanya atau gagal keduanya** (Atomicity) — jangan sampai uangnya hilang di tengah jalan. **Isolation** memastikan jika dua orang menekan tombol beli tiket terakhir di detik yang sama, hanya satu orang yang berhasil dan satunya lagi mendapat info "Habis".',
+      'Transaksi & Isolasi adalah mekanisme untuk memastikan beberapa perubahan data berjalan sebagai satu kesatuan yang utuh (semua berhasil atau semua dibatalkan), serta mencegah gangguan saat banyak pengguna mengubah data yang sama pada waktu bersamaan.\n\nBayangkan transfer bank: memotong Rp100 ribu dari Rekening A dan menambah Rp100 ribu ke Rekening B harus sukses keduanya atau gagal keduanya, jangan sampai uang hilang di tengah jalan. Isolasi memastikan jika dua orang membeli tiket terakhir di detik yang sama, hanya satu yang berhasil dan yang lain mendapat info habis.',
     coreMechanics: [
       'Atomicity: Semua perintah SQL dalam transaksi berhasil bersama, atau dibatalkan seluruhnya (Rollback).',
       'Read Committed: Mencegah pembacaan data yang belum resmi tersimpan.',
@@ -281,7 +281,7 @@ export const LESSONS_ID_PART2: Record<string, LessonTranslation> = {
       'Penyelesaian konflik: LWW vs CRDT',
     ],
     explanation:
-      'Eventual Consistency adalah model konsistensi terdistribusi di mana pembaruan data disebarkan secara asinkron antar-replika tanpa kunci konsensus global, menjamin bahwa bila tidak ada tulisan baru, seluruh replika akan konvergen ke state yang identik melalui Gossip Protocol, Read-Repair, dan struktur data CRDT.\n\nBayangkan papan skor pertandingan yang dicatat oleh 3 panitia di sisi lapangan berbeda. Saat ada gol, panitia A langsung mencatatnya di papan dan membisikkannya ke panitia B dan C beberapa detik kemudian (Gossip). Selama beberapa detik angkanya mungkin berbeda tipis, tapi pada akhirnya semua papan akan menunjukkan skor yang sama persis!',
+      'Eventual Consistency adalah model konsistensi pada sistem terdistribusi di mana perubahan data disebarkan ke server salinan secara bertahap (tidak harus langsung serentak pada detik yang sama). Selama tidak ada perubahan baru, semua server pada akhirnya akan memiliki data yang sama persis.\n\nBayangkan papan skor pertandingan yang dicatat oleh 3 panitia di sisi lapangan berbeda. Saat ada gol, panitia A langsung mencatatnya lalu memberi tahu panitia B dan C beberapa detik kemudian. Selama beberapa detik angkanya mungkin berbeda tipis, tetapi pada akhirnya semua papan akan menunjukkan skor yang sama.',
     coreMechanics: [
       'Gossip Protocol: Node saling bertukar ringkasan perubahan secara periodik dengan node acak.',
       'Read-Repair: Jika saat membaca terdeteksi satu replika tertinggal, sistem langsung memperbaruinya di latar belakang.',

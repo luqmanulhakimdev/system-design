@@ -42,7 +42,7 @@ export const formVerificationLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Form Verification combines **input schema validation** (type, format, bounds, allowlisted fields), **abuse/bot protection** (rate limits, CAPTCHA/Turnstile), and **channel ownership verification** (signed one-time email links or hashed 6-digit OTPs with short TTLs). Server-side validation is mandatory because client-side checks can be bypassed trivially.\n\nThink of Form Verification like boarding an international flight: checking your bag size at home (Client Validation) saves you hassle, but airport security still scans your luggage and checks your passport stamp at the gate (Server Validation + OTP) before letting you board.',
+      'Form Verification checks that user-submitted form data is valid (correct format, length, and allowed fields), blocks automated bots, and confirms email or phone ownership via one-time codes (OTP). Server-side checks are essential because browser checks can be bypassed easily.\n\nThink of boarding an international flight: weighing your bag at home (Client Validation) saves hassle, but airport security still scans your luggage and checks your passport at the gate (Server Validation + OTP) before letting you board.',
     coreMechanics: [
       'Allowlist Schema Parsing: Only extract explicitly allowed fields (`{ name, email }`) so attackers cannot inject `{ role: "admin" }` (Mass Assignment).',
       'Hashed One-Time Tokens: Store `SHA-256(otp)` in Redis with a 5–10 minute TTL and max 5 verification attempts.',
@@ -133,7 +133,7 @@ export const paginationLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Pagination splits large query results into small pages. **Offset Pagination** (`LIMIT N OFFSET M`) skips `M` rows sequentially, causing O(M) degradation on deep pages and duplicate/missing items when new rows are inserted live. **Cursor (Keyset) Pagination** uses an indexed tie-breaker (`WHERE (created_at, id) < (c_ts, c_id)`) to seek in constant O(log N) time.\n\nThink of it like reading a 1,000-page novel: **Offset** is closing the book and counting 642 pages from page 1 every single time you pick it up. **Cursor** is placing a **bookmark** at page 642 — tomorrow you open straight to your bookmark in 1 second!',
+      'Pagination splits large lists of query results into smaller pages so apps load fast. Offset Pagination skips a fixed number of rows (which slows down on deep pages), while Cursor Pagination uses a pointer to the last seen item so every page loads quickly.\n\nThink of reading a 1,000-page novel: Offset is closing the book and counting 642 pages from page 1 every time you want to continue. Cursor is placing a bookmark at page 642 — tomorrow you open straight to your bookmark in 1 second.',
     coreMechanics: [
       'Fetch `limit + 1`: Query 21 rows when page size is 20 — if 21 come back, `hasNextPage = true` (avoids expensive `COUNT(*)`!).',
       'Opaque Cursors: Base64-encode `(created_at, id)` so clients treat the cursor as an opaque token.',
@@ -223,7 +223,7 @@ export const notificationSystemLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'A Notification System reliably fans out messages across multiple channels (Mobile Push via FCM/APNs, Email via SES/SendGrid, SMS via Twilio, and In-App WebSockets) using preference checks, template rendering, priority-tiered message queues, deduplication, and provider failover.\n\nThink of a Notification System like a smart post office with express couriers and regular mail: urgent passports (Login OTPs) go on a dedicated express motorcycle so they arrive in seconds, while monthly magazines (Marketing promos) go on regular trucks — and if a customer put a "No Junk Mail" sticker on their mailbox (User Preferences), the post office skips them automatically.',
+      'A Notification System delivers messages across multiple channels (mobile push, email, SMS, and in-app alerts) while respecting user preferences, separating urgent messages (like login OTPs) from bulk promos, and avoiding duplicate sends.\n\nThink of a smart post office with express couriers and regular mail: urgent login codes ride an express motorcycle to arrive in seconds, while monthly promos go on regular trucks — and if someone puts a "No Junk Mail" sticker on their mailbox, the post office skips them.',
     coreMechanics: [
       'Priority Queue Isolation: Separate `critical` (OTP, fraud alert) from `bulk` (newsletters) so marketing never starves OTPs.',
       'Preference & Frequency Cap: Respect user opt-outs, quiet hours, and max-N-notifications-per-hour rules.',

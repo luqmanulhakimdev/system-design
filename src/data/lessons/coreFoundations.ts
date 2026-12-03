@@ -67,7 +67,7 @@ export const clientServerLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Every web request begins with DNS resolution (mapping human-readable hostnames to IP addresses) followed by transport setup (TCP + TLS) and reverse-proxy routing to an application server.',
+      'Client-Server & DNS architecture is the fundamental flow of how a user device finds and connects to a web server. First, DNS translates a human-readable domain name (like shop.com) into an IP address, then the browser opens a secure encrypted connection (HTTPS/TLS) and sends the request to the backend server.\n\nThink of DNS like the contacts app on your phone: you type "shop.com", and DNS looks up the actual IP number (like 104.18.22.41) so your browser knows which server to call before opening a secure connection.',
     coreMechanics: [
       'Hierarchical DNS: Browser Cache -> OS Cache -> Recursive Resolver -> Root -> TLD (.com) -> Authoritative Nameserver.',
       'Anycast Routing: Multiple global edge servers advertise the same IP address; BGP routes users to the nearest healthy PoP.',
@@ -220,7 +220,7 @@ export const capTheoremLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'The CAP Theorem states that a distributed data store can guarantee at most two of Consistency (linearizable reads), Availability (every non-failing node responds), and Partition Tolerance (surviving dropped messages between nodes). Since network partitions are inevitable in real networks, systems must choose CP or AP.',
+      'The CAP Theorem (also known as Brewer’s Theorem) is a principle in distributed systems stating that a distributed data store can guarantee at most two of three properties at the same time: Consistency (every read sees the latest write), Availability (every request gets a non-error response), and Partition Tolerance (the system keeps working even if network links between nodes break).\n\nThink of two store cashiers writing stock counts in separate notebooks when the phone line between them cuts out (Partition). If they choose Consistency (CP), they pause sales so stock never mismatches. If they choose Availability (AP), both keep serving customers and reconcile their notebooks once the line comes back.',
     coreMechanics: [
       'Quorum Consensus (Raft/Paxos): Require W + R > N nodes to agree so reads always overlap with the latest write (CP).',
       'Eventual Consistency & Gossip: Nodes accept writes locally and exchange deltas asynchronously (AP).',
@@ -345,7 +345,7 @@ export const loadBalancingLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'A Load Balancer sits between clients and a fleet of backend servers, distributing incoming network or application traffic so no single server becomes overwhelmed, while continuously monitoring server health.',
+      'A Load Balancer sits in front of a group of backend servers and distributes incoming user traffic evenly across healthy servers so no single machine gets overloaded. If one server crashes or slows down, it automatically routes requests to the remaining healthy servers.\n\nThink of a bank entrance with 5 teller counters and 1 security guard directing the line. The guard (Load Balancer) sends each customer to the least busy counter. If Teller 2 suddenly closes, the guard immediately stops sending people there.',
     coreMechanics: [
       'L4 (Transport) Load Balancing: Routes based on IP & TCP/UDP port without inspecting payload (ultra-fast, e.g., AWS NLB, IPVS).',
       'L7 (Application) Load Balancing: Inspects HTTP paths, headers, and cookies to route `/api` vs `/static` (e.g., NGINX, Envoy, AWS ALB).',
@@ -462,7 +462,7 @@ export const cachingCdnLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Caching stores copies of frequently accessed data in faster storage tiers (browser, CDN edge, in-memory Redis) to cut latency by 10x–100x and protect databases from read saturation.',
+      'Caching is the technique of storing copies of frequently requested data in fast memory (such as Redis or Memcached) so the application does not have to fetch it repeatedly from a slower database. This dramatically speeds up response times and reduces database load.\n\nThink of studying at a desk: instead of walking back to the library shelf (the slow database) every time you need the same formula, you stick a note with that formula right on your desk (the fast cache). You only visit the shelf if the note is not there yet.',
     coreMechanics: [
       'Cache-Aside: Application manages cache reads/misses lazily.',
       'Write-Through: Writes update cache and DB synchronously together (consistent reads, slower writes).',
@@ -565,7 +565,7 @@ export const shardingLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Sharding splits a large database horizontally into smaller, independent databases (shards), each holding a subset of the rows so writes and storage scale linearly across machines.',
+      'Database Sharding is the technique of splitting a large database horizontally across many independent database servers (called shards). Each server holds only a portion of the rows and operates on its own CPU and disk, allowing storage and write capacity to grow as traffic increases.\n\nIf Partitioning is dividing one cabinet into drawers inside the same room, Sharding is moving those drawers into separate buildings. Server 1 stores users A–G, Server 2 stores H–N, and so on, spreading the workload evenly.',
     coreMechanics: [
       'Hash Sharding: Uniformly distributes keys (`hash(key) % N`), preventing sequential hotspots.',
       'Consistent Hashing: Minimizes key movement when adding or removing shards.',

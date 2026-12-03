@@ -42,7 +42,7 @@ export const idempotencyKeyLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'An Idempotency Key is a unique client-generated token (usually a UUIDv4) sent in a header (`Idempotency-Key`) on mutating `POST`/`PATCH` requests. The server atomically records the key and caches the first response so any subsequent retry with the same key returns the exact same result without re-executing the side effect.\n\nThink of an Idempotency Key like an elevator button: pressing the "Floor 5" button once lights it up; pressing it 10 more times because you are impatient does NOT summon 10 elevators — it still just brings you to Floor 5 once.',
+      'An Idempotency Key is a unique token sent by the client so the server knows whether a request (such as a payment) has already been processed. If the same request is retried due to a network glitch, the server returns the original result instead of running it twice.\n\nThink of an Idempotency Key like an elevator button: pressing Floor 5 once lights it up; pressing it 10 more times because you are impatient does not summon 10 elevators — it still just takes you to Floor 5 once.',
     coreMechanics: [
       'Client-Generated Key: Client creates a fresh UUID per user intent (e.g., per checkout attempt) and reuses it across retries.',
       'Atomic Lock + Cache: Acquire an in-flight lock for `key` (return `409 Conflict` if still running), execute once, and save the response for 24h.',
@@ -132,7 +132,7 @@ export const lockingLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Locking serializes concurrent access to a shared resource to prevent race conditions. Pessimistic locking blocks other transactions upfront (`SELECT FOR UPDATE`); Optimistic locking detects conflicts at commit time via a `version` column; Distributed locking coordinates mutual exclusion across separate machines via Redis (`SET key val NX PX`) or etcd leases.\n\nThink of Locking like a restroom key at a coffee shop: **Pessimistic** means taking the physical key so nobody else can enter until you come out. **Optimistic** means no key — you just check if anyone changed the room while you were inside, and if they did, you step back and try again.',
+      'Locking coordinates concurrent access to shared data so two processes do not overwrite each other or corrupt balances at the same time.\n\nThink of Locking like a coffee-shop restroom key: Pessimistic locking means taking the physical key so nobody else can enter until you finish. Optimistic locking means no key — you check when leaving if anyone changed the room while you were inside, and if so, retry.',
     coreMechanics: [
       'Optimistic (`UPDATE ... SET balance = 90, version = version + 1 WHERE id = 1 AND version = 5`): Zero lock wait; retries on conflict.',
       'Pessimistic (`SELECT ... FOR UPDATE`): Holds DB row lock until `COMMIT`; best for hot inventory.',
@@ -224,7 +224,7 @@ export const containersLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Containers (Docker/OCI) package an application and all its dependencies into an isolated user-space environment using Linux namespaces (process/network isolation) and cgroups (CPU/RAM limits), sharing the host OS kernel. Orchestrators like Kubernetes automate scheduling, scaling, service discovery, and self-healing across server clusters.\n\nThink of Containers like standardized shipping containers at a port: before shipping containers existed, loading loose boxes onto ships was slow and fragile ("works on my laptop, breaks on the server!"). With a standard container, cranes (Kubernetes) can lift, stack, and move any app onto any ship identically.',
+      'Containers (such as Docker) package an application and all its dependencies into one isolated unit so it runs identically on a developer laptop and in production. Orchestrators like Kubernetes automate running, scaling, and restarting those containers across server clusters.\n\nThink of Containers like standardized shipping containers at a port: before they existed, loading loose boxes onto ships was slow and fragile. With standard containers, cranes (Kubernetes) can lift and stack any app onto any server identically.',
     coreMechanics: [
       'Namespaces & cgroups: Isolate each container’s processes and cap its memory/CPU so one leaky container cannot starve others.',
       'Multi-Stage Builds: Compile TypeScript/Go in a build stage, then copy only the binary into a tiny `distroless`/`alpine` runtime image.',
@@ -315,7 +315,7 @@ export const ssoLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Single Sign-On (SSO) is a federated authentication architecture where multiple applications (Service Providers) delegate login to a central Identity Provider (IdP) using OpenID Connect (OIDC, JSON/JWT-based) or SAML 2.0 (XML-based). Users authenticate once at the IdP and gain seamless access across connected apps.\n\nThink of SSO like a theme-park wristband: instead of buying a separate ticket at every single ride (typing a new password on 20 apps), you check in once at the main gate (Google/Okta), get a verified wristband, and every ride lets you right through!',
+      'Single Sign-On (SSO) lets users log in once through a central Identity Provider (such as Google or Okta) and automatically gain access to many connected apps without re-entering passwords.\n\nThink of SSO like a theme-park wristband: instead of buying a separate ticket at every single ride (typing a new password on 20 apps), you check in once at the main gate, get a verified wristband, and every ride lets you right through.',
     coreMechanics: [
       'OIDC (OpenID Connect): Modern JSON/JWT layer on top of OAuth 2.0 — ideal for web & mobile apps.',
       'SAML 2.0: XML assertion standard widely used by enterprise B2B IT teams (Okta, Azure AD).',
@@ -401,7 +401,7 @@ export const callbacksLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'In distributed systems, a Callback is a per-request return endpoint (`callbackUrl` or OAuth `redirect_uri`) passed by a caller so an external service can asynchronously deliver the completion result of that specific job or user authorization flow.\n\nThink of a Callback like leaving your phone number at a busy dry cleaner: instead of standing at the counter for 2 hours, you hand them your number for *that specific suit* and go home; when the suit is ready, they call that exact number.',
+      'A Callback is a return URL passed by a caller for a specific request so an external service can send back the result asynchronously once the job or login flow finishes.\n\nThink of a Callback like leaving your phone number at a busy dry cleaner: instead of standing at the counter for 2 hours, you hand them your number for that specific suit and go home; when the suit is ready, they call that number.',
     coreMechanics: [
       'Async Job Callbacks: Client sends `callback_url` in `POST /jobs`; worker POSTs result when done.',
       'OAuth Redirect Callbacks: Browser returns to `https://app.com/auth/callback?code=...&state=...` after user approves login.',
@@ -488,7 +488,7 @@ export const webhooksLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'A Webhook is a user-registered HTTP endpoint that receives real-time `POST` push notifications whenever subscribed events occur on an external platform (e.g., `payment.succeeded`, `git.push`). Production webhook receivers verify cryptographic HMAC-SHA256 signatures, enqueue events for asynchronous idempotent processing, and return `200 OK` immediately.\n\nThink of a Webhook like subscribing to a magazine delivery: you give the publisher your home address once, and every time a new issue is printed, they drop it in your mailbox automatically — no need for you to walk to the newsstand every morning asking "Is it out yet?".',
+      'A Webhook is a registered HTTP endpoint where an external platform automatically sends a real-time notification whenever a subscribed event occurs (such as a completed payment), so your server does not have to poll repeatedly.\n\nThink of a Webhook like subscribing to a magazine: you give the publisher your address once, and every time a new issue is printed, they drop it in your mailbox automatically without you walking to the newsstand every morning.',
     coreMechanics: [
       'HMAC Signature Verification: Compute `HMAC_SHA256(secret, timestamp + "." + rawBody)` and compare with constant-time equality.',
       'Fast 200 ACK: Providers time out after 3–5 seconds and retry; enqueue heavy work and respond `200` immediately.',

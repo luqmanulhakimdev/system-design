@@ -44,7 +44,7 @@ export const consistentHashingLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Consistent Hashing maps both servers and data keys onto a circular hash space (0 to 2³²-1). Each key is assigned to the first server encountered moving clockwise, minimizing key movement when clusters scale.',
+      'Consistent Hashing is a technique for spreading data evenly across multiple cache or database servers by mapping both servers and data keys onto a virtual ring. Its key benefit is that when you add or remove a server, only a small fraction of keys need to move.\n\nIf you split keys using a simple remainder formula, adding one new server forces almost every key to move at once and empties your cache. Consistent Hashing places servers around a clock ring so adding a new server only shifts the nearby keys.',
     coreMechanics: [
       'Ring Placement: Hash server IPs and keys with FNV-1a or MurmurHash3.',
       'Virtual Nodes: Each physical machine registers 100+ points around the ring to prevent uneven slices.',
@@ -131,7 +131,7 @@ export const serviceDiscoveryLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Service Discovery enables services in dynamic cloud/container environments to locate and communicate with each other without hardcoded network addresses.',
+      'Service Discovery lets services in dynamic cloud or container environments find each other’s network addresses automatically without hardcoding IP addresses. Each running instance registers its current address in a central registry so callers can look it up on demand.\n\nThink of a hotel front desk: every time a guest checks into a room, they register at reception. When one service needs to call another, it simply asks the front desk instead of memorizing room numbers that change whenever servers restart.',
     coreMechanics: [
       'Service Registry: A strongly consistent (CP) store like etcd, Consul, or ZooKeeper holding `{ service -> [healthy IPs] }`.',
       'Server-Side Discovery: Client calls a stable Load Balancer / K8s Service VIP which routes to healthy pods.',
@@ -228,7 +228,7 @@ export const websocketLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'WebSocket upgrades a standard HTTP connection into a persistent, bidirectional TCP channel, allowing both client and server to push frames with minimal header overhead.',
+      'WebSocket is a two-way communication protocol that keeps a single connection open continuously between the browser and server. This allows the server to push live updates to the user immediately without waiting for the user to ask.\n\nStandard HTTP is like sending letters: every time you want to check for news, you must send a question first. WebSocket is like an open phone call: as soon as the other side speaks, you hear it right away.',
     coreMechanics: [
       'HTTP 101 Upgrade: Handshake starts over HTTP/HTTPS, then switches to binary/text frames.',
       'Pub/Sub Backplane: Gateways subscribe only to channels/rooms that have locally connected users.',
@@ -313,7 +313,7 @@ export const monitoringObservabilityLesson: Lesson = {
   ],
   documentation: {
     explanation:
-      'Monitoring tracks known failure modes via dashboards and alerts, while Observability lets you debug unknown, novel production issues by combining Metrics, Logs, and Distributed Traces.',
+      'Observability is the ability to understand what is happening inside a system and diagnose unexpected failures using three types of output data: Metrics (numerical stats), Logs (timestamped event records), and Distributed Traces (end-to-end request paths).\n\nThink of a doctor examining a patient: Metrics are like a thermometer telling you there is a fever, Tracing is like an X-ray showing where the blockage is, and Logs are the detailed notes explaining why it happened.',
     coreMechanics: [
       'RED Metrics: Monitor Request Rate, Error Rate, and Duration (p50/p95/p99) for every service.',
       'OpenTelemetry (OTel): Vendor-neutral SDK that injects `trace_id` across HTTP/gRPC and queue boundaries.',
