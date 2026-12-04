@@ -74,7 +74,7 @@ export const CheatsheetsView: React.FC<CheatsheetsViewProps> = ({ lang }) => {
   const isId = lang === 'id';
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6 space-y-6">
+    <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 space-y-6">
       <div className="border-b border-[var(--border-soft)] pb-4">
         <h1 className="font-display text-2xl font-semibold text-[var(--ink-primary)]">
           {t.title}
@@ -91,7 +91,7 @@ export const CheatsheetsView: React.FC<CheatsheetsViewProps> = ({ lang }) => {
           </div>
           <div className="mt-3 divide-y divide-[var(--border-soft)]">
             {LATENCY_NUMBERS.map((row) => (
-              <div key={row.op.en} className="flex items-center justify-between py-2 text-xs">
+              <div key={row.op.en} className="flex items-center justify-between py-2.5 text-sm">
                 <span className="text-[var(--ink-secondary)]">{row.op[lang]}</span>
                 <span className="font-mono-tech font-medium text-[var(--ink-primary)] num">
                   {row.time}
@@ -107,7 +107,7 @@ export const CheatsheetsView: React.FC<CheatsheetsViewProps> = ({ lang }) => {
             <Cpu size={15} className="text-[var(--color-accent)]" />
             <span>{t.rulesTitle}</span>
           </div>
-          <div className="mt-3 divide-y divide-[var(--border-soft)] text-xs leading-relaxed text-[var(--ink-secondary)]">
+          <div className="mt-3 divide-y divide-[var(--border-soft)] text-sm leading-relaxed text-[var(--ink-secondary)]">
             <div className="py-2.5">
               <strong className="text-[var(--ink-primary)]">
                 {isId ? '1 Hari = 86.400 detik (~10⁵ detik)' : '1 Day = 86,400 sec (~10⁵ sec)'}
@@ -149,8 +149,8 @@ export const CheatsheetsView: React.FC<CheatsheetsViewProps> = ({ lang }) => {
           <span>{t.dbTitle}</span>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="border-b border-[var(--border-soft)] bg-[var(--bg-surface)] font-display text-xs font-medium text-[var(--ink-muted)]">
+          <table className="w-full text-left text-sm">
+            <thead className="border-b border-[var(--border-soft)] bg-[var(--bg-surface)] font-display text-[13px] font-medium text-[var(--ink-muted)]">
               <tr>
                 <th className="px-5 py-2.5">{t.storeType}</th>
                 <th className="px-5 py-2.5">{t.bestFor}</th>
@@ -177,7 +177,7 @@ export const CheatsheetsView: React.FC<CheatsheetsViewProps> = ({ lang }) => {
             <Shield size={14} className="text-[var(--color-accent)]" />
             <span>{t.resilienceTitle}</span>
           </div>
-          <ul className="mt-2.5 divide-y divide-[var(--border-soft)] text-xs text-[var(--ink-secondary)]">
+          <ul className="mt-2.5 divide-y divide-[var(--border-soft)] text-sm text-[var(--ink-secondary)]">
             <li className="py-1.5">
               {isId
                 ? 'Timeout eksplisit di setiap panggilan HTTP/gRPC/DB keluar'
@@ -200,7 +200,7 @@ export const CheatsheetsView: React.FC<CheatsheetsViewProps> = ({ lang }) => {
             <HardDrive size={14} className="text-[var(--color-accent)]" />
             <span>{t.obsTitle}</span>
           </div>
-          <ul className="mt-2.5 divide-y divide-[var(--border-soft)] text-xs text-[var(--ink-secondary)]">
+          <ul className="mt-2.5 divide-y divide-[var(--border-soft)] text-sm text-[var(--ink-secondary)]">
             <li className="py-1.5">
               {isId
                 ? 'Log JSON terstruktur dengan korelasi trace_id'

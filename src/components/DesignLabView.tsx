@@ -136,7 +136,7 @@ export const DesignLabView: React.FC<DesignLabViewProps> = ({ lang }) => {
   }, [rps, enabled, lang]);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6 space-y-6">
+    <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 space-y-6">
       <div className="border-b border-[var(--border-soft)] pb-4">
         <h1 className="font-display text-2xl font-semibold text-[var(--ink-primary)]">
           {t.title}
@@ -151,7 +151,7 @@ export const DesignLabView: React.FC<DesignLabViewProps> = ({ lang }) => {
             <div className="flex items-center justify-between">
               <label
                 htmlFor="rps-slider"
-                className="font-display text-xs font-semibold text-[var(--ink-primary)]"
+                className="font-display text-[13px] font-semibold text-[var(--ink-primary)]"
               >
                 {t.traffic}
               </label>
@@ -197,8 +197,8 @@ export const DesignLabView: React.FC<DesignLabViewProps> = ({ lang }) => {
                     {b.icon}
                   </div>
                   <div>
-                    <div className="font-display text-xs font-semibold">{b.label[lang]}</div>
-                    <div className="mt-0.5 text-xs opacity-85">{b.description[lang]}</div>
+                    <div className="font-display text-sm font-semibold">{b.label[lang]}</div>
+                    <div className="mt-0.5 text-[13px] opacity-85">{b.description[lang]}</div>
                   </div>
                 </button>
               );
@@ -274,7 +274,7 @@ export const DesignLabView: React.FC<DesignLabViewProps> = ({ lang }) => {
             </div>
           </div>
 
-          <div className="border-t border-[var(--border-soft)] bg-[var(--bg-surface)]/95 p-3.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+          <div className="border-t border-[var(--border-soft)] bg-[var(--bg-surface)]/95 p-4 text-sm leading-relaxed text-[var(--ink-secondary)]">
             <strong className="text-[var(--ink-primary)]">{t.noteLabel}</strong>{' '}
             {!enabled.has('cache') && rps > 8000
               ? t.noteNoCache

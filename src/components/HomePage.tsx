@@ -83,7 +83,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             {/* Quick Stats (no middle-dot joining) */}
-            <div className="flex flex-wrap items-center gap-6 pt-2 font-mono-tech text-xs text-[var(--ink-muted)] num">
+            <div className="flex flex-wrap items-center gap-6 pt-2 font-mono-tech text-sm text-[var(--ink-muted)] num">
               <span>
                 <strong className="text-[var(--ink-primary)]">{modules.length}</strong>{' '}
                 {isId ? 'modul' : 'modules'}
@@ -103,10 +103,10 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="lg:col-span-5">
             <div className="ink-card cut-panel overflow-hidden">
               <div className="flex items-center justify-between border-b border-[var(--border-soft)] bg-[var(--bg-panel)] px-4 py-2.5">
-                <span className="font-display text-xs font-medium text-[var(--ink-secondary)]">
+                <span className="font-display text-[13px] font-medium text-[var(--ink-secondary)]">
                   {isId ? 'Format setiap materi' : 'Inside every lesson'}
                 </span>
-                <span className="font-mono-tech text-xs font-medium text-[var(--color-accent)]">
+                <span className="font-mono-tech text-[13px] font-medium text-[var(--color-accent)]">
                   4-in-1
                 </span>
               </div>
@@ -150,7 +150,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <div className="font-display text-sm font-semibold text-[var(--ink-primary)]">
                         {item.title}
                       </div>
-                      <p className="mt-0.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                      <p className="mt-0.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                         {item.desc}
                       </p>
                     </div>
@@ -180,7 +180,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <h3 className="font-display text-base font-semibold text-[var(--ink-primary)]">
                 {isId ? 'Kecepatan & Skalabilitas' : 'Speed & Scalability'}
               </h3>
-              <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
+              <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
                 {isId
                   ? 'Menjaga aplikasi tetap responsif di bawah 50 ms saat pengguna melonjak dari ratusan menjadi jutaan lewat Caching, CDN, dan Load Balancing.'
                   : 'Keep responses sub-50ms as traffic grows from hundreds to millions via Caching, CDNs, Stateless Services, and Load Balancing.'}
@@ -194,7 +194,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <h3 className="font-display text-base font-semibold text-[var(--ink-primary)]">
                 {isId ? 'Ketahanan & Keamanan' : 'Reliability & Security'}
               </h3>
-              <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
+              <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
                 {isId
                   ? 'Mencegah error berantai dan kebocoran data dengan Multi-AZ Failover, Timeouts, Rate Limiting, Circuit Breaker, JWT, dan Enkripsi.'
                   : 'Prevent cascading outages and breaches with Multi-AZ Failover, Timeouts, Rate Limiting, Circuit Breakers, AuthZ, and Encryption.'}
@@ -208,7 +208,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <h3 className="font-display text-base font-semibold text-[var(--ink-primary)]">
                 {isId ? 'Integritas Data & Arsitektur' : 'Data Integrity & Architecture'}
               </h3>
-              <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
+              <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
                 {isId
                   ? 'Memilih SQL vs NoSQL, Indexing, Sharding, Isolasi Transaksi ACID, Eventual Consistency, hingga Sagas di arsitektur Microservices.'
                   : 'Master SQL vs NoSQL, Indexing, Sharding, ACID Isolation, Eventual Consistency, and Sagas across Microservices.'}
@@ -246,7 +246,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         size={16}
                         style={{ color: mod.folderColor, fill: mod.folderColor }}
                       />
-                      <span className="font-display text-sm font-semibold text-[var(--ink-primary)]">
+                      <span className="font-display text-base font-semibold text-[var(--ink-primary)]">
                         {mod.number}. {localizeModuleTitle(mod, lang)}
                       </span>
                     </div>
@@ -264,7 +264,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                           key={lesson.id}
                           type="button"
                           onClick={() => onStartLearning(lesson.id)}
-                          className={`rounded-[var(--radius-input)] border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                          className={`rounded-[var(--radius-input)] border px-2.5 py-1 text-[13px] font-medium transition-colors cursor-pointer ${
                             isDone
                               ? 'border-[var(--color-accent)] bg-[var(--color-accent-wash)] text-[var(--color-accent)]'
                               : 'border-[var(--border-soft)] bg-[var(--bg-panel)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)]'
@@ -278,9 +278,9 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                   {mod.subGroups?.map((sg) => (
                     <div key={sg.id} className="border-t border-[var(--border-soft)] pt-2.5 space-y-2">
-                      <div className="flex items-center gap-1.5 font-display text-xs font-semibold text-[var(--ink-primary)]">
+                      <div className="flex items-center gap-1.5 font-display text-[13px] font-semibold text-[var(--ink-primary)]">
                         <Folder
-                          size={13}
+                          size={14}
                           style={{
                             color: sg.folderColor ?? mod.folderColor,
                             fill: sg.folderColor ?? mod.folderColor,
@@ -297,7 +297,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                               key={lesson.id}
                               type="button"
                               onClick={() => onStartLearning(lesson.id)}
-                              className={`rounded-[var(--radius-input)] border px-2 py-0.5 text-xs font-medium transition-colors cursor-pointer ${
+                              className={`rounded-[var(--radius-input)] border px-2.5 py-1 text-[13px] font-medium transition-colors cursor-pointer ${
                                 isDone
                                   ? 'border-[var(--color-accent)] bg-[var(--color-accent-wash)] text-[var(--color-accent)]'
                                   : 'border-[var(--border-soft)] bg-[var(--bg-panel)] text-[var(--ink-secondary)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)]'
@@ -323,14 +323,14 @@ export const HomePage: React.FC<HomePageProps> = ({
             onClick={() => onNavigateTab('practice')}
             className="ink-card cut-panel p-5 text-left hover:border-[var(--color-accent)] transition-colors cursor-pointer"
           >
-            <div className="flex items-center gap-2 font-display text-xs font-medium text-[var(--color-accent)]">
-              <Cpu size={15} />
+            <div className="flex items-center gap-2 font-display text-[13px] font-medium text-[var(--color-accent)]">
+              <Cpu size={16} />
               <span>{isId ? 'Tantangan Kasus' : 'Case Challenges'}</span>
             </div>
             <div className="mt-1.5 font-display text-base font-semibold text-[var(--ink-primary)]">
               {isId ? 'Uji Intuisi Arsitektur' : 'Architecture Decision Scenarios'}
             </div>
-            <p className="mt-1 text-xs text-[var(--ink-secondary)]">
+            <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
               {isId
                 ? 'Jawab studi kasus nyata dan lihat mengapa satu pola lebih tepat dibanding yang lain.'
                 : 'Test your instincts on real trade-offs, bottlenecks, and failure scenarios.'}
@@ -342,14 +342,14 @@ export const HomePage: React.FC<HomePageProps> = ({
             onClick={() => onNavigateTab('lab')}
             className="ink-card cut-panel p-5 text-left hover:border-[var(--color-accent)] transition-colors cursor-pointer"
           >
-            <div className="flex items-center gap-2 font-display text-xs font-medium text-[var(--color-accent)]">
-              <FlaskConical size={15} />
+            <div className="flex items-center gap-2 font-display text-[13px] font-medium text-[var(--color-accent)]">
+              <FlaskConical size={16} />
               <span>{isId ? 'Lab Arsitektur' : 'Architecture Lab'}</span>
             </div>
             <div className="mt-1.5 font-display text-base font-semibold text-[var(--ink-primary)]">
               {isId ? 'Simulator Kapasitas RPS' : 'Interactive Capacity Simulator'}
             </div>
-            <p className="mt-1 text-xs text-[var(--ink-secondary)]">
+            <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
               {isId
                 ? 'Naikkan trafik hingga 65.000 req/s dan lihat efek Redis, Replicas, dan Queue secara langsung.'
                 : 'Crank traffic up to 65,000 req/s and watch how Redis, Replicas, and Queues absorb load.'}
@@ -361,14 +361,14 @@ export const HomePage: React.FC<HomePageProps> = ({
             onClick={() => onNavigateTab('cheatsheets')}
             className="ink-card cut-panel p-5 text-left hover:border-[var(--color-accent)] transition-colors cursor-pointer"
           >
-            <div className="flex items-center gap-2 font-display text-xs font-medium text-[var(--color-accent)]">
-              <FileText size={15} />
+            <div className="flex items-center gap-2 font-display text-[13px] font-medium text-[var(--color-accent)]">
+              <FileText size={16} />
               <span>{isId ? 'Buku Saku' : 'Field Guide'}</span>
             </div>
             <div className="mt-1.5 font-display text-base font-semibold text-[var(--ink-primary)]">
               {isId ? 'Angka Latensi & Matriks DB' : 'Latency & DB Reference'}
             </div>
-            <p className="mt-1 text-xs text-[var(--ink-secondary)]">
+            <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
               {isId
                 ? 'Referensi angka latensi, aturan estimasi kapasitas, dan matriks pemilihan database.'
                 : 'Keep latency numbers, capacity estimation rules, and DB matrices at your fingertips.'}

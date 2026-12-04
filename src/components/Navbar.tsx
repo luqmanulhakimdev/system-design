@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   BookOpen,
   Cpu,
@@ -6,10 +6,12 @@ import {
   FlaskConical,
   Globe,
   Home,
+  Menu,
   Moon,
   Network,
   Search,
   Sun,
+  X,
 } from 'lucide-react';
 import type { Language } from '../i18n/ui';
 import { UI_TEXT } from '../i18n/ui';
@@ -34,6 +36,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   lang,
   onToggleLang,
 }) => {
+  const [mobileOpen, setMobileOpen] = useState(false);
   const t = UI_TEXT[lang];
   const navItems: { id: NavTab; label: string; icon: React.ReactNode }[] = [
     { id: 'home', label: t.nav.home, icon: <Home size={15} /> },
@@ -87,12 +90,12 @@ export const Navbar: React.FC<NavbarProps> = ({
         <button
           type="button"
           onClick={onOpenSearch}
-          className="flex items-center gap-2 rounded-[var(--radius-input)] border border-[var(--border-soft)] bg-[var(--bg-panel)] px-3 py-1.5 text-xs text-[var(--ink-muted)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
+          className="flex items-center gap-2 rounded-[var(--radius-input)] border border-[var(--border-soft)] bg-[var(--bg-panel)] px-2.5 sm:px-3 py-1.5 text-xs text-[var(--ink-muted)] hover:border-[var(--border-ink)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
         >
           <Search size={14} />
           <span className="hidden sm:inline">{t.nav.searchPlaceholder}</span>
           <span className="sm:hidden">{t.nav.searchShort}</span>
-          <kbd className="ml-1 rounded border border-[var(--border-soft)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono-tech text-[10px] text-[var(--ink-secondary)]">
+          <kbd className="hidden sm:inline ml-1 rounded border border-[var(--border-soft)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono-tech text-[10px] text-[var(--ink-secondary)]">
             Ctrl K
           </kbd>
         </button>
@@ -115,29 +118,45 @@ export const Navbar: React.FC<NavbarProps> = ({
         >
           {isDark ? <Sun size={15} /> : <Moon size={15} />}
         </button>
+
+        {/* Mobile Burger Button */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileOpen}
+          className="flex h-8 w-8 items-center justify-center rounded-[var(--radius-input)] border border-[var(--border-soft)] bg-[var(--bg-panel)] text-[var(--ink-primary)] hover:border-[var(--border-ink)] transition-colors cursor-pointer md:hidden"
+        >
+          {mobileOpen ? <X size={16} /> : <Menu size={16} />}
+        </button>
       </div>
 
-      {/* Mobile Nav */}
-      <nav className="flex w-full items-center gap-1 overflow-x-auto md:hidden pt-1">
-        {navItems.map((item) => {
-          const isActive = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onSelectTab(item.id)}
-              className={`flex shrink-0 items-center gap-1.5 rounded-[var(--radius-input)] px-2.5 py-1 font-display text-xs font-medium cursor-pointer ${
-                isActive
-                  ? 'border border-[var(--color-accent)] bg-[var(--color-accent-wash)] text-[var(--color-accent)]'
-                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)]'
-              }`}
-            >
-              {item.icon}
-              <span>{item.label}</span>
-            </button>
-          );
-        })}
-      </nav>
+      {/* Mobile Burger Menu Drawer */}
+      {mobileOpen && (
+        <nav className="w-full border-t border-[var(--border-soft)] pt-2.5 pb-1 space-y-1 md:hidden">
+          {navItems.map((item) => {
+            const isActive = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  onSelectTab(item.id);
+                  setMobileOpen(false);
+                }}
+                className={`flex w-full items-center gap-2.5 rounded-[var(--radius-input)] px-3 py-2 font-display text-sm font-medium transition-colors cursor-pointer ${
+                  isActive
+                    ? 'border border-[var(--color-accent)] bg-[var(--color-accent-wash)] text-[var(--color-accent)]'
+                    : 'border border-transparent text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]'
+                }`}
+              >
+                {item.icon}
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+      )}
     </header>
   );
 };

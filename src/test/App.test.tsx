@@ -64,4 +64,18 @@ describe('App Integration & Navigation', () => {
     fireEvent.click(screen.getByRole('button', { name: /Real-World Case: Google Search/i }));
     expect(screen.getByText(/Tail-Latency Hedged Requests/i)).toBeInTheDocument();
   });
+
+  it('renders 25 randomized practice scenarios and toggles mobile burger menu', () => {
+    render(<App />);
+
+    // Open and close mobile burger menu
+    const burgerBtn = screen.getByRole('button', { name: 'Open navigation menu' });
+    fireEvent.click(burgerBtn);
+    expect(screen.getByRole('button', { name: 'Close navigation menu' })).toBeInTheDocument();
+
+    // Navigate to Case Challenges (Practice)
+    fireEvent.click(screen.getAllByRole('button', { name: 'Case Challenges' })[0]);
+    expect(screen.getByText('0 / 25')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Shuffle' })).toBeInTheDocument();
+  });
 });

@@ -130,7 +130,7 @@ export const SidebarCourse: React.FC<SidebarCourseProps> = ({
         key={lesson.id}
         type="button"
         onClick={() => onSelectLesson(lesson.id)}
-        className={`flex w-full items-center justify-between gap-2 rounded-[var(--radius-input)] px-2.5 py-1.5 text-left text-xs transition-colors cursor-pointer ${
+        className={`flex w-full items-center justify-between gap-2 rounded-[var(--radius-input)] px-2.5 py-1.5 text-left text-[13px] transition-colors cursor-pointer ${
           isActive
             ? 'border border-[var(--color-accent)] bg-[var(--color-accent-wash)] font-semibold text-[var(--color-accent)]'
             : 'border border-transparent text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]'
@@ -138,9 +138,9 @@ export const SidebarCourse: React.FC<SidebarCourseProps> = ({
       >
         <span className="flex items-center gap-2 min-w-0">
           {isDone ? (
-            <CheckCircle2 size={13} className="shrink-0 text-[var(--status-ok)]" />
+            <CheckCircle2 size={14} className="shrink-0 text-[var(--status-ok)]" />
           ) : (
-            <FileText size={13} className="shrink-0 opacity-65" />
+            <FileText size={14} className="shrink-0 opacity-65" />
           )}
           <span className="truncate leading-snug">{lesson.title}</span>
         </span>
@@ -187,20 +187,20 @@ export const SidebarCourse: React.FC<SidebarCourseProps> = ({
               <button
                 type="button"
                 onClick={() => toggleModule(mod.id)}
-                className="flex w-full items-center justify-between rounded-[var(--radius-input)] px-2 py-1.5 text-left text-xs font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-hover)] transition-colors cursor-pointer"
+                className="flex w-full items-center justify-between rounded-[var(--radius-input)] px-2 py-1.5 text-left text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-hover)] transition-colors cursor-pointer"
               >
                 <span className="flex items-center gap-2 min-w-0">
                   {isOpen ? (
-                    <ChevronDown size={13} className="shrink-0 text-[var(--ink-muted)]" />
+                    <ChevronDown size={14} className="shrink-0 text-[var(--ink-muted)]" />
                   ) : (
-                    <ChevronRight size={13} className="shrink-0 text-[var(--ink-muted)]" />
+                    <ChevronRight size={14} className="shrink-0 text-[var(--ink-muted)]" />
                   )}
                   <Folder
-                    size={14}
+                    size={15}
                     className="shrink-0"
                     style={{ color: mod.folderColor, fill: mod.folderColor }}
                   />
-                  <span className="truncate font-display text-xs font-medium">
+                  <span className="truncate font-display text-[13px] font-medium">
                     {mod.number}. {localizeModuleTitle(mod, lang)}
                   </span>
                 </span>
@@ -221,23 +221,23 @@ export const SidebarCourse: React.FC<SidebarCourseProps> = ({
                         <button
                           type="button"
                           onClick={() => toggleModule(sg.id)}
-                          className="flex w-full items-center justify-between rounded-[var(--radius-input)] px-2 py-1 text-left text-xs font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-hover)] transition-colors cursor-pointer"
+                          className="flex w-full items-center justify-between rounded-[var(--radius-input)] px-2 py-1 text-left text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-hover)] transition-colors cursor-pointer"
                         >
                           <span className="flex items-center gap-1.5 min-w-0">
                             {isSubOpen ? (
-                              <ChevronDown size={12} className="shrink-0 text-[var(--ink-muted)]" />
+                              <ChevronDown size={13} className="shrink-0 text-[var(--ink-muted)]" />
                             ) : (
-                              <ChevronRight size={12} className="shrink-0 text-[var(--ink-muted)]" />
+                              <ChevronRight size={13} className="shrink-0 text-[var(--ink-muted)]" />
                             )}
                             <Folder
-                              size={13}
+                              size={14}
                               className="shrink-0"
                               style={{
                                 color: sg.folderColor ?? mod.folderColor,
                                 fill: sg.folderColor ?? mod.folderColor,
                               }}
                             />
-                            <span className="truncate font-display text-xs font-medium">
+                            <span className="truncate font-display text-[13px] font-medium">
                               {sg.title}
                             </span>
                           </span>

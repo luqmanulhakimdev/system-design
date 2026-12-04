@@ -9,6 +9,7 @@ import { LESSONS_ID_PART6 } from './lessonsIdPart6';
 import { LESSONS_ID_PART7 } from './lessonsIdPart7';
 import { LESSONS_ID_PART8 } from './lessonsIdPart8';
 import { LESSONS_ID_PART9 } from './lessonsIdPart9';
+import { LESSONS_ID_PART10 } from './lessonsIdPart10';
 import type { Language } from './ui';
 
 export const MODULE_TITLES_ID: Record<string, string> = {
@@ -35,6 +36,7 @@ const ALL_LESSON_TRANSLATIONS = {
   ...LESSONS_ID_PART7,
   ...LESSONS_ID_PART8,
   ...LESSONS_ID_PART9,
+  ...LESSONS_ID_PART10,
 };
 
 export function localizeModuleTitle(mod: CourseModule, lang: Language): string {

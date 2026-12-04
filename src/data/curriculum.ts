@@ -99,6 +99,11 @@ import {
   localStorageLesson,
   sessionLesson,
 } from './lessons/clientStateSuite';
+import {
+  concurrencyHazardsLesson,
+  concurrencyVsParallelismLesson,
+  singleApiLesson,
+} from './lessons/concurrencyAndApiSuite';
 
 function withOrder(moduleId: string, lessons: Lesson[]): Lesson[] {
   return lessons.map((l, idx) => ({
@@ -116,6 +121,8 @@ export const COURSE_MODULES: CourseModule[] = [
     folderColor: '#E8A838',
     lessons: withOrder('foundations', [
       latencyThroughputLesson,
+      concurrencyVsParallelismLesson,
+      concurrencyHazardsLesson,
       clientServerLesson,
       capTheoremLesson,
     ]),
@@ -158,6 +165,7 @@ export const COURSE_MODULES: CourseModule[] = [
     folderColor: '#E89149',
     lessons: withOrder('communication', [
       restRpcGraphqlLesson,
+      singleApiLesson,
       messageQueuesLesson,
       pubsubEventsLesson,
       websocketLesson,

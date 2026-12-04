@@ -156,7 +156,7 @@ export const DocumentationPanel: React.FC<DocumentationPanelProps> = ({
                   <Target size={14} className="text-[var(--color-accent)]" />
                   <h4>{t.whyImplement.toLowerCase()}</h4>
                 </div>
-                <p className="mt-2.5 max-w-none text-xs sm:text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
+                <p className="mt-2.5 max-w-none text-sm leading-relaxed text-[var(--ink-secondary)]">
                   {whyText}
                 </p>
               </div>
@@ -166,17 +166,17 @@ export const DocumentationPanel: React.FC<DocumentationPanelProps> = ({
                 <div className="grid gap-5 border-t border-[var(--border-soft)] pt-5 md:grid-cols-2">
                   {goalsList.length > 0 && (
                     <div>
-                      <div className="flex items-center gap-1.5 font-display text-xs font-semibold text-[var(--color-accent)]">
-                        <CheckCircle2 size={14} />
+                      <div className="flex items-center gap-1.5 font-display text-[13px] font-semibold text-[var(--color-accent)]">
+                        <CheckCircle2 size={15} />
                         <h4>{t.goalsObjectives.toLowerCase()}</h4>
                       </div>
-                      <ul className="mt-3 space-y-2">
+                      <ul className="mt-3 space-y-2.5">
                         {goalsList.map((goal, idx) => (
                           <li
                             key={goal}
-                            className="flex items-start gap-2.5 text-xs sm:text-[13px] leading-relaxed text-[var(--ink-secondary)]"
+                            className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]"
                           >
-                            <span className="font-mono-tech text-[11px] font-semibold text-[var(--color-accent)] num">
+                            <span className="font-mono-tech text-xs font-semibold text-[var(--color-accent)] num">
                               {String(idx + 1).padStart(2, '0')}
                             </span>
                             <span>{goal}</span>
@@ -188,17 +188,17 @@ export const DocumentationPanel: React.FC<DocumentationPanelProps> = ({
 
                   {benefitsList.length > 0 && (
                     <div>
-                      <div className="flex items-center gap-1.5 font-display text-xs font-semibold text-[var(--status-ok)]">
-                        <Sparkles size={14} />
+                      <div className="flex items-center gap-1.5 font-display text-[13px] font-semibold text-[var(--status-ok)]">
+                        <Sparkles size={15} />
                         <h4>{t.benefits.toLowerCase()}</h4>
                       </div>
-                      <ul className="mt-3 space-y-2">
+                      <ul className="mt-3 space-y-2.5">
                         {benefitsList.map((benefit) => (
                           <li
                             key={benefit}
-                            className="flex items-start gap-2 text-xs sm:text-[13px] leading-relaxed text-[var(--ink-secondary)]"
+                            className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]"
                           >
-                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--status-ok)]" />
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--status-ok)]" />
                             <span>{benefit}</span>
                           </li>
                         ))}
@@ -222,7 +222,7 @@ export const DocumentationPanel: React.FC<DocumentationPanelProps> = ({
                       <span className="font-mono-tech text-xs font-semibold text-[var(--color-accent)] num">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
-                      <p className="max-w-none text-xs sm:text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+                      <p className="max-w-none text-sm leading-relaxed text-[var(--ink-secondary)]">
                         {item}
                       </p>
                     </div>
@@ -233,23 +233,23 @@ export const DocumentationPanel: React.FC<DocumentationPanelProps> = ({
               {/* Pros & Cons Summary */}
               {documentation.tradeoffs.length > 0 && (
                 <div className="border-t border-[var(--border-soft)] pt-5">
-                  <div className="flex items-center gap-1.5 font-display text-xs font-semibold text-[var(--ink-muted)]">
-                    <Scale size={14} className="text-[var(--color-accent)]" />
+                  <div className="flex items-center gap-1.5 font-display text-[13px] font-semibold text-[var(--ink-muted)]">
+                    <Scale size={15} className="text-[var(--color-accent)]" />
                     <h4>{t.prosAndCons.toLowerCase()}</h4>
                   </div>
-                  <div className="mt-3 space-y-2.5">
+                  <div className="mt-3 space-y-3">
                     {documentation.tradeoffs.map((row) => (
                       <div
                         key={row.aspect}
-                        className="grid gap-3 rounded-[var(--radius-input)] border border-[var(--border-soft)] bg-[var(--bg-panel)] p-3 md:grid-cols-2"
+                        className="grid gap-3 rounded-[var(--radius-input)] border border-[var(--border-soft)] bg-[var(--bg-panel)] p-3.5 md:grid-cols-2"
                       >
-                        <div className="md:col-span-2 border-b border-[var(--border-soft)] pb-1.5 font-display text-xs font-semibold text-[var(--ink-primary)]">
+                        <div className="md:col-span-2 border-b border-[var(--border-soft)] pb-2 font-display text-sm font-semibold text-[var(--ink-primary)]">
                           {row.aspect}
                         </div>
-                        <div className="flex items-start gap-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                        <div className="flex items-start gap-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
                           <CheckCircle2
-                            size={13}
-                            className="mt-0.5 shrink-0 text-[var(--status-ok)]"
+                            size={15}
+                            className="mt-1 shrink-0 text-[var(--status-ok)]"
                           />
                           <div>
                             <span className="font-display font-semibold text-[var(--status-ok)]">
@@ -258,10 +258,10 @@ export const DocumentationPanel: React.FC<DocumentationPanelProps> = ({
                             <span>{row.pros}</span>
                           </div>
                         </div>
-                        <div className="flex items-start gap-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                        <div className="flex items-start gap-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
                           <XCircle
-                            size={13}
-                            className="mt-0.5 shrink-0 text-[var(--status-err)]"
+                            size={15}
+                            className="mt-1 shrink-0 text-[var(--status-err)]"
                           />
                           <div>
                             <span className="font-display font-semibold text-[var(--status-err)]">
@@ -280,64 +280,33 @@ export const DocumentationPanel: React.FC<DocumentationPanelProps> = ({
         })()}
 
         {activeTab === 'usage' && (
-          <div className="space-y-5">
-            <div className="grid gap-4 md:grid-cols-2 border-b border-[var(--border-soft)] pb-4">
-              <div>
-                <div className="flex items-center gap-1.5 font-display text-xs font-semibold text-[var(--status-ok)]">
-                  <CheckCircle2 size={14} />
-                  <span>{t.whenToUse.toLowerCase()}</span>
-                </div>
-                <ul className="mt-2 space-y-2">
-                  {documentation.whenToUse.map((item) => (
-                    <li key={item} className="text-xs leading-relaxed text-[var(--ink-primary)]">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+          <div className="grid gap-6 md:grid-cols-2">
+            <div>
+              <div className="flex items-center gap-1.5 font-display text-[13px] font-semibold text-[var(--status-ok)]">
+                <CheckCircle2 size={15} />
+                <span>{t.whenToUse.toLowerCase()}</span>
               </div>
-
-              <div>
-                <div className="flex items-center gap-1.5 font-display text-xs font-semibold text-[var(--status-err)]">
-                  <XCircle size={14} />
-                  <span>{t.whenToAvoid.toLowerCase()}</span>
-                </div>
-                <ul className="mt-2 space-y-2">
-                  {documentation.whenToAvoid.map((item) => (
-                    <li key={item} className="text-xs leading-relaxed text-[var(--ink-primary)]">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ul className="mt-3 space-y-2.5">
+                {documentation.whenToUse.map((item) => (
+                  <li key={item} className="text-sm leading-relaxed text-[var(--ink-primary)]">
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div>
-              <div className="flex items-center gap-1.5 font-display text-xs font-medium text-[var(--ink-muted)]">
-                <Scale size={14} />
-                <span>{t.tradeoffMatrix.toLowerCase()}</span>
+              <div className="flex items-center gap-1.5 font-display text-[13px] font-semibold text-[var(--status-err)]">
+                <XCircle size={15} />
+                <span>{t.whenToAvoid.toLowerCase()}</span>
               </div>
-              <div className="mt-2 overflow-x-auto border-y border-[var(--border-soft)]">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-[var(--bg-panel)] font-display text-xs font-medium text-[var(--ink-secondary)]">
-                    <tr>
-                      <th className="px-3 py-2">{t.dim}</th>
-                      <th className="px-3 py-2">{t.pros}</th>
-                      <th className="px-3 py-2">{t.cons}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[var(--border-soft)]">
-                    {documentation.tradeoffs.map((row) => (
-                      <tr key={row.aspect}>
-                        <td className="px-3 py-2.5 font-semibold text-[var(--ink-primary)]">
-                          {row.aspect}
-                        </td>
-                        <td className="px-3 py-2.5 text-[var(--ink-secondary)]">{row.pros}</td>
-                        <td className="px-3 py-2.5 text-[var(--ink-secondary)]">{row.cons}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <ul className="mt-3 space-y-2.5">
+                {documentation.whenToAvoid.map((item) => (
+                  <li key={item} className="text-sm leading-relaxed text-[var(--ink-primary)]">
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         )}
@@ -345,13 +314,13 @@ export const DocumentationPanel: React.FC<DocumentationPanelProps> = ({
         {activeTab === 'realworld' && (
           <div className="space-y-4">
             {/* Case Header */}
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-soft)] pb-3">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-soft)] pb-3.5">
               <div>
-                <div className="inline-flex items-center gap-1.5 font-display text-xs font-semibold text-[var(--color-accent)]">
-                  <Building2 size={13} />
+                <div className="inline-flex items-center gap-1.5 font-display text-[13px] font-semibold text-[var(--color-accent)]">
+                  <Building2 size={14} />
                   <span>{realWorldCase.company}</span>
                 </div>
-                <h3 className="mt-1 font-display text-base font-semibold text-[var(--ink-primary)]">
+                <h3 className="mt-1 font-display text-lg font-semibold text-[var(--ink-primary)]">
                   {realWorldCase.system}
                 </h3>
               </div>
@@ -360,7 +329,7 @@ export const DocumentationPanel: React.FC<DocumentationPanelProps> = ({
                 {realWorldCase.scaleMetrics.map((m) => (
                   <span
                     key={m}
-                    className="rounded-[var(--radius-input)] border border-[var(--border-soft)] bg-[var(--bg-panel)] px-2 py-1 font-mono-tech text-[11px] text-[var(--ink-secondary)] num"
+                    className="rounded-[var(--radius-input)] border border-[var(--border-soft)] bg-[var(--bg-panel)] px-2.5 py-1 font-mono-tech text-xs text-[var(--ink-secondary)] num"
                   >
                     {m}
                   </span>
@@ -369,28 +338,28 @@ export const DocumentationPanel: React.FC<DocumentationPanelProps> = ({
             </div>
 
             {/* Problem / Solution / Outcome as ruled columns (no nested cards) */}
-            <div className="grid gap-4 sm:grid-cols-3 border-b border-[var(--border-soft)] pb-4">
+            <div className="grid gap-5 sm:grid-cols-3 border-b border-[var(--border-soft)] pb-5">
               <div>
-                <div className="font-display text-xs font-semibold text-[var(--status-err)]">
+                <div className="font-display text-[13px] font-semibold text-[var(--status-err)]">
                   {t.problem.toLowerCase()}
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
                   {realWorldCase.problem}
                 </p>
               </div>
               <div>
-                <div className="font-display text-xs font-semibold text-[var(--color-accent)]">
+                <div className="font-display text-[13px] font-semibold text-[var(--color-accent)]">
                   {t.solution.toLowerCase()}
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
                   {realWorldCase.solution}
                 </p>
               </div>
               <div>
-                <div className="font-display text-xs font-semibold text-[var(--status-ok)]">
+                <div className="font-display text-[13px] font-semibold text-[var(--status-ok)]">
                   {t.outcome.toLowerCase()}
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
                   {realWorldCase.outcome}
                 </p>
               </div>
@@ -416,7 +385,7 @@ export const DocumentationPanel: React.FC<DocumentationPanelProps> = ({
                   <span>{copied ? t.copied : t.copy}</span>
                 </button>
               </div>
-              <pre className="overflow-x-auto p-3.5 font-mono-tech text-xs leading-relaxed text-[var(--color-graphite-ink)]">
+              <pre className="overflow-x-auto p-3.5 font-mono-tech text-[13px] leading-relaxed text-[var(--color-graphite-ink)]">
                 <code>{realWorldCase.codeSnippet}</code>
               </pre>
             </div>

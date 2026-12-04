@@ -62,7 +62,7 @@ export const StepGuideSidebar: React.FC<StepGuideSidebarProps> = ({
               <Lightbulb size={14} />
               <span>{t.keyIdea}</span>
             </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-primary)]">
+            <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-primary)]">
               {step.keyIdea}
             </p>
           </div>
@@ -114,7 +114,7 @@ export const StepGuideSidebar: React.FC<StepGuideSidebarProps> = ({
 
       {/* Learning Checklist Card */}
       <div className="ink-card-soft p-4 sm:p-5 md:col-span-5">
-        <div className="font-display text-xs font-medium text-[var(--ink-muted)]">
+        <div className="font-display text-[13px] font-semibold text-[var(--ink-muted)]">
           {t.youllLearn}
         </div>
         <ul className="mt-3 divide-y divide-[var(--border-soft)]">
@@ -123,14 +123,14 @@ export const StepGuideSidebar: React.FC<StepGuideSidebarProps> = ({
             return (
               <li
                 key={obj}
-                className={`flex items-start gap-2.5 py-2 text-xs leading-snug ${
+                className={`flex items-start gap-2.5 py-2.5 text-sm leading-relaxed ${
                   isChecked ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-muted)]'
                 }`}
               >
                 {isChecked ? (
-                  <CheckSquare size={14} className="mt-0.5 shrink-0 text-[var(--status-ok)]" />
+                  <CheckSquare size={16} className="mt-0.5 shrink-0 text-[var(--status-ok)]" />
                 ) : (
-                  <Square size={14} className="mt-0.5 shrink-0 opacity-60" />
+                  <Square size={16} className="mt-0.5 shrink-0 opacity-60" />
                 )}
                 <span>{obj}</span>
               </li>

@@ -53,7 +53,7 @@ export const UI_TEXT = {
     },
     docs: {
       tabExplanation: 'Explanation',
-      tabUsage: 'Usage & Trade-offs',
+      tabUsage: 'Usage Guide',
       tabRealWorld: 'Real-World Case',
       overview: 'ARCHITECTURAL OVERVIEW',
       whyImplement: 'WHY IMPLEMENT & PURPOSE',
@@ -184,7 +184,7 @@ export const UI_TEXT = {
     },
     docs: {
       tabExplanation: 'Penjelasan',
-      tabUsage: 'Penggunaan & Trade-off',
+      tabUsage: 'Panduan Penggunaan',
       tabRealWorld: 'Studi Kasus Nyata',
       overview: 'RINGKASAN ARSITEKTUR',
       whyImplement: 'KENAPA & TUJUAN IMPLEMENTASI',
